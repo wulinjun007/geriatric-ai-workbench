@@ -435,7 +435,7 @@ python research/scripts/trial_pydantic.py 2 runs/pydantic 18778</code><button cl
           <div><dt>超时与恢复</dt><dd><span class="badge" data-tone="ok">支持</span>从保存的状态恢复：由应用提供存储，状态机决定下一步</dd></div>
           <div><dt>人工审核</dt><dd><span class="badge" data-tone="ok">支持</span>工具执行前有审批，可按操作类型配置</dd></div>
           <div><dt>切换模型</dt><dd>手动 <span class="badge" data-tone="ok">支持</span>会话里随时换模型<br />按任务路由 <span class="badge" data-tone="warn">部分</span>按配方指定模型<br />多智能体 <span class="badge" data-tone="ok">支持</span>子智能体与扩展</dd></div>
-          <div><dt>版本与许可</dt><dd>无 release（—）· Apache-2.0<br /><span class="muted"></span></dd></div>
+          <div><dt>版本与许可</dt><dd>v1.63.0（2026-12-10）· Apache-2.0<br /><span class="muted"></span></dd></div>
         </dl>
       </div>
       <p class="prose"><strong>值得借的做法</strong>　“从保存的状态恢复”交给宿主应用：框架只定义状态机，存储和恢复时机由使用方决定。对本地客户端来说，这比隐藏的自动保存更可控。</p>
@@ -554,7 +554,7 @@ python research/scripts/trial_langgraph.py 2 runs/langgraph 18767</code><button 
           <div><dt>超时与恢复</dt><dd><span class="badge" data-tone="warn">部分</span>会话可恢复；没有逐步检查点语义</dd></div>
           <div><dt>人工审核</dt><dd><span class="badge" data-tone="warn">部分</span>自动化里可插入人工确认</dd></div>
           <div><dt>切换模型</dt><dd>手动 <span class="badge" data-tone="ok">支持</span>每个会话选智能体与模型<br />按任务路由 <span class="badge" data-tone="warn">部分</span>按自动化配置<br />多智能体 <span class="badge" data-tone="ok">支持</span>ACP 智能体协作</dd></div>
-          <div><dt>版本与许可</dt><dd>无 release（—）· MIT<br /><span class="muted"></span></dd></div>
+          <div><dt>版本与许可</dt><dd>v1.54.0（2026-12-12）· MIT<br /><span class="muted"></span></dd></div>
         </dl>
       </div>
       <p class="prose"><strong>值得借的做法</strong>　把“智能体”抽象成可替换的后端（ACP）：同一个控制台里，OpenHands 自己的、Claude Code、Codex 都能挂进来。</p>
@@ -668,7 +668,7 @@ docker compose up -d
           <div><dt>超时与恢复</dt><dd><span class="badge" data-tone="ok">支持</span>Redis 检查点，可从中断处继续</dd></div>
           <div><dt>人工审核</dt><dd><span class="badge" data-tone="ok">支持</span>计划可先给人看再执行</dd></div>
           <div><dt>切换模型</dt><dd>手动 <span class="badge" data-tone="ok">支持</span>按任务选模型<br />按任务路由 <span class="badge" data-tone="warn">部分</span>按子智能体配置<br />多智能体 <span class="badge" data-tone="ok">支持</span>子智能体</dd></div>
-          <div><dt>版本与许可</dt><dd>无 release（—）· MIT<br /><span class="muted"></span></dd></div>
+          <div><dt>版本与许可</dt><dd>v2.2.0（2026-11-04）· MIT<br /><span class="muted"></span></dd></div>
         </dl>
       </div>
       <p class="prose"><strong>值得借的做法</strong>　先出计划、等人确认、再执行：把“要不要做”和“怎么做”分成两个时刻，长任务里这一步省掉会出事。</p>
@@ -829,7 +829,7 @@ python -c &quot;from agents import Agent; print(Agent)&quot;</code><button class
           <div><dt>超时与恢复</dt><dd><span class="badge" data-tone="bad">没有</span>单轮对话，没有检查点</dd></div>
           <div><dt>人工审核</dt><dd><span class="badge" data-tone="bad">没有</span>没有内置审核队列</dd></div>
           <div><dt>切换模型</dt><dd>手动 <span class="badge" data-tone="ok">支持</span>模型下拉框切换<br />按任务路由 <span class="badge" data-tone="warn">部分</span>按模型预设或管道分流<br />多智能体 <span class="badge" data-tone="ok">支持</span>ACP 智能体</dd></div>
-          <div><dt>版本与许可</dt><dd>无 release（—）· Open WebUI License（BSD-3 加品牌条款）<br /><span class="muted">保留品牌标识；企业版另有许可</span></dd></div>
+          <div><dt>版本与许可</dt><dd>v0.14.0（2026-12-07）· Open WebUI License（BSD-3 加品牌条款）<br /><span class="muted">保留品牌标识；企业版另有许可</span></dd></div>
         </dl>
       </div>
       <p class="prose"><strong>值得借的做法</strong>　把“本地模型”和“远程模型”放进同一个下拉框，用户在同一个界面里换，不必改配置。这是本地客户端最该先做对的一件事。</p>
@@ -883,7 +883,7 @@ python -c &quot;from agents import Agent; print(Agent)&quot;</code><button class
           <div><dt>超时与恢复</dt><dd><span class="badge" data-tone="warn">部分</span>有状态管理与重试，但没有事件溯源</dd></div>
           <div><dt>人工审核</dt><dd><span class="badge" data-tone="ok">支持</span>工作流里有 human-in-the-loop 节点</dd></div>
           <div><dt>切换模型</dt><dd>手动 <span class="badge" data-tone="ok">支持</span>每个 agent 指定模型<br />按任务路由 <span class="badge" data-tone="ok">支持</span>按节点配置<br />多智能体 <span class="badge" data-tone="ok">支持</span>层级式多智能体</dd></div>
-          <div><dt>版本与许可</dt><dd>无 release（—）· Apache-2.0<br /><span class="muted"></span></dd></div>
+          <div><dt>版本与许可</dt><dd>v2.16.1（2026-12-09）· Apache-2.0<br /><span class="muted"></span></dd></div>
         </dl>
       </div>
       <p class="prose"><strong>值得借的做法</strong>　把编排写成代码里的节点：顺序、并行、循环、人工介入都是同一个抽象，评审时能直接读代码看出流程。</p>
@@ -993,7 +993,7 @@ langflow run</code><button class="copy" type="button" data-copy>复制</button><
           <div><dt>超时与恢复</dt><dd><span class="badge" data-tone="bad">没有</span>检索任务，没有恢复语义</dd></div>
           <div><dt>人工审核</dt><dd><span class="badge" data-tone="warn">部分</span>分块可视化，允许人工介入</dd></div>
           <div><dt>切换模型</dt><dd>手动 <span class="badge" data-tone="ok">支持</span>按知识库配置模型<br />按任务路由 <span class="badge" data-tone="warn">部分</span>按思考档位切换<br />多智能体 <span class="badge" data-tone="bad">没有</span>无</dd></div>
-          <div><dt>版本与许可</dt><dd>无 release（—）· Apache-2.0<br /><span class="muted"></span></dd></div>
+          <div><dt>版本与许可</dt><dd>v1.1.0（2026-12-07）· Apache-2.0<br /><span class="muted"></span></dd></div>
         </dl>
       </div>
       <p class="prose"><strong>值得借的做法</strong>　把引用做到“能点回原文的那一块”：不是给个文档名，而是高亮到具体分块。医疗建议要的可核性就是这个粒度。</p>
@@ -1047,7 +1047,7 @@ langflow run</code><button class="copy" type="button" data-copy>复制</button><
           <div><dt>超时与恢复</dt><dd><span class="badge" data-tone="bad">没有</span>没有检查点，靠重跑</dd></div>
           <div><dt>人工审核</dt><dd><span class="badge" data-tone="ok">支持</span>流程里可插入人工复核任务</dd></div>
           <div><dt>切换模型</dt><dd>手动 <span class="badge" data-tone="ok">支持</span>每个 agent 指定模型<br />按任务路由 <span class="badge" data-tone="ok">支持</span>按 agent 配置<br />多智能体 <span class="badge" data-tone="ok">支持</span>Crews 与委派</dd></div>
-          <div><dt>版本与许可</dt><dd>无 release（—）· MIT<br /><span class="muted"></span></dd></div>
+          <div><dt>版本与许可</dt><dd>1.15.52（2026-12-11）· MIT<br /><span class="muted"></span></dd></div>
         </dl>
       </div>
       <p class="prose"><strong>值得借的做法</strong>　把“角色”当第一类对象：每个角色有自己的目标、工具和模型。对多学科会诊这种场景，映射关系很自然。</p>
@@ -1102,7 +1102,7 @@ crewai create crew sample</code><button class="copy" type="button" data-copy>复
           <div><dt>超时与恢复</dt><dd><span class="badge" data-tone="bad">没有</span>不负责恢复</dd></div>
           <div><dt>人工审核</dt><dd><span class="badge" data-tone="warn">部分</span>结果可导出给人看，没有内置审核流</dd></div>
           <div><dt>切换模型</dt><dd>手动 <span class="badge" data-tone="ok">支持</span>配置里列多个模型<br />按任务路由 <span class="badge" data-tone="ok">支持</span>矩阵对比，不做运行时路由<br />多智能体 <span class="badge" data-tone="ok">支持</span>红队插件</dd></div>
-          <div><dt>版本与许可</dt><dd>无 release（—）· MIT<br /><span class="muted">已并入 OpenAI，仍保持 MIT</span></dd></div>
+          <div><dt>版本与许可</dt><dd>0.128.0（2026-12-13）· MIT<br /><span class="muted">已并入 OpenAI，仍保持 MIT</span></dd></div>
         </dl>
       </div>
       <p class="prose"><strong>值得借的做法</strong>　把“这次改动有没有变差”变成一条命令：同一批样本、同一组断言，跑完给出通过率。这是让 AI 迭代可被信任的最低成本做法。</p>
@@ -1157,7 +1157,7 @@ npx promptfoo@latest eval -c promptfooconfig.yaml</code><button class="copy" typ
           <div><dt>超时与恢复</dt><dd><span class="badge" data-tone="bad">没有</span>不负责恢复，只观测</dd></div>
           <div><dt>人工审核</dt><dd><span class="badge" data-tone="ok">支持</span>人工标注队列与打分</dd></div>
           <div><dt>切换模型</dt><dd>手动 <span class="badge" data-tone="ok">支持</span>记录每次用的是哪个模型<br />按任务路由 <span class="badge" data-tone="bad">没有</span>不路由<br />多智能体 <span class="badge" data-tone="warn">部分</span>按 trace 串起来</dd></div>
-          <div><dt>版本与许可</dt><dd>无 release（—）· MIT（核心）+ 企业版<br /><span class="muted">部分功能需商业许可</span></dd></div>
+          <div><dt>版本与许可</dt><dd>v4.98.0（2026-12-11）· MIT（核心）+ 企业版<br /><span class="muted">部分功能需商业许可</span></dd></div>
         </dl>
       </div>
       <p class="prose"><strong>值得借的做法</strong>　人工标注直接进数据集：审核员每退一次，那一条就成为下一轮评测的样本。这是把“人”的投入变成资产的机制。</p>
@@ -1212,7 +1212,7 @@ docker compose up -d</code><button class="copy" type="button" data-copy>复制</
           <div><dt>超时与恢复</dt><dd><span class="badge" data-tone="bad">没有</span>无</dd></div>
           <div><dt>人工审核</dt><dd><span class="badge" data-tone="ok">支持</span>高风险操作要求二次确认（step-up）</dd></div>
           <div><dt>切换模型</dt><dd>手动 <span class="badge" data-tone="bad">没有</span>不管模型<br />按任务路由 <span class="badge" data-tone="bad">没有</span>不管模型<br />多智能体 <span class="badge" data-tone="ok">支持</span>作为护栏层，与任何智能体搭配</dd></div>
-          <div><dt>版本与许可</dt><dd>无 release（—）· MIT<br /><span class="muted"></span></dd></div>
+          <div><dt>版本与许可</dt><dd>v2.1.0（2026-10-16）· MIT<br /><span class="muted"></span></dd></div>
         </dl>
       </div>
       <p class="prose"><strong>值得借的做法</strong>　把“脱敏”和“审计”放在智能体与数据之间，而不是放进提示词：模型看不到原始标识符，但每次访问都有记录。</p>
