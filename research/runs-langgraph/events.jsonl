@@ -1,0 +1,39 @@
+{"t": 1797162814.861, "thread": "normal", "node": "prepare", "event": "start"}
+{"t": 1797162814.862, "thread": "normal", "node": "prepare", "event": "end", "leaks": []}
+{"t": 1797162814.862, "thread": "normal", "node": "local_extract", "event": "start"}
+{"t": 1797162845.146, "thread": "normal", "node": "local_extract", "event": "end", "ok": true, "expected": 13, "got": 13, "falls_last_year": 2, "seconds": 30.28, "output_tokens": 562}
+{"t": 1797162845.158, "thread": "normal", "node": "remote_review", "event": "start"}
+{"t": 1797162846.053, "thread": "normal", "node": "remote_review", "event": "end", "returned": false}
+{"t": 1797162846.054, "thread": "normal", "node": "validate", "event": "start"}
+{"t": 1797162846.057, "thread": "normal", "node": "validate", "event": "end", "shaped": true, "verdict": "PASS", "risk_items": 7}
+{"t": 1797162846.064, "thread": "timeout", "node": "prepare", "event": "start"}
+{"t": 1797162846.065, "thread": "timeout", "node": "prepare", "event": "end", "leaks": []}
+{"t": 1797162846.065, "thread": "timeout", "node": "local_extract", "event": "start"}
+{"t": 1797162867.585, "thread": "timeout", "node": "local_extract", "event": "end", "ok": true, "expected": 13, "got": 13, "falls_last_year": 2, "seconds": 21.52, "output_tokens": 562}
+{"t": 1797162867.587, "thread": "timeout", "node": "remote_review", "event": "start"}
+{"t": 1797162871.595, "thread": "timeout", "node": "remote_review", "event": "error", "error": "APITimeoutError"}
+{"t": 1797162872.716, "thread": "timeout", "node": "remote_review", "event": "start"}
+{"t": 1797162876.72, "thread": "timeout", "node": "remote_review", "event": "error", "error": "APITimeoutError"}
+{"t": 1797162876.725, "thread": "returned", "node": "prepare", "event": "start"}
+{"t": 1797162876.725, "thread": "returned", "node": "prepare", "event": "end", "leaks": []}
+{"t": 1797162876.725, "thread": "returned", "node": "local_extract", "event": "start"}
+{"t": 1797162899.421, "thread": "returned", "node": "local_extract", "event": "end", "ok": true, "expected": 13, "got": 13, "falls_last_year": 2, "seconds": 22.69, "output_tokens": 562}
+{"t": 1797162899.425, "thread": "returned", "node": "remote_review", "event": "start"}
+{"t": 1797162900.236, "thread": "returned", "node": "remote_review", "event": "end", "returned": false}
+{"t": 1797162900.236, "thread": "returned", "node": "validate", "event": "start"}
+{"t": 1797162900.237, "thread": "returned", "node": "validate", "event": "end", "shaped": true, "verdict": "PASS", "risk_items": 7}
+{"t": 1797162901.417, "thread": "normal", "node": "await_review", "event": "resumed", "decision": "approve"}
+{"t": 1797162901.418, "thread": "normal", "node": "finalize", "event": "end"}
+{"t": 1797162901.421, "thread": "timeout", "node": "remote_review", "event": "start"}
+{"t": 1797162902.301, "thread": "timeout", "node": "remote_review", "event": "end", "returned": false}
+{"t": 1797162902.302, "thread": "timeout", "node": "validate", "event": "start"}
+{"t": 1797162902.303, "thread": "timeout", "node": "validate", "event": "end", "shaped": true, "verdict": "PASS", "risk_items": 7}
+{"t": 1797162902.31, "thread": "timeout", "node": "await_review", "event": "resumed", "decision": "approve"}
+{"t": 1797162902.314, "thread": "timeout", "node": "finalize", "event": "end"}
+{"t": 1797162902.32, "thread": "returned", "node": "await_review", "event": "resumed", "decision": "return"}
+{"t": 1797162902.32, "thread": "returned", "node": "remote_review", "event": "start"}
+{"t": 1797162903.127, "thread": "returned", "node": "remote_review", "event": "end", "returned": true}
+{"t": 1797162903.127, "thread": "returned", "node": "validate", "event": "start"}
+{"t": 1797162903.128, "thread": "returned", "node": "validate", "event": "end", "shaped": true, "verdict": "PASS", "risk_items": 8}
+{"t": 1797162903.129, "thread": "returned", "node": "await_review", "event": "resumed", "decision": "approve"}
+{"t": 1797162903.13, "thread": "returned", "node": "finalize", "event": "end"}

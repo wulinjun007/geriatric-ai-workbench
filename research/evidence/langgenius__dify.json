@@ -1,0 +1,162 @@
+{
+  "repo": "langgenius/dify",
+  "retrieved_utc": "2026-12-13T11:39:31Z",
+  "version_verified": {
+    "release_tag": "1.21.0",
+    "release_date": "2026-12-11",
+    "commit_sha": "1d0521d7f83938c9dd56d432c3610b37e6970603",
+    "url": "https://github.com/langgenius/dify/releases/tag/1.21.0"
+  },
+  "license": {
+    "name": "Open Source License（LICENSE 标题原文；正文自述为 modified version of the Apache License 2.0，附附加条件）",
+    "osi_approved": false,
+    "restrictions": "非 OSI 认可：在 Apache-2.0 之上加了附加条件。(a) 多租户禁令：未经书面授权不得用源码运营 multi-tenant 环境（一个 workspace = 一个租户）；(b) 不得移除或修改前端（web/ 目录或 web 镜像）的 LOGO 与版权信息，不使用前端的场景不适用；贡献条款：producer 可自行收紧或放宽协议，贡献代码可用于其云业务。保留外观设计专利声明。单租户院内自用不受多租户条款限制，但若做 SaaS 或改品牌需商业授权。",
+    "evidence_url": "https://github.com/langgenius/dify/blob/1d0521d7f83938c9dd56d432c3610b37e6970603/LICENSE"
+  },
+  "client_runtime": {
+    "value": "自托管 Web UI（浏览器访问，docker compose 启动后打开 http://localhost/install 完成初始化），同时提供 Service API；无官方桌面客户端（本次未核验）。",
+    "evidence": {
+      "url": "https://github.com/langgenius/dify/blob/1d0521d7f83938c9dd56d432c3610b37e6970603/README.md",
+      "quote": "Once the services are running, open [http://localhost/install](http://localhost/install) to complete the initial setup."
+    }
+  },
+  "inference": {
+    "value": "远程：通过 Marketplace 安装模型提供商插件并填 API Key（README 称数百种模型、数十家推理提供商）。本地：官方 LLM 节点文档明确列出 Ollama、LocalAI、Xinference；README 另称支持任何 OpenAI API 兼容模型。模型提供方以插件形式安装（Inferencing 由 api/worker 容器调用插件运行时）。",
+    "evidence": {
+      "url": "https://docs.dify.ai/en/self-host/use-dify/nodes/llm.md",
+      "quote": "For local deployment, use Ollama, LocalAI, or Xinference."
+    }
+  },
+  "storage": {
+    "value": "Docker Compose：./volumes/app/storage 挂载到 /app/api/storage（上传文件等），./volumes/plugin_daemon 挂载到 /app/plugin_daemon/storage；元数据（应用、会话、运行记录、注释）存关系库 postgres:15-alpine（compose 内另有 db_mysql / oceanbase / seekdb 可选）+ Redis；向量库随 profile 选择（默认哪一种待核验）。",
+    "evidence": {
+      "url": "https://github.com/langgenius/dify/blob/1d0521d7f83938c9dd56d432c3610b37e6970603/docker/docker-compose.yaml",
+      "quote": "- ./volumes/app/storage:/app/api/storage"
+    }
+  },
+  "model_switch": {
+    "manual": {
+      "supported": true,
+      "mechanism": "Integrations > Model Provider：安装 provider、Add API Key、Add Model（自定义模型）；LLM/Agent 节点内逐节点选择已配置的模型。",
+      "evidence": {
+        "url": "https://docs.dify.ai/en/self-host/use-dify/workspace/model-providers.md",
+        "quote": "Install a provider, add an API key, and all apps in the workspace can use its models."
+      }
+    },
+    "per_task_routing": {
+      "supported": true,
+      "mechanism": "每个 LLM 节点独立选模型（per-node 配置）。凭据级负载均衡：同一模型可挂多个 key 并启用 Load Balancing，源码 LBModelManager 走 _round_robin_invoke 轮询选择凭据；失败切换靠节点错误处理的 Fail Branch（自行接线到备用模型/服务）。未见“按任务类型自动选模型”的内置 Router（待核验）。",
+      "evidence": {
+        "url": "https://github.com/langgenius/dify/blob/1d0521d7f83938c9dd56d432c3610b37e6970603/api/core/model_manager.py",
+        "quote": "# use load balancing proxy to choose credentials"
+      }
+    },
+    "multi_agent": {
+      "supported": true,
+      "mechanism": "Agent node：Dify agent（自带 sandbox、skills、tools、MCP）或 External agent（beta）作为 workflow 中的一个 step，节点只给它 task；节点间状态通过工作流变量池传递（Human Input 输出 __action_id 等变量）。",
+      "evidence": {
+        "url": "https://docs.dify.ai/en/self-host/use-dify/build/new-agent/overview.md",
+        "quote": "They bring their own model and tools, and in Dify you give them only the task, through an Agent node in a workflow."
+      }
+    }
+  },
+  "tracing": {
+    "supported": true,
+    "value": "Run History：每次运行有 Result / Detail / Tracing 三页，Tracing 显示节点执行顺序、耗时与数据流向；节点面板 'Last run' 显示该节点最近一次 input/output/timing。线上日志在 Logs 页可打开 raw prompt、Agent 工具迭代、Chatflow 的 node-by-node trace；可导出并集成 Langfuse / Opik / LangSmith / Phoenix / OpenTelemetry。",
+    "evidence": {
+      "url": "https://docs.dify.ai/en/self-host/use-dify/debug/history-and-logs.md",
+      "quote": "Shows exactly how your workflow executed, including which nodes ran in what order, how long each took, and where data flowed between them."
+    }
+  },
+  "recovery": {
+    "retry": "节点级 retry_config（retry_enabled / max_retries 默认 3 / retry_interval 默认 1000ms），UI 标签 'Retry On Failure'（i18n key nodes.common.retry.retryOnFailure），失败节点有 retry-log 面板按 retry_index 列出每次重试结果。错误处理三选项：None / Default Value / Fail Branch（LLM、HTTP、Code、Tool、Agent 节点）。Iteration 节点可设子节点失败的处理模式，Loop 节点子节点失败即整体停止。",
+    "timeout": "Agent 单次运行默认 1 小时上限；环境变量 APP_MAX_EXECUTION_TIME、WORKFLOW_MAX_EXECUTION_TIME、DIFY_AGENT_RUN_TIMEOUT_SECONDS 可调；HTTP 节点 config.timeout；Human Input 节点 Timeout Strategy 默认 3 天，超时走 timeout branch。",
+    "checkpoint_resume": "有人工参与的暂停/恢复：Human Input 节点暂停（WAITING），提交后沿所选 action edge 继续（SUBMITTED），超时（TIMEOUT）或过期（EXPIRED）；外部客户端可通过 Service API 驱动表单生命周期。进程崩溃/重启后跳过已完成节点的断点续跑：官方文档未见，待核验。",
+    "evidence": {
+      "url": "https://github.com/langgenius/dify/blob/1d0521d7f83938c9dd56d432c3610b37e6970603/web/app/components/workflow/nodes/_base/components/retry/retry-on-panel.tsx",
+      "quote": "retry_enabled: value, max_retries: retry_config?.max_retries || 3, retry_interval: retry_config?.retry_interval || 1000,"
+    },
+    "evidence2": {
+      "url": "https://docs.dify.ai/en/self-host/use-dify/build/predefined-error-handling-logic.md",
+      "quote": "When a node fails, trigger a separate flow to handle the error."
+    },
+    "evidence3": {
+      "url": "https://docs.dify.ai/en/self-host/use-dify/build/new-agent/build.md",
+      "quote": "A single agent run is stopped after 1 hour by default, whichever access point it starts from (web app, service API, or a workflow), and the unfinished reply is discarded."
+    }
+  },
+  "human_review": {
+    "supported": true,
+    "value": "Human Input 节点：暂停工作流并投递可定制请求表单，Delivery method 为 Webapp 或 Email（邮件接收者无需 Dify 账号）。审阅人点 User action 按钮决定走向（如 Approve / Regenerate），输出 __action_id、__action_value、__rendered_content 供下游使用；表单字段 Paragraph / Select / Single File / File List。超时走 timeout branch（默认 3 天）。另有 Annotation（注释回复）库与 Logs 中的团队评分（Op. Rate）。请求在首个响应后关闭。",
+    "evidence": {
+      "url": "https://docs.dify.ai/en/guides/workflow/node/human-input.md",
+      "quote": "The Human Input node pauses workflows at key points to deliver a customizable request form. Recipients can use the form to review information, provide input, and choose from predefined decisions"
+    }
+  },
+  "validation_schema": {
+    "supported": true,
+    "value": "LLM 节点 Structured Outputs：Visual Editor（自动生成 JSON Schema）/ JSON Schema / AI Generation 三种配置方式。若模型标注 'Model not supported'，Dify 把 schema 放进 prompt，模型可能返回不匹配输出并导致节点失败。",
+    "evidence": {
+      "url": "https://docs.dify.ai/en/self-host/use-dify/nodes/llm.md",
+      "quote": "Write schemas directly for complex structures with nested objects, arrays, and validation rules."
+    }
+  },
+  "citations": {
+    "supported": true,
+    "value": "Citations and Attributions：使用 Knowledge Retrieval 节点输出作为 LLM context 时自动追踪引用并向用户展示来源；Agent 应用对部分知识库不引用（即使开启该功能）。",
+    "evidence": {
+      "url": "https://docs.dify.ai/en/self-host/use-dify/nodes/llm.md",
+      "quote": "When using context variables from knowledge retrieval, Dify automatically tracks citations so users see information sources."
+    }
+  },
+  "knowledge_or_tools": {
+    "supported": true,
+    "value": "Knowledge Base / Knowledge Pipeline（RAG：文档抽取、分块、索引、检索）、Knowledge Retrieval 节点、Dify Marketplace 工具插件、MCP servers、自定义 API 工具、Agent skills；外部知识库 API 对接。",
+    "evidence": {
+      "url": "https://github.com/langgenius/dify/blob/1d0521d7f83938c9dd56d432c3610b37e6970603/README.md",
+      "quote": "Give it skills, connect tools from [Dify Marketplace](https://marketplace.dify.ai/?category=tool), MCP servers, or your own APIs, and put it to work as a chat app or as a step in any workflow."
+    }
+  },
+  "screenshots": [
+    {
+      "url": "https://github.com/langgenius/dify/assets/13230914/5a17bdbe-097a-4100-8363-40255b70f6e3",
+      "shows": "README 'Comprehensive model support' 一节的模型提供商面板（providers-v5），展示可接入的模型提供商列表。",
+      "referenced_at": "https://github.com/langgenius/dify#key-features",
+      "note": "模型配置"
+    },
+    {
+      "url": "https://mintcdn.com/dify-6c0370d8/kGlB52nIHTqxEdjP/images/use-dify/workflow/human-input-workflow-example.png",
+      "shows": "Content Review Workflow 示例画布：从 topic/language 输入起草博客、邮件发送给审阅人、按审阅人选择收尾（Human Input 节点 + 分支）。",
+      "referenced_at": "https://docs.dify.ai/en/guides/workflow/node/human-input.md",
+      "note": "任务编排 + 人工审核"
+    },
+    {
+      "url": "https://mintcdn.com/dify-6c0370d8/kGlB52nIHTqxEdjP/images/use-dify/workflow/human-input-request-form-example.png",
+      "shows": "审阅人收到的请求表单示例（Request Form Example），含 AI 生成内容与决策按钮。",
+      "referenced_at": "https://docs.dify.ai/en/guides/workflow/node/human-input.md",
+      "note": "人工审核表单"
+    },
+    {
+      "url": "https://mintcdn.com/dify-6c0370d8/O9dgA4-YYIp0IVIC/images/use-dify/workflow/run-history-tracing-tab.png",
+      "shows": "Run History 的 Tracing 页：节点执行顺序、每个节点耗时及节点间数据流向。",
+      "referenced_at": "https://docs.dify.ai/en/self-host/use-dify/debug/history-and-logs",
+      "note": "执行追踪"
+    }
+  ],
+  "trial": {
+    "feasibility": "easy",
+    "install": "cd docker && cp .env.example .env && openssl rand -hex 32  # 将结果写入 .env 的 DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN；然后在 docker 目录执行 docker compose up -d",
+    "requirements": "CPU >= 2 Core，RAM >= 4 GiB；Docker（daemon 运行中）、Docker Compose v2.35.0+、OpenSSL。",
+    "runs_without_api_key": true,
+    "notes": "文档称本地部署可用 Ollama / LocalAI / Xinference，理论上无需付费 API Key；但需在 Marketplace 安装对应 provider 插件，且 Embedding/Rerank 也要有可用模型（未逐项实测）。.env 中需自行填 sandbox token 等密钥（非付费 API Key）。"
+  },
+  "borrow": "Human Input 节点把“暂停—投递表单—按按钮分支—超时兜底”做成一等公民：表单状态 WAITING/SUBMITTED/TIMEOUT/EXPIRED，外部 API 可驱动恢复，超时默认 3 天走 timeout branch，自建工作台可直接照搬这套状态机。",
+  "caveats": {
+    "value": "许可证非 OSI 认可（多租户禁令 + 前端 LOGO/版权不得移除，producer 可单方面改协议）。Agent 运行时安全声明：社区版的文件访问控制不构成对互不信任用户/负载的硬化隔离边界。External agents 为 beta 且默认关闭。GitHub 已发布 22 条 security advisories。仓库活跃：pushed_at 2026-12-13，最新版 1.21.0 发布于 2026-12-11，未见停更迹象。",
+    "evidence": {
+      "url": "https://docs.dify.ai/en/self-host/use-dify/build/new-agent/overview.md",
+      "quote": "the Agent runtime is not intended to provide a hardened security boundary between mutually untrusted users or workloads."
+    }
+  },
+  "notes": "advisories 计数来自 gh api repos/langgenius/dify/security-advisories（22 条，URL https://github.com/langgenius/dify/security/advisories）。osi_approved=false 是依据 LICENSE 文本含附加限制的判断，未抓取 OSI 官方清单逐条比对（待核验）。崩溃后断点续跑、按任务类型的自动模型 Router 未在文档中找到（待核验）。docs 页面通过 https://docs.dify.ai/en/...*.md 的 Markdown 版本读取。"
+}

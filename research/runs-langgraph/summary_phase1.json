@@ -1,0 +1,82 @@
+{
+ "framework": "langgraph",
+ "phase": "1",
+ "paths": {
+  "normal": {
+   "stopped_at": [
+    "await_review"
+   ],
+   "error": null,
+   "seconds": 31.21,
+   "runs_in_checkpoint": {
+    "prepare": 1,
+    "local_extract": 1,
+    "remote_review": 1,
+    "validate": 1
+   },
+   "artifacts_on_disk": [
+    "draft_report.json",
+    "extracted.json",
+    "payload.json"
+   ],
+   "node_executions": {
+    "prepare": 1,
+    "local_extract": 1,
+    "remote_review": 1,
+    "validate": 1,
+    "await_review": 0,
+    "finalize": 0
+   }
+  },
+  "timeout": {
+   "stopped_at": [
+    "remote_review"
+   ],
+   "error": "APITimeoutError",
+   "seconds": 30.66,
+   "runs_in_checkpoint": {
+    "prepare": 1,
+    "local_extract": 1
+   },
+   "artifacts_on_disk": [
+    "extracted.json",
+    "payload.json"
+   ],
+   "node_executions": {
+    "prepare": 1,
+    "local_extract": 1,
+    "remote_review": 2,
+    "validate": 0,
+    "await_review": 0,
+    "finalize": 0
+   }
+  },
+  "returned": {
+   "stopped_at": [
+    "await_review"
+   ],
+   "error": null,
+   "seconds": 23.51,
+   "runs_in_checkpoint": {
+    "prepare": 1,
+    "local_extract": 1,
+    "remote_review": 1,
+    "validate": 1
+   },
+   "artifacts_on_disk": [
+    "draft_report.json",
+    "extracted.json",
+    "payload.json"
+   ],
+   "node_executions": {
+    "prepare": 1,
+    "local_extract": 1,
+    "remote_review": 1,
+    "validate": 1,
+    "await_review": 0,
+    "finalize": 0
+   }
+  }
+ },
+ "leaks_sent_to_remote": {}
+}

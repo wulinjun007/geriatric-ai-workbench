@@ -1,0 +1,42 @@
+[
+ {
+  "year": 2022,
+  "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230228_1919011.html",
+  "pop60_wan": 28004,
+  "pop60_pct": 19.8,
+  "pop65_wan": 20978,
+  "pop65_pct": 14.9,
+  "total_wan": 141175,
+  "published": "国家统计局 2023年2月28日"
+ },
+ {
+  "year": 2023,
+  "url": "https://www.stats.gov.cn/sj/zxfb/202402/t20240228_1947915.html",
+  "pop60_wan": 29697,
+  "pop60_pct": 21.1,
+  "pop65_wan": 21676,
+  "pop65_pct": 15.4,
+  "total_wan": 140967,
+  "published": "国家统计局 2024年2月29日"
+ },
+ {
+  "year": 2024,
+  "url": "https://www.stats.gov.cn/sj/zxfb/202502/t20250228_1958817.html",
+  "pop60_wan": 31031,
+  "pop60_pct": 22.0,
+  "pop65_wan": 22023,
+  "pop65_pct": 15.6,
+  "total_wan": 140828,
+  "published": "国家统计局 2025年2月28日"
+ },
+ {
+  "year": 2025,
+  "url": "https://www.stats.gov.cn/sj/zxfb/202602/t20260228_1962662.html",
+  "pop60_wan": 32338,
+  "pop60_pct": 23.0,
+  "pop65_wan": 22365,
+  "pop65_pct": 15.9,
+  "total_wan": 140489,
+  "published": "国家统计局 2026年2月28日"
+ }
+]

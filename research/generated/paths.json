@@ -1,0 +1,98 @@
+[
+ {
+  "framework": "LangGraph 1.3.3",
+  "path": "normal",
+  "title": "LangGraph 1.3.3 · 正常执行",
+  "note": "进程 A 停在闸门后退出；进程 B 恢复并审核通过",
+  "runs": {
+   "prepare": 1,
+   "local_extract": 1,
+   "remote_review": 1,
+   "validate": 1,
+   "await_review": 0,
+   "finalize": 0
+  },
+  "remoteRequests": 1,
+  "outcome": "PASS，7 条风险，状态“已审核（AI 审核员，非临床医生）”"
+ },
+ {
+  "framework": "LangGraph 1.3.3",
+  "path": "timeout",
+  "title": "LangGraph 1.3.3 · 远程超时",
+  "note": "4 秒超时，重试一次后失败；进程 B 恢复后只重跑审查",
+  "runs": {
+   "prepare": 1,
+   "local_extract": 1,
+   "remote_review": 3,
+   "validate": 1,
+   "await_review": 0,
+   "finalize": 0
+  },
+  "remoteRequests": 3,
+  "outcome": "PASS，7 条风险，状态“已审核（AI 审核员，非临床医生）”"
+ },
+ {
+  "framework": "LangGraph 1.3.3",
+  "path": "returned",
+  "title": "LangGraph 1.3.3 · 人工退回",
+  "note": "进程 A 停在闸门；进程 B 退回一次，再审核通过",
+  "runs": {
+   "prepare": 1,
+   "local_extract": 1,
+   "remote_review": 2,
+   "validate": 2,
+   "await_review": 0,
+   "finalize": 0
+  },
+  "remoteRequests": 2,
+  "outcome": "PASS，8 条风险，状态“已审核（AI 审核员，非临床医生）”"
+ },
+ {
+  "framework": "DBOS 3.7.0",
+  "path": "normal",
+  "title": "DBOS 3.7.0 · 正常执行",
+  "note": "进程 A 停在闸门后退出；进程 B 恢复并审核通过",
+  "runs": {
+   "prepare": 1,
+   "local_extract": 1,
+   "remote_review": 1,
+   "validate": 1,
+   "await_review": 0,
+   "finalize": 0
+  },
+  "remoteRequests": 1,
+  "outcome": "PASS，7 条风险，状态“已审核（AI 审核员，非临床医生）”"
+ },
+ {
+  "framework": "DBOS 3.7.0",
+  "path": "timeout",
+  "title": "DBOS 3.7.0 · 远程超时",
+  "note": "4 秒超时，重试一次后失败；进程 B 恢复后只重跑审查",
+  "runs": {
+   "prepare": 1,
+   "local_extract": 1,
+   "remote_review": 3,
+   "validate": 1,
+   "await_review": 0,
+   "finalize": 0
+  },
+  "remoteRequests": 3,
+  "outcome": "PASS，7 条风险，状态“已审核（AI 审核员，非临床医生）”"
+ },
+ {
+  "framework": "DBOS 3.7.0",
+  "path": "returned",
+  "title": "DBOS 3.7.0 · 人工退回",
+  "note": "进程 A 停在闸门；进程 B 退回一次，再审核通过",
+  "runs": {
+   "prepare": 1,
+   "local_extract": 1,
+   "remote_review": 2,
+   "validate": 2,
+   "await_review": 0,
+   "finalize": 0
+  },
+  "remoteRequests": 2,
+  "outcome": "PASS，8 条风险，状态“已审核（AI 审核员，非临床医生）”"
+ }
+]

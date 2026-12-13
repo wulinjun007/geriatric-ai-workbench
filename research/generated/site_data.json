@@ -1,0 +1,4779 @@
+{
+ "retrieved": "2026-12-13",
+ "queries": [
+  {
+   "text": "comprehensive geriatric assessment",
+   "hits": 4
+  },
+  {
+   "text": "STOPP START criteria",
+   "hits": 7
+  },
+  {
+   "text": "Beers criteria",
+   "hits": 25
+  },
+  {
+   "text": "deprescribing",
+   "hits": 32
+  },
+  {
+   "text": "medication review LLM",
+   "hits": 12
+  },
+  {
+   "text": "elderly care agent LLM",
+   "hits": 11
+  },
+  {
+   "text": "dementia agent LLM",
+   "hits": 6
+  },
+  {
+   "text": "养老 智能体",
+   "hits": 8
+  },
+  {
+   "text": "老年 医疗 大模型",
+   "hits": 2
+  },
+  {
+   "text": "polypharmacy",
+   "hits": 299
+  },
+  {
+   "text": "geriatric",
+   "hits": 658
+  },
+  {
+   "text": "clinical agent workflow human in the loop review",
+   "hits": 3
+  },
+  {
+   "text": "de-identification PHI LLM local",
+   "hits": 4
+  },
+  {
+   "text": "durable execution AI agent",
+   "hits": 353
+  },
+  {
+   "text": "human in the loop agent approval workflow",
+   "hits": 516
+  },
+  {
+   "text": "LLM observability tracing open source self-hosted",
+   "hits": 20
+  },
+  {
+   "text": "LLM evaluation healthcare benchmark",
+   "hits": 34
+  },
+  {
+   "text": "topic:ai-agents topic:healthcare",
+   "hits": 450
+  }
+ ],
+ "population": [
+  {
+   "year": 2022,
+   "total": 141175,
+   "p60": 28004,
+   "pct60": 19.8,
+   "pct65": 14.9,
+   "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230228_1919011.html"
+  },
+  {
+   "year": 2023,
+   "total": 140967,
+   "p60": 29697,
+   "pct60": 21.1,
+   "pct65": 15.4,
+   "url": "https://www.stats.gov.cn/sj/zxfb/202402/t20240228_1947915.html"
+  },
+  {
+   "year": 2024,
+   "total": 140828,
+   "p60": 31031,
+   "pct60": 22.0,
+   "pct65": 15.6,
+   "url": "https://www.stats.gov.cn/sj/zxfb/202502/t20250228_1958817.html"
+  },
+  {
+   "year": 2025,
+   "total": 140489,
+   "p60": 32338,
+   "pct60": 23.0,
+   "pct65": 15.9,
+   "url": "https://www.stats.gov.cn/sj/zxfb/202602/t20260228_1962662.html"
+  }
+ ],
+ "projects": [
+  {
+   "id": "pydantic",
+   "repo": "pydantic/pydantic-ai",
+   "name": "Pydantic AI",
+   "url": "https://github.com/pydantic/pydantic-ai",
+   "kind": "代码框架",
+   "step": "带类型约束的智能体：结构化输出、工具审批、持久化执行",
+   "stars": 21672,
+   "version": "v2.81.0",
+   "versionDate": "2026-12-11",
+   "license": "MIT",
+   "licenseNote": "框架本身 MIT；配套的 Logfire 是商业托管服务，可以不用。",
+   "status": "实测通过",
+   "scores": {
+    "fit": 12,
+    "hybrid": 11,
+    "trace": 9,
+    "care": 10,
+    "total": 10.9
+   },
+   "sub": {
+    "B1": 4,
+    "B2": 3,
+    "B3": 3,
+    "B4": 2,
+    "L1": 3,
+    "L2": 3,
+    "L3": 3,
+    "L4": 2,
+    "R1": 2,
+    "R2": 4,
+    "R3": 3,
+    "M1": 4,
+    "M2": 4,
+    "M3": 2
+   },
+   "facts": {
+    "client": {
+     "text": "进程内 SDK，自带浏览器聊天界面（Agent.to_web）",
+     "tone": "partial"
+    },
+    "inference": {
+     "text": "几十家供应商，本地走 OllamaModel",
+     "tone": "yes"
+    },
+    "storage": {
+     "text": "StepStore：内存、文件、SQLite、Postgres 都有",
+     "tone": "yes"
+    },
+    "handoff": {
+     "text": "agent 当作另一个 agent 的工具，另有 SubAgents 能力",
+     "tone": "yes"
+    },
+    "trace": {
+     "text": "内置 OpenTelemetry，可接任意后端",
+     "tone": "partial"
+    },
+    "recovery": {
+     "text": "DBOSDurability / TemporalDurability 把每次模型请求记成步骤，重启后重放",
+     "tone": "yes"
+    },
+    "review": {
+     "text": "工具加 requires_approval，本轮 run 以“待审批”结束，审批后带原历史续跑",
+     "tone": "yes"
+    },
+    "switching": {
+     "manual": {
+      "text": "构造时或单次运行指定模型",
+      "tone": "yes"
+     },
+     "routing": {
+      "text": "ModelFallback：失败或被拒时换下一个",
+      "tone": "yes"
+     },
+     "multi": {
+      "text": "agent 委派与 SubAgents",
+      "tone": "yes"
+     }
+    }
+   },
+   "borrow": "把“模型输出必须符合这个类型”写进代码：output_type 用 Pydantic 模型，解析失败就把错误回喂给模型重答。试跑里正是这一步让我发现本地小模型的结构化输出不可靠。",
+   "caveats": "v2 有大量重命名，网上大量教程还是 v1 写法；Harness 部分仍是 0.x。",
+   "command": "pip install 'pydantic-ai-slim[openai,ollama,dbos]' dbos\npython research/scripts/trial_pydantic.py 1 runs/pydantic 18778\npython research/scripts/trial_pydantic.py 2 runs/pydantic 18778",
+   "passWhen": "第二个进程启动后三个工作流都变 SUCCESS；prepare 执行 1 次；三个路径的远程请求数分别为 1、3、2",
+   "diagram": {
+    "caption": "Pydantic AI 2.81.0 文档与 trial_pydantic.py 的实测重绘；持久化交给 DBOSDurability",
+    "nodes": [
+     {
+      "id": "case",
+      "label": "病例 JSON",
+      "zone": "local",
+      "note": "含直接标识符"
+     },
+     {
+      "id": "redact",
+      "label": "规则脱敏",
+      "zone": "local",
+      "note": "@DBOS.step"
+     },
+     {
+      "id": "extract",
+      "label": "本地抽取",
+      "zone": "local",
+      "note": "output_type 校验"
+     },
+     {
+      "id": "review",
+      "label": "远程审查",
+      "zone": "remote",
+      "note": "StepConfig 超时"
+     },
+     {
+      "id": "human",
+      "label": "DBOS.recv",
+      "zone": "human",
+      "note": "审批放行"
+     },
+     {
+      "id": "final",
+      "label": "落稿",
+      "zone": "local",
+      "note": ""
+     }
+    ],
+    "edges": [
+     [
+      "case",
+      "redact"
+     ],
+     [
+      "redact",
+      "extract"
+     ],
+     [
+      "extract",
+      "review"
+     ],
+     [
+      "review",
+      "human"
+     ],
+     [
+      "human",
+      "final"
+     ],
+     [
+      "human",
+      "review",
+      "return"
+     ]
+    ]
+   },
+   "shots": [
+    {
+     "src": "./img/shots/pydantic-web-ui-w.jpg",
+     "alt": "Pydantic AI 官方 Web Chat 界面截图",
+     "caption": "官方 Web Chat 界面：同一个 agent 既能跑在终端，也能起一个本地网页",
+     "source": "pydantic-ai 文档",
+     "href": "https://github.com/pydantic/pydantic-ai/tree/main/docs"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "持久化执行",
+     "url": "https://github.com/pydantic/pydantic-ai/blob/main/docs/durable_execution/overview.md",
+     "quote": "Pydantic AI agents run durably, surviving crashes and restarts, on Temporal, DBOS, Prefect, Restate, Hatchet…"
+    },
+    {
+     "label": "工具审批",
+     "url": "https://github.com/pydantic/pydantic-ai/blob/main/docs/deferred-tools.md",
+     "quote": "requires_approval=True"
+    },
+    {
+     "label": "结构校验",
+     "url": "https://github.com/pydantic/pydantic-ai/blob/main/docs/output.md",
+     "quote": "output_type"
+    }
+   ],
+   "rank": 1
+  },
+  {
+   "id": "goose",
+   "repo": "block/goose",
+   "name": "goose",
+   "url": "https://github.com/block/goose",
+   "kind": "本地客户端",
+   "step": "桌面端：本地模型、MCP 工具、审批与中断续跑",
+   "stars": 57593,
+   "version": "无 release",
+   "versionDate": "—",
+   "license": "Apache-2.0",
+   "licenseNote": "",
+   "status": "源码或文档可见",
+   "scores": {
+    "fit": 11,
+    "hybrid": 11,
+    "trace": 8,
+    "care": 8,
+    "total": 10.1
+   },
+   "sub": {
+    "B1": 3,
+    "B2": 3,
+    "B3": 3,
+    "B4": 2,
+    "L1": 3,
+    "L2": 3,
+    "L3": 3,
+    "L4": 2,
+    "R1": 3,
+    "R2": 3,
+    "R3": 2,
+    "M1": 3,
+    "M2": 3,
+    "M3": 2
+   },
+   "facts": {
+    "client": {
+     "text": "桌面应用加命令行，本地跑",
+     "tone": "yes"
+    },
+    "inference": {
+     "text": "本地模型可在进程内加载，也接 85 家以上供应商",
+     "tone": "yes"
+    },
+    "storage": {
+     "text": "会话与扩展在本地配置目录",
+     "tone": "yes"
+    },
+    "handoff": {
+     "text": "把子智能体当工具、按配方组合",
+     "tone": "partial"
+    },
+    "trace": {
+     "text": "界面里逐步显示工具调用与结果",
+     "tone": "yes"
+    },
+    "recovery": {
+     "text": "从保存的状态恢复：由应用提供存储，状态机决定下一步",
+     "tone": "yes"
+    },
+    "review": {
+     "text": "工具执行前有审批，可按操作类型配置",
+     "tone": "yes"
+    },
+    "switching": {
+     "manual": {
+      "text": "会话里随时换模型",
+      "tone": "yes"
+     },
+     "routing": {
+      "text": "按配方指定模型",
+      "tone": "partial"
+     },
+     "multi": {
+      "text": "子智能体与扩展",
+      "tone": "yes"
+     }
+    }
+   },
+   "borrow": "“从保存的状态恢复”交给宿主应用：框架只定义状态机，存储和恢复时机由使用方决定。对本地客户端来说，这比隐藏的自动保存更可控。",
+   "caveats": "桌面端能力随版本变化快，扩展生态质量参差。",
+   "command": "brew install block-goose-cli   # 或下载桌面版\n# 会话内 /model 切换模型",
+   "passWhen": "能加载本地模型并与 MCP 工具完成一次带审批的调用",
+   "diagram": {
+    "caption": "goose 1.63.0 README 重绘",
+    "nodes": [
+     {
+      "id": "ui",
+      "label": "桌面端 / CLI",
+      "zone": "local",
+      "note": ""
+     },
+     {
+      "id": "model",
+      "label": "本地模型",
+      "zone": "local",
+      "note": "进程内加载"
+     },
+     {
+      "id": "mcp",
+      "label": "MCP 工具",
+      "zone": "remote",
+      "note": ""
+     },
+     {
+      "id": "approve",
+      "label": "审批",
+      "zone": "human",
+      "note": ""
+     },
+     {
+      "id": "state",
+      "label": "保存的状态",
+      "zone": "local",
+      "note": ""
+     }
+    ],
+    "edges": [
+     [
+      "ui",
+      "model"
+     ],
+     [
+      "model",
+      "mcp"
+     ],
+     [
+      "mcp",
+      "approve"
+     ],
+     [
+      "approve",
+      "state"
+     ],
+     [
+      "state",
+      "ui",
+      "return"
+     ]
+    ]
+   },
+   "shots": [],
+   "evidence": [
+    {
+     "label": "恢复与本地模型",
+     "url": "https://github.com/block/goose",
+     "quote": "Resume from saved state."
+    }
+   ],
+   "rank": 2
+  },
+  {
+   "id": "langgraph",
+   "repo": "langchain-ai/langgraph",
+   "name": "LangGraph",
+   "url": "https://github.com/langchain-ai/langgraph",
+   "kind": "代码框架",
+   "step": "整条链路的骨架：检查点、人工闸门、断点续跑",
+   "stars": 46261,
+   "version": "1.3.3",
+   "versionDate": "2026-12-12",
+   "license": "MIT",
+   "licenseNote": "",
+   "status": "实测通过",
+   "scores": {
+    "fit": 10,
+    "hybrid": 10,
+    "trace": 8,
+    "care": 10,
+    "total": 9.6
+   },
+   "sub": {
+    "B1": 3,
+    "B2": 2,
+    "B3": 3,
+    "B4": 2,
+    "L1": 3,
+    "L2": 3,
+    "L3": 2,
+    "L4": 2,
+    "R1": 2,
+    "R2": 4,
+    "R3": 2,
+    "M1": 4,
+    "M2": 4,
+    "M3": 2
+   },
+   "facts": {
+    "client": {
+     "text": "进程内 SDK，没有自带界面",
+     "tone": "partial"
+    },
+    "inference": {
+     "text": "任何供应商，含 Ollama",
+     "tone": "yes"
+    },
+    "storage": {
+     "text": "检查点落在 SqliteSaver 的 SQLite 文件",
+     "tone": "yes"
+    },
+    "handoff": {
+     "text": "子图、Command 跳转、agent 当工具",
+     "tone": "yes"
+    },
+    "trace": {
+     "text": "开源侧只有开发态回调，可视化要另接 LangSmith",
+     "tone": "partial"
+    },
+    "recovery": {
+     "text": "检查点加节点 RetryPolicy；失败后 invoke(None) 从最后一步续跑",
+     "tone": "yes"
+    },
+    "review": {
+     "text": "interrupt() 暂停，Command(resume=…) 恢复",
+     "tone": "yes"
+    },
+    "switching": {
+     "manual": {
+      "text": "每个节点可指定不同模型",
+      "tone": "yes"
+     },
+     "routing": {
+      "text": "按节点配置",
+      "tone": "yes"
+     },
+     "multi": {
+      "text": "子图与 handoff",
+      "tone": "yes"
+     }
+    }
+   },
+   "borrow": "节点内部不直接等人，而是 interrupt() 抛出一次可恢复的中断，把“要人决定”写进状态机；进程退出再进来，从同一个 thread_id 接着走。",
+   "caveats": "1.x 改过 API；用之前先确认版本，网上大量教程还是 0.x。",
+   "command": "pip install langgraph langgraph-checkpoint-sqlite\npython research/scripts/trial_langgraph.py 1 runs/langgraph 18767\npython research/scripts/trial_langgraph.py 2 runs/langgraph 18767",
+   "passWhen": "第二个进程结束后三条路径 final_verdict 都是 PASS；prepare 与 local_extract 的执行次数都是 1",
+   "diagram": {
+    "caption": "LangGraph 1.3.3 文档与 trial_langgraph.py 的实测重绘；检查点用 SqliteSaver",
+    "nodes": [
+     {
+      "id": "case",
+      "label": "病例 JSON",
+      "zone": "local",
+      "note": ""
+     },
+     {
+      "id": "redact",
+      "label": "规则脱敏",
+      "zone": "local",
+      "note": "泄漏检查"
+     },
+     {
+      "id": "extract",
+      "label": "本地抽取",
+      "zone": "local",
+      "note": "Ollama"
+     },
+     {
+      "id": "review",
+      "label": "远程审查",
+      "zone": "remote",
+      "note": "RetryPolicy"
+     },
+     {
+      "id": "ckpt",
+      "label": "检查点",
+      "zone": "local",
+      "note": "SqliteSaver"
+     },
+     {
+      "id": "human",
+      "label": "interrupt()",
+      "zone": "human",
+      "note": "resume"
+     },
+     {
+      "id": "final",
+      "label": "落稿",
+      "zone": "local",
+      "note": ""
+     }
+    ],
+    "edges": [
+     [
+      "case",
+      "redact"
+     ],
+     [
+      "redact",
+      "extract"
+     ],
+     [
+      "extract",
+      "review"
+     ],
+     [
+      "review",
+      "ckpt"
+     ],
+     [
+      "ckpt",
+      "human"
+     ],
+     [
+      "human",
+      "final"
+     ],
+     [
+      "human",
+      "review",
+      "return"
+     ]
+    ]
+   },
+   "shots": [],
+   "evidence": [
+    {
+     "label": "人工闸门",
+     "url": "https://docs.langchain.com/oss/python/langgraph/interrupts",
+     "quote": "interrupt"
+    }
+   ],
+   "rank": 3
+  },
+  {
+   "id": "openhands",
+   "repo": "All-Hands-AI/OpenHands",
+   "name": "OpenHands",
+   "url": "https://github.com/All-Hands-AI/OpenHands",
+   "kind": "智能体工作台",
+   "step": "长期运行的智能体控制台：本地、远程、云端后端统一编排",
+   "stars": 95458,
+   "version": "无 release",
+   "versionDate": "—",
+   "license": "MIT",
+   "licenseNote": "",
+   "status": "源码或文档可见",
+   "scores": {
+    "fit": 8,
+    "hybrid": 11,
+    "trace": 7,
+    "care": 8,
+    "total": 8.7
+   },
+   "sub": {
+    "B1": 2,
+    "B2": 2,
+    "B3": 2,
+    "B4": 2,
+    "L1": 3,
+    "L2": 3,
+    "L3": 3,
+    "L4": 2,
+    "R1": 3,
+    "R2": 2,
+    "R3": 2,
+    "M1": 4,
+    "M2": 3,
+    "M3": 1
+   },
+   "facts": {
+    "client": {
+     "text": "自托管控制台，浏览器访问",
+     "tone": "yes"
+    },
+    "inference": {
+     "text": "各家模型，含本地兼容端点",
+     "tone": "yes"
+    },
+    "storage": {
+     "text": "会话与工作区在服务端",
+     "tone": "yes"
+    },
+    "handoff": {
+     "text": "ACP 兼容智能体可互相接管",
+     "tone": "partial"
+    },
+    "trace": {
+     "text": "Agent Canvas 展示每次运行的步骤与产物",
+     "tone": "yes"
+    },
+    "recovery": {
+     "text": "会话可恢复；没有逐步检查点语义",
+     "tone": "partial"
+    },
+    "review": {
+     "text": "自动化里可插入人工确认",
+     "tone": "partial"
+    },
+    "switching": {
+     "manual": {
+      "text": "每个会话选智能体与模型",
+      "tone": "yes"
+     },
+     "routing": {
+      "text": "按自动化配置",
+      "tone": "partial"
+     },
+     "multi": {
+      "text": "ACP 智能体协作",
+      "tone": "yes"
+     }
+    }
+   },
+   "borrow": "把“智能体”抽象成可替换的后端（ACP）：同一个控制台里，OpenHands 自己的、Claude Code、Codex 都能挂进来。",
+   "caveats": "偏软件开发场景，医疗文书要自己加护栏。",
+   "command": "docker run -it --rm -p 3000:3000 docker.all-hands.dev/all-hands-ai/openhands:latest",
+   "passWhen": "控制台里能启动一个会话并看到逐步执行记录",
+   "diagram": {
+    "caption": "OpenHands 1.54.0 README 重绘",
+    "nodes": [
+     {
+      "id": "canvas",
+      "label": "Agent Canvas",
+      "zone": "local",
+      "note": ""
+     },
+     {
+      "id": "acp",
+      "label": "ACP 智能体",
+      "zone": "local",
+      "note": ""
+     },
+     {
+      "id": "llm",
+      "label": "模型",
+      "zone": "remote",
+      "note": ""
+     },
+     {
+      "id": "sandbox",
+      "label": "沙箱",
+      "zone": "local",
+      "note": ""
+     },
+     {
+      "id": "human",
+      "label": "自动化确认",
+      "zone": "human",
+      "note": ""
+     }
+    ],
+    "edges": [
+     [
+      "canvas",
+      "acp"
+     ],
+     [
+      "acp",
+      "llm"
+     ],
+     [
+      "acp",
+      "sandbox"
+     ],
+     [
+      "sandbox",
+      "human"
+     ]
+    ]
+   },
+   "shots": [],
+   "evidence": [
+    {
+     "label": "ACP 智能体",
+     "url": "https://github.com/All-Hands-AI/OpenHands",
+     "quote": "any ACP-compatible agent across local, remote, and cloud backends"
+    }
+   ],
+   "rank": 4
+  },
+  {
+   "id": "dify",
+   "repo": "langgenius/dify",
+   "name": "Dify",
+   "url": "https://github.com/langgenius/dify",
+   "kind": "可视化编排",
+   "step": "给不写代码的人搭链路：画布、逐节点日志、Human Input 节点",
+   "stars": 162955,
+   "version": "1.21.0",
+   "versionDate": "2026-12-11",
+   "license": "Open Source License（改过的 Apache-2.0）",
+   "licenseNote": "禁多租户，前端 LOGO 不得移除",
+   "status": "官方演示可见",
+   "scores": {
+    "fit": 9,
+    "hybrid": 10,
+    "trace": 6,
+    "care": 8,
+    "total": 8.6
+   },
+   "sub": {
+    "B1": 3,
+    "B2": 2,
+    "B3": 2,
+    "B4": 2,
+    "L1": 3,
+    "L2": 3,
+    "L3": 2,
+    "L4": 2,
+    "R1": 3,
+    "R2": 1,
+    "R3": 2,
+    "M1": 4,
+    "M2": 2,
+    "M3": 2
+   },
+   "facts": {
+    "client": {
+     "text": "自托管 Web 界面，Docker Compose 启动",
+     "tone": "yes"
+    },
+    "inference": {
+     "text": "远程供应商加 Ollama、Xinference",
+     "tone": "yes"
+    },
+    "storage": {
+     "text": "Postgres 元数据，文件挂 Docker 卷",
+     "tone": "partial"
+    },
+    "handoff": {
+     "text": "工作流节点、子工作流、Agent 节点",
+     "tone": "yes"
+    },
+    "trace": {
+     "text": "Logs 有逐节点记录和 tracing 标签页",
+     "tone": "yes"
+    },
+    "recovery": {
+     "text": "节点级 Retry On Failure 与超时；崩溃后续跑文档没写",
+     "tone": "partial"
+    },
+    "review": {
+     "text": "Human Input 节点暂停，审阅人点按钮决定走向",
+     "tone": "yes"
+    },
+    "switching": {
+     "manual": {
+      "text": "画布上选模型",
+      "tone": "yes"
+     },
+     "routing": {
+      "text": "每节点可配不同模型",
+      "tone": "yes"
+     },
+     "multi": {
+      "text": "Agent 节点",
+      "tone": "yes"
+     }
+    }
+   },
+   "borrow": "Human Input 节点把“退回”做成画布上的一条分支：审阅人点 Approve 或 Regenerate，下游按 __action_id 接着走。",
+   "caveats": "许可不是 OSI 认可的开源许可；社区版的运行时不构成安全隔离边界。",
+   "command": "cd docker && cp .env.example .env\ndocker compose up -d\n# 打开 http://localhost/install",
+   "passWhen": "画布上 Human Input 暂停并能从 Webapp 提交；Logs 里能看到逐节点输入输出",
+   "diagram": {
+    "caption": "Dify 1.21.0 文档重绘；本次未启动实例",
+    "nodes": [
+     {
+      "id": "case",
+      "label": "病例输入",
+      "zone": "local",
+      "note": ""
+     },
+     {
+      "id": "canvas",
+      "label": "工作流画布",
+      "zone": "local",
+      "note": ""
+     },
+     {
+      "id": "extract",
+      "label": "LLM 节点",
+      "zone": "local",
+      "note": "Ollama"
+     },
+     {
+      "id": "review",
+      "label": "LLM 节点",
+      "zone": "remote",
+      "note": "Retry On Failure"
+     },
+     {
+      "id": "human",
+      "label": "Human Input",
+      "zone": "human",
+      "note": "Approve / Regenerate"
+     },
+     {
+      "id": "final",
+      "label": "输出",
+      "zone": "local",
+      "note": "Logs 留档"
+     }
+    ],
+    "edges": [
+     [
+      "case",
+      "canvas"
+     ],
+     [
+      "canvas",
+      "extract"
+     ],
+     [
+      "extract",
+      "review"
+     ],
+     [
+      "review",
+      "human"
+     ],
+     [
+      "human",
+      "final"
+     ],
+     [
+      "human",
+      "review",
+      "return"
+     ]
+    ]
+   },
+   "shots": [
+    {
+     "src": "./img/shots/dify-human-input-w.jpg",
+     "alt": "Dify 工作流里 Human Input 节点的官方截图",
+     "caption": "Human Input 节点在画布上暂停，等审阅人提交表单（官方文档截图）",
+     "source": "docs.dify.ai",
+     "href": "https://docs.dify.ai/en/guides/workflow/node/human-input"
+    },
+    {
+     "src": "./img/shots/dify-trace-w.jpg",
+     "alt": "Dify 运行历史的 tracing 标签页截图",
+     "caption": "运行历史里的 tracing 标签页：逐节点的输入、输出与耗时（官方文档截图）",
+     "source": "docs.dify.ai",
+     "href": "https://docs.dify.ai/en/guides/workflow"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "人工输入",
+     "url": "https://docs.dify.ai/en/guides/workflow/node/human-input.md",
+     "quote": "The Human Input node pauses workflows at key points to deliver a customizable request form"
+    }
+   ],
+   "rank": 5
+  },
+  {
+   "id": "deerflow",
+   "repo": "bytedance/deer-flow",
+   "name": "deer-flow",
+   "url": "https://github.com/bytedance/deer-flow",
+   "kind": "智能体工作台",
+   "step": "子智能体加沙箱的长任务编排，带计划确认",
+   "stars": 86406,
+   "version": "无 release",
+   "versionDate": "—",
+   "license": "MIT",
+   "licenseNote": "",
+   "status": "源码或文档可见",
+   "scores": {
+    "fit": 9,
+    "hybrid": 9,
+    "trace": 8,
+    "care": 7,
+    "total": 8.6
+   },
+   "sub": {
+    "B1": 2,
+    "B2": 2,
+    "B3": 3,
+    "B4": 2,
+    "L1": 3,
+    "L2": 2,
+    "L3": 2,
+    "L4": 2,
+    "R1": 3,
+    "R2": 3,
+    "R3": 2,
+    "M1": 3,
+    "M2": 3,
+    "M3": 1
+   },
+   "facts": {
+    "client": {
+     "text": "自托管 Web 界面",
+     "tone": "yes"
+    },
+    "inference": {
+     "text": "多家模型，可接本地",
+     "tone": "yes"
+    },
+    "storage": {
+     "text": "Redis 检查点缓存与会话存储",
+     "tone": "yes"
+    },
+    "handoff": {
+     "text": "子智能体分工，带沙箱",
+     "tone": "yes"
+    },
+    "trace": {
+     "text": "界面展示计划、步骤与工具输出",
+     "tone": "yes"
+    },
+    "recovery": {
+     "text": "Redis 检查点，可从中断处继续",
+     "tone": "yes"
+    },
+    "review": {
+     "text": "计划可先给人看再执行",
+     "tone": "yes"
+    },
+    "switching": {
+     "manual": {
+      "text": "按任务选模型",
+      "tone": "yes"
+     },
+     "routing": {
+      "text": "按子智能体配置",
+      "tone": "partial"
+     },
+     "multi": {
+      "text": "子智能体",
+      "tone": "yes"
+     }
+    }
+   },
+   "borrow": "先出计划、等人确认、再执行：把“要不要做”和“怎么做”分成两个时刻，长任务里这一步省掉会出事。",
+   "caveats": "研究预览性质强，接口变动快。",
+   "command": "git clone https://github.com/bytedance/deer-flow && cd deer-flow\nmake config && make docker-init",
+   "passWhen": "界面里能看到计划节点，确认后子智能体开始执行",
+   "diagram": {
+    "caption": "deer-flow 2.2.0 README 重绘",
+    "nodes": [
+     {
+      "id": "plan",
+      "label": "计划",
+      "zone": "human",
+      "note": ""
+     },
+     {
+      "id": "coord",
+      "label": "协调者",
+      "zone": "local",
+      "note": ""
+     },
+     {
+      "id": "sub",
+      "label": "子智能体",
+      "zone": "local",
+      "note": ""
+     },
+     {
+      "id": "sandbox",
+      "label": "沙箱",
+      "zone": "local",
+      "note": ""
+     },
+     {
+      "id": "llm",
+      "label": "模型",
+      "zone": "remote",
+      "note": ""
+     }
+    ],
+    "edges": [
+     [
+      "plan",
+      "coord"
+     ],
+     [
+      "coord",
+      "sub"
+     ],
+     [
+      "sub",
+      "sandbox"
+     ],
+     [
+      "sub",
+      "llm"
+     ],
+     [
+      "sandbox",
+      "plan",
+      "return"
+     ]
+    ]
+   },
+   "shots": [],
+   "evidence": [
+    {
+     "label": "检查点",
+     "url": "https://github.com/bytedance/deer-flow",
+     "quote": "Redis checkpoint history cache"
+    }
+   ],
+   "rank": 6
+  },
+  {
+   "id": "n8n",
+   "repo": "n8n-io/n8n",
+   "name": "n8n",
+   "url": "https://github.com/n8n-io/n8n",
+   "kind": "可视化编排",
+   "step": "通用自动化：执行记录、重试、Wait 节点挂起等人",
+   "stars": 214012,
+   "version": "n8n@3.5.6",
+   "versionDate": "2026-12-10",
+   "license": "Sustainable Use License",
+   "licenseNote": "仅限内部业务或非商业用途，.ee 源码需企业许可",
+   "status": "官方演示可见",
+   "scores": {
+    "fit": 7,
+    "hybrid": 11,
+    "trace": 8,
+    "care": 7,
+    "total": 8.4
+   },
+   "sub": {
+    "B1": 2,
+    "B2": 2,
+    "B3": 2,
+    "B4": 1,
+    "L1": 3,
+    "L2": 3,
+    "L3": 3,
+    "L4": 2,
+    "R1": 3,
+    "R2": 2,
+    "R3": 3,
+    "M1": 4,
+    "M2": 2,
+    "M3": 1
+   },
+   "facts": {
+    "client": {
+     "text": "自托管 Web 编辑器，默认 5678 端口",
+     "tone": "yes"
+    },
+    "inference": {
+     "text": "几十家聊天模型，可接 Ollama",
+     "tone": "yes"
+    },
+    "storage": {
+     "text": "默认 SQLite，可换 Postgres；执行数据在库里",
+     "tone": "yes"
+    },
+    "handoff": {
+     "text": "AI Agent Tool 节点可多层嵌套",
+     "tone": "yes"
+    },
+    "trace": {
+     "text": "Executions 列表点开任一节点看输入输出",
+     "tone": "yes"
+    },
+    "recovery": {
+     "text": "Retry On Fail、错误工作流、Wait 节点的 resumeUrl 挂起",
+     "tone": "yes"
+    },
+    "review": {
+     "text": "Human review for tool calls，审批走 Slack、Telegram 等渠道",
+     "tone": "yes"
+    },
+    "switching": {
+     "manual": {
+      "text": "画布上替换模型子节点",
+      "tone": "yes"
+     },
+     "routing": {
+      "text": "Model Selector 按规则选模型",
+      "tone": "yes"
+     },
+     "multi": {
+      "text": "AI Agent Tool",
+      "tone": "yes"
+     }
+    }
+   },
+   "borrow": "Wait 节点暂停时把执行数据卸载进数据库，条件满足再从 $execution.resumeUrl 续跑；这个“挂起不占进程”的做法可以直接借。",
+   "caveats": "fair-code 许可，不是 OSI 开源；转售和白标受限制。",
+   "command": "docker volume create n8n_data\ndocker run -it --rm -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n",
+   "passWhen": "Executions 里能看到每次运行的逐节点输入输出；Wait 节点恢复后同一次执行继续而不是新开一次",
+   "diagram": {
+    "caption": "n8n 3.5.6 README 与文档重绘",
+    "nodes": [
+     {
+      "id": "trigger",
+      "label": "Webhook / 表单",
+      "zone": "local",
+      "note": ""
+     },
+     {
+      "id": "agent",
+      "label": "AI Agent 节点",
+      "zone": "local",
+      "note": "Chat Model 子节点"
+     },
+     {
+      "id": "tool",
+      "label": "工具调用",
+      "zone": "remote",
+      "note": "审批门控"
+     },
+     {
+      "id": "wait",
+      "label": "Wait 节点",
+      "zone": "human",
+      "note": "resumeUrl"
+     },
+     {
+      "id": "out",
+      "label": "输出",
+      "zone": "local",
+      "note": "Executions 留档"
+     }
+    ],
+    "edges": [
+     [
+      "trigger",
+      "agent"
+     ],
+     [
+      "agent",
+      "tool"
+     ],
+     [
+      "tool",
+      "wait"
+     ],
+     [
+      "wait",
+      "out"
+     ],
+     [
+      "wait",
+      "agent",
+      "return"
+     ]
+    ]
+   },
+   "shots": [],
+   "evidence": [
+    {
+     "label": "执行记录",
+     "url": "https://docs.n8n.io/workflows/executions/",
+     "quote": "Executions"
+    }
+   ],
+   "rank": 7
+  },
+  {
+   "id": "openai-agents",
+   "repo": "OpenAI/openai-agents-python",
+   "name": "OpenAI Agents SDK",
+   "url": "https://github.com/OpenAI/openai-agents-python",
+   "kind": "代码框架",
+   "step": "交接（handoff）与工具审批的最小实现",
+   "stars": 31190,
+   "version": "v0.27.0",
+   "versionDate": "2026-12-09",
+   "license": "MIT",
+   "licenseNote": "默认 tracing 会把运行数据发到 OpenAI 平台",
+   "status": "源码或文档可见",
+   "scores": {
+    "fit": 8,
+    "hybrid": 10,
+    "trace": 6,
+    "care": 9,
+    "total": 8.3
+   },
+   "sub": {
+    "B1": 2,
+    "B2": 2,
+    "B3": 2,
+    "B4": 2,
+    "L1": 3,
+    "L2": 3,
+    "L3": 2,
+    "L4": 2,
+    "R1": 2,
+    "R2": 2,
+    "R3": 2,
+    "M1": 4,
+    "M2": 4,
+    "M3": 1
+   },
+   "facts": {
+    "client": {
+     "text": "进程内 SDK，自带终端循环与关系图",
+     "tone": "partial"
+    },
+    "inference": {
+     "text": "默认 OpenAI，也可指向任何兼容端点（含 Ollama）",
+     "tone": "yes"
+    },
+    "storage": {
+     "text": "SQLite / Redis / Postgres 会话",
+     "tone": "yes"
+    },
+    "handoff": {
+     "text": "Handoffs：模型调用 transfer_to_<agent> 交出控制权",
+     "tone": "yes"
+    },
+    "trace": {
+     "text": "记录生成、工具、交接、护栏；默认发到 OpenAI 平台",
+     "tone": "partial"
+    },
+    "recovery": {
+     "text": "只有围绕审批的暂停与 RunState 序列化；没有通用检查点",
+     "tone": "partial"
+    },
+    "review": {
+     "text": "工具加 needs_approval，暂停后 approve / reject 再续跑",
+     "tone": "yes"
+    },
+    "switching": {
+     "manual": {
+      "text": "每个 agent 指定模型",
+      "tone": "yes"
+     },
+     "routing": {
+      "text": "只做到每个 agent 各配模型，没有自动路由",
+      "tone": "partial"
+     },
+     "multi": {
+      "text": "Handoffs",
+      "tone": "yes"
+     }
+    }
+   },
+   "borrow": "交接写成工具调用：transfer_to_<agent> 是模型可以自己选的工具，交接因此可被追踪、可被限制。",
+   "caveats": "仍是 0.x，次版本就可能破坏兼容；默认 tracing 会把数据发到 OpenAI，医疗场景要先关掉。",
+   "command": "pip install openai-agents\npython -c \"from agents import Agent; print(Agent)\"",
+   "passWhen": "能跑通官方 examples 里的 handoff 示例，并在 trace 里看到 transfer_to_ 调用",
+   "diagram": {
+    "caption": "OpenAI Agents SDK 0.27.0 文档重绘",
+    "nodes": [
+     {
+      "id": "triage",
+      "label": "分诊 agent",
+      "zone": "local",
+      "note": ""
+     },
+     {
+      "id": "spec",
+      "label": "专科 agent",
+      "zone": "local",
+      "note": "handoff"
+     },
+     {
+      "id": "tool",
+      "label": "工具",
+      "zone": "remote",
+      "note": "needs_approval"
+     },
+     {
+      "id": "human",
+      "label": "审批",
+      "zone": "human",
+      "note": ""
+     },
+     {
+      "id": "out",
+      "label": "结果",
+      "zone": "local",
+      "note": ""
+     }
+    ],
+    "edges": [
+     [
+      "triage",
+      "spec"
+     ],
+     [
+      "spec",
+      "tool"
+     ],
+     [
+      "tool",
+      "human"
+     ],
+     [
+      "human",
+      "out"
+     ],
+     [
+      "human",
+      "spec",
+      "return"
+     ]
+    ]
+   },
+   "shots": [
+    {
+     "src": "./img/shots/openai-agents-orchestration-w.jpg",
+     "alt": "OpenAI Agents SDK 文档里的智能体编排示意图",
+     "caption": "官方文档的编排示意：分诊 agent 把任务交接给专科 agent",
+     "source": "GitHub 文档",
+     "href": "https://github.com/openai/openai-agents-python/tree/main/docs"
+    },
+    {
+     "src": "./img/shots/openai-agents-graph-w.jpg",
+     "alt": "OpenAI Agents SDK 生成的智能体关系图",
+     "caption": "draw_graph 生成的关系图：agent、工具与 handoff 的连边",
+     "source": "GitHub 文档",
+     "href": "https://github.com/openai/openai-agents-python/tree/main/docs"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "交接",
+     "url": "https://openai.github.io/openai-agents-python/handoffs/",
+     "quote": "transfer_to_"
+    },
+    {
+     "label": "工具审批",
+     "url": "https://openai.github.io/openai-agents-python/human_in_the_loop/",
+     "quote": "needs_approval"
+    }
+   ],
+   "rank": 8
+  },
+  {
+   "id": "openwebui",
+   "repo": "open-webui/open-webui",
+   "name": "Open WebUI",
+   "url": "https://github.com/open-webui/open-webui",
+   "kind": "本地客户端",
+   "step": "自托管对话界面：本地与远程模型并列，可挂智能体",
+   "stars": 160942,
+   "version": "无 release",
+   "versionDate": "—",
+   "license": "Open WebUI License（BSD-3 加品牌条款）",
+   "licenseNote": "保留品牌标识；企业版另有许可",
+   "status": "源码或文档可见",
+   "scores": {
+    "fit": 8,
+    "hybrid": 11,
+    "trace": 5,
+    "care": 8,
+    "total": 8.3
+   },
+   "sub": {
+    "B1": 2,
+    "B2": 3,
+    "B3": 2,
+    "B4": 1,
+    "L1": 3,
+    "L2": 3,
+    "L3": 3,
+    "L4": 2,
+    "R1": 2,
+    "R2": 2,
+    "R3": 1,
+    "M1": 4,
+    "M2": 3,
+    "M3": 1
+   },
+   "facts": {
+    "client": {
+     "text": "自托管网页界面，也有原生桌面版",
+     "tone": "yes"
+    },
+    "inference": {
+     "text": "Ollama 加任意 OpenAI 兼容端点",
+     "tone": "yes"
+    },
+    "storage": {
+     "text": "SQLite 或 Postgres，文件落本机卷",
+     "tone": "yes"
+    },
+    "handoff": {
+     "text": "通过 ACP 挂智能体，交接由外部智能体负责",
+     "tone": "partial"
+    },
+    "trace": {
+     "text": "对话历史可查，缺逐步执行视图",
+     "tone": "partial"
+    },
+    "recovery": {
+     "text": "单轮对话，没有检查点",
+     "tone": "no"
+    },
+    "review": {
+     "text": "没有内置审核队列",
+     "tone": "no"
+    },
+    "switching": {
+     "manual": {
+      "text": "模型下拉框切换",
+      "tone": "yes"
+     },
+     "routing": {
+      "text": "按模型预设或管道分流",
+      "tone": "partial"
+     },
+     "multi": {
+      "text": "ACP 智能体",
+      "tone": "yes"
+     }
+    }
+   },
+   "borrow": "把“本地模型”和“远程模型”放进同一个下拉框，用户在同一个界面里换，不必改配置。这是本地客户端最该先做对的一件事。",
+   "caveats": "不是 OSI 许可；插件（Pipelines）质量差异大。",
+   "command": "docker run -d -p 3000:8080 -v open-webui:/app/backend/data ghcr.io/open-webui/open-webui:main",
+   "passWhen": "界面里同时能看到 Ollama 本地模型和一个远程模型，切换后对话正常",
+   "diagram": {
+    "caption": "Open WebUI 0.14.0 README 重绘",
+    "nodes": [
+     {
+      "id": "ui",
+      "label": "浏览器 / 桌面端",
+      "zone": "local",
+      "note": ""
+     },
+     {
+      "id": "local",
+      "label": "Ollama",
+      "zone": "local",
+      "note": ""
+     },
+     {
+      "id": "remote",
+      "label": "远程供应商",
+      "zone": "remote",
+      "note": ""
+     },
+     {
+      "id": "acp",
+      "label": "ACP 智能体",
+      "zone": "human",
+      "note": ""
+     }
+    ],
+    "edges": [
+     [
+      "ui",
+      "local"
+     ],
+     [
+      "ui",
+      "remote"
+     ],
+     [
+      "ui",
+      "acp"
+     ]
+    ]
+   },
+   "shots": [],
+   "evidence": [
+    {
+     "label": "本地与远程",
+     "url": "https://github.com/open-webui/open-webui",
+     "quote": "Connect local models through Ollama"
+    }
+   ],
+   "rank": 9
+  },
+  {
+   "id": "adk",
+   "repo": "google/adk-python",
+   "name": "Agent Development Kit",
+   "url": "https://github.com/google/adk-python",
+   "kind": "代码框架",
+   "step": "工作流式编排：顺序、并行、循环，加人工介入节点",
+   "stars": 22641,
+   "version": "无 release",
+   "versionDate": "—",
+   "license": "Apache-2.0",
+   "licenseNote": "",
+   "status": "源码或文档可见",
+   "scores": {
+    "fit": 8,
+    "hybrid": 9,
+    "trace": 6,
+    "care": 10,
+    "total": 8.1
+   },
+   "sub": {
+    "B1": 2,
+    "B2": 2,
+    "B3": 2,
+    "B4": 2,
+    "L1": 3,
+    "L2": 2,
+    "L3": 2,
+    "L4": 2,
+    "R1": 2,
+    "R2": 2,
+    "R3": 2,
+    "M1": 4,
+    "M2": 4,
+    "M3": 2
+   },
+   "facts": {
+    "client": {
+     "text": "代码框架，自带 adk web 开发界面",
+     "tone": "yes"
+    },
+    "inference": {
+     "text": "优先 Gemini，也可接其他模型",
+     "tone": "yes"
+    },
+    "storage": {
+     "text": "会话状态由 SessionService 管理",
+     "tone": "yes"
+    },
+    "handoff": {
+     "text": "任务式委派，多轮交接",
+     "tone": "yes"
+    },
+    "trace": {
+     "text": "adk web 里能看到事件流与工具调用",
+     "tone": "yes"
+    },
+    "recovery": {
+     "text": "有状态管理与重试，但没有事件溯源",
+     "tone": "partial"
+    },
+    "review": {
+     "text": "工作流里有 human-in-the-loop 节点",
+     "tone": "yes"
+    },
+    "switching": {
+     "manual": {
+      "text": "每个 agent 指定模型",
+      "tone": "yes"
+     },
+     "routing": {
+      "text": "按节点配置",
+      "tone": "yes"
+     },
+     "multi": {
+      "text": "层级式多智能体",
+      "tone": "yes"
+     }
+    }
+   },
+   "borrow": "把编排写成代码里的节点：顺序、并行、循环、人工介入都是同一个抽象，评审时能直接读代码看出流程。",
+   "caveats": "文档与 API 仍在快速变化；对 Gemini 的适配最完整。",
+   "command": "pip install google-adk\nadk web",
+   "passWhen": "adk web 里能跑通一个含人工确认节点的顺序工作流",
+   "diagram": {
+    "caption": "ADK 2.16.1 README 重绘",
+    "nodes": [
+     {
+      "id": "seq",
+      "label": "顺序工作流",
+      "zone": "local",
+      "note": ""
+     },
+     {
+      "id": "agent",
+      "label": "LLM agent",
+      "zone": "local",
+      "note": ""
+     },
+     {
+      "id": "tool",
+      "label": "工具",
+      "zone": "remote",
+      "note": ""
+     },
+     {
+      "id": "gate",
+      "label": "人工介入",
+      "zone": "human",
+      "note": ""
+     },
+     {
+      "id": "ui",
+      "label": "adk web",
+      "zone": "human",
+      "note": ""
+     }
+    ],
+    "edges": [
+     [
+      "seq",
+      "agent"
+     ],
+     [
+      "agent",
+      "tool"
+     ],
+     [
+      "tool",
+      "gate"
+     ],
+     [
+      "gate",
+      "ui"
+     ],
+     [
+      "ui",
+      "seq",
+      "return"
+     ]
+    ]
+   },
+   "shots": [
+    {
+     "src": "./img/shots/adk-web-ui-w.jpg",
+     "alt": "ADK 开发界面截图",
+     "caption": "adk web：左侧事件流，右侧对话与工具调用（官方仓库截图）",
+     "source": "google/adk-python assets",
+     "href": "https://github.com/google/adk-python"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "人工介入",
+     "url": "https://google.github.io/adk-docs/",
+     "quote": "human-in-the-loop"
+    }
+   ],
+   "rank": 10
+  },
+  {
+   "id": "langflow",
+   "repo": "langflow-ai/langflow",
+   "name": "Langflow",
+   "url": "https://github.com/langflow-ai/langflow",
+   "kind": "可视化编排",
+   "step": "画布即代码：可视化搭流程，同时导出 API 与 MCP 服务",
+   "stars": 157248,
+   "version": "v1.14.0",
+   "versionDate": "2026-12-08",
+   "license": "MIT",
+   "licenseNote": "",
+   "status": "源码或文档可见",
+   "scores": {
+    "fit": 7,
+    "hybrid": 11,
+    "trace": 5,
+    "care": 8,
+    "total": 7.9
+   },
+   "sub": {
+    "B1": 2,
+    "B2": 2,
+    "B3": 2,
+    "B4": 1,
+    "L1": 3,
+    "L2": 3,
+    "L3": 2,
+    "L4": 3,
+    "R1": 3,
+    "R2": 1,
+    "R3": 1,
+    "M1": 4,
+    "M2": 3,
+    "M3": 1
+   },
+   "facts": {
+    "client": {
+     "text": "自托管网页画布",
+     "tone": "yes"
+    },
+    "inference": {
+     "text": "各家模型，可接本地",
+     "tone": "yes"
+    },
+    "storage": {
+     "text": "流程与运行记录存数据库",
+     "tone": "yes"
+    },
+    "handoff": {
+     "text": "多智能体编排组件",
+     "tone": "partial"
+    },
+    "trace": {
+     "text": "Playground 逐步执行，可单步跑",
+     "tone": "partial"
+    },
+    "recovery": {
+     "text": "没有恢复语义",
+     "tone": "no"
+    },
+    "review": {
+     "text": "没有审核队列",
+     "tone": "no"
+    },
+    "switching": {
+     "manual": {
+      "text": "组件里选模型",
+      "tone": "yes"
+     },
+     "routing": {
+      "text": "按组件配置",
+      "tone": "yes"
+     },
+     "multi": {
+      "text": "智能体组件",
+      "tone": "yes"
+     }
+    }
+   },
+   "borrow": "流程搭完立刻变成 API 和 MCP 服务：同一份画布既是原型也是接口，省掉“演示到上线”那一段重写。",
+   "caveats": "画布复杂后难以版本管理。",
+   "command": "uv pip install langflow\nlangflow run",
+   "passWhen": "画布上单步执行能看到每个组件的输入输出",
+   "diagram": {
+    "caption": "Langflow 1.14.0 README 重绘",
+    "nodes": [
+     {
+      "id": "canvas",
+      "label": "画布",
+      "zone": "local",
+      "note": ""
+     },
+     {
+      "id": "comp",
+      "label": "组件",
+      "zone": "local",
+      "note": ""
+     },
+     {
+      "id": "llm",
+      "label": "模型",
+      "zone": "remote",
+      "note": ""
+     },
+     {
+      "id": "api",
+      "label": "API / MCP",
+      "zone": "remote",
+      "note": ""
+     },
+     {
+      "id": "play",
+      "label": "Playground",
+      "zone": "human",
+      "note": ""
+     }
+    ],
+    "edges": [
+     [
+      "canvas",
+      "comp"
+     ],
+     [
+      "comp",
+      "llm"
+     ],
+     [
+      "canvas",
+      "api"
+     ],
+     [
+      "comp",
+      "play"
+     ]
+    ]
+   },
+   "shots": [],
+   "evidence": [
+    {
+     "label": "单步调试",
+     "url": "https://github.com/langflow-ai/langflow",
+     "quote": "Interactive playground"
+    }
+   ],
+   "rank": 11
+  },
+  {
+   "id": "ragflow",
+   "repo": "infiniflow/ragflow",
+   "name": "RAGFlow",
+   "url": "https://github.com/infiniflow/ragflow",
+   "kind": "知识库",
+   "step": "带引用的检索：分块可视化、可回溯的出处",
+   "stars": 95489,
+   "version": "无 release",
+   "versionDate": "—",
+   "license": "Apache-2.0",
+   "licenseNote": "",
+   "status": "源码或文档可见",
+   "scores": {
+    "fit": 7,
+    "hybrid": 10,
+    "trace": 4,
+    "care": 8,
+    "total": 7.4
+   },
+   "sub": {
+    "B1": 3,
+    "B2": 2,
+    "B3": 1,
+    "B4": 1,
+    "L1": 3,
+    "L2": 3,
+    "L3": 2,
+    "L4": 2,
+    "R1": 2,
+    "R2": 1,
+    "R3": 1,
+    "M1": 4,
+    "M2": 3,
+    "M3": 1
+   },
+   "facts": {
+    "client": {
+     "text": "自托管 Web 界面",
+     "tone": "yes"
+    },
+    "inference": {
+     "text": "接各家模型，可接本地推理",
+     "tone": "yes"
+    },
+    "storage": {
+     "text": "文档、分块与向量落库",
+     "tone": "yes"
+    },
+    "handoff": {
+     "text": "Agentic 检索可多步，但不是多智能体",
+     "tone": "partial"
+    },
+    "trace": {
+     "text": "分块可点开看原文位置",
+     "tone": "partial"
+    },
+    "recovery": {
+     "text": "检索任务，没有恢复语义",
+     "tone": "no"
+    },
+    "review": {
+     "text": "分块可视化，允许人工介入",
+     "tone": "partial"
+    },
+    "switching": {
+     "manual": {
+      "text": "按知识库配置模型",
+      "tone": "yes"
+     },
+     "routing": {
+      "text": "按思考档位切换",
+      "tone": "partial"
+     },
+     "multi": {
+      "text": "无",
+      "tone": "no"
+     }
+    }
+   },
+   "borrow": "把引用做到“能点回原文的那一块”：不是给个文档名，而是高亮到具体分块。医疗建议要的可核性就是这个粒度。",
+   "caveats": "部署重，要吃内存；中文分块效果取决于模板。",
+   "command": "docker compose -f docker/docker-compose.yml up -d",
+   "passWhen": "上传一份指南 PDF，提问后能看到答案引用的具体分块",
+   "diagram": {
+    "caption": "RAGFlow 1.1.0 README 重绘",
+    "nodes": [
+     {
+      "id": "doc",
+      "label": "指南 PDF",
+      "zone": "local",
+      "note": ""
+     },
+     {
+      "id": "chunk",
+      "label": "模板分块",
+      "zone": "local",
+      "note": ""
+     },
+     {
+      "id": "idx",
+      "label": "索引",
+      "zone": "local",
+      "note": ""
+     },
+     {
+      "id": "ans",
+      "label": "答案",
+      "zone": "remote",
+      "note": ""
+     },
+     {
+      "id": "cite",
+      "label": "分块引用",
+      "zone": "human",
+      "note": ""
+     }
+    ],
+    "edges": [
+     [
+      "doc",
+      "chunk"
+     ],
+     [
+      "chunk",
+      "idx"
+     ],
+     [
+      "idx",
+      "ans"
+     ],
+     [
+      "ans",
+      "cite"
+     ],
+     [
+      "cite",
+      "ans",
+      "return"
+     ]
+    ]
+   },
+   "shots": [],
+   "evidence": [
+    {
+     "label": "可溯引用",
+     "url": "https://github.com/infiniflow/ragflow",
+     "quote": "Grounded citations with reduced hallucinations"
+    }
+   ],
+   "rank": 12
+  },
+  {
+   "id": "crewai",
+   "repo": "crewAIInc/crewAI",
+   "name": "CrewAI",
+   "url": "https://github.com/crewAIInc/crewAI",
+   "kind": "代码框架",
+   "step": "角色分工：Crews 管协作，Flows 管事件驱动的确定性",
+   "stars": 61815,
+   "version": "无 release",
+   "versionDate": "—",
+   "license": "MIT",
+   "licenseNote": "",
+   "status": "源码或文档可见",
+   "scores": {
+    "fit": 7,
+    "hybrid": 9,
+    "trace": 5,
+    "care": 9,
+    "total": 7.4
+   },
+   "sub": {
+    "B1": 2,
+    "B2": 2,
+    "B3": 2,
+    "B4": 1,
+    "L1": 3,
+    "L2": 2,
+    "L3": 2,
+    "L4": 2,
+    "R1": 2,
+    "R2": 2,
+    "R3": 1,
+    "M1": 4,
+    "M2": 4,
+    "M3": 1
+   },
+   "facts": {
+    "client": {
+     "text": "进程内 Python 库，另有 Studio",
+     "tone": "partial"
+    },
+    "inference": {
+     "text": "各家模型，可接本地",
+     "tone": "yes"
+    },
+    "storage": {
+     "text": "记忆与知识可落本地或外部库",
+     "tone": "yes"
+    },
+    "handoff": {
+     "text": "Crews 角色协作，Flows 事件驱动",
+     "tone": "yes"
+    },
+    "trace": {
+     "text": "执行日志较粗，细粒度要另接",
+     "tone": "partial"
+    },
+    "recovery": {
+     "text": "没有检查点，靠重跑",
+     "tone": "no"
+    },
+    "review": {
+     "text": "流程里可插入人工复核任务",
+     "tone": "yes"
+    },
+    "switching": {
+     "manual": {
+      "text": "每个 agent 指定模型",
+      "tone": "yes"
+     },
+     "routing": {
+      "text": "按 agent 配置",
+      "tone": "yes"
+     },
+     "multi": {
+      "text": "Crews 与委派",
+      "tone": "yes"
+     }
+    }
+   },
+   "borrow": "把“角色”当第一类对象：每个角色有自己的目标、工具和模型。对多学科会诊这种场景，映射关系很自然。",
+   "caveats": "自主性高、可控性弱，医疗场景必须配确定性 Flow。",
+   "command": "pip install crewai crewai-tools\ncrewai create crew sample",
+   "passWhen": "一个两角色的 crew 能跑完并把各自输出分开保存",
+   "diagram": {
+    "caption": "CrewAI 1.15.52 README 重绘",
+    "nodes": [
+     {
+      "id": "flow",
+      "label": "Flow",
+      "zone": "local",
+      "note": "事件驱动"
+     },
+     {
+      "id": "a1",
+      "label": "角色 A",
+      "zone": "local",
+      "note": ""
+     },
+     {
+      "id": "a2",
+      "label": "角色 B",
+      "zone": "local",
+      "note": ""
+     },
+     {
+      "id": "llm",
+      "label": "模型",
+      "zone": "remote",
+      "note": ""
+     },
+     {
+      "id": "rev",
+      "label": "人工复核",
+      "zone": "human",
+      "note": ""
+     }
+    ],
+    "edges": [
+     [
+      "flow",
+      "a1"
+     ],
+     [
+      "a1",
+      "a2"
+     ],
+     [
+      "a2",
+      "llm"
+     ],
+     [
+      "llm",
+      "rev"
+     ],
+     [
+      "rev",
+      "flow",
+      "return"
+     ]
+    ]
+   },
+   "shots": [],
+   "evidence": [
+    {
+     "label": "两类编排",
+     "url": "https://github.com/crewAIInc/crewAI",
+     "quote": "autonomous agent collaboration through Crews and precise, event-driven control through Flows"
+    }
+   ],
+   "rank": 13
+  },
+  {
+   "id": "promptfoo",
+   "repo": "promptfoo/promptfoo",
+   "name": "promptfoo",
+   "url": "https://github.com/promptfoo/promptfoo",
+   "kind": "评测与红队",
+   "step": "回归测试：同一批样本跑多个模型，用断言判对错",
+   "stars": 28309,
+   "version": "无 release",
+   "versionDate": "—",
+   "license": "MIT",
+   "licenseNote": "已并入 OpenAI，仍保持 MIT",
+   "status": "源码或文档可见",
+   "scores": {
+    "fit": 6,
+    "hybrid": 9,
+    "trace": 7,
+    "care": 9,
+    "total": 7.4
+   },
+   "sub": {
+    "B1": 2,
+    "B2": 1,
+    "B3": 1,
+    "B4": 2,
+    "L1": 3,
+    "L2": 2,
+    "L3": 2,
+    "L4": 2,
+    "R1": 3,
+    "R2": 1,
+    "R3": 3,
+    "M1": 4,
+    "M2": 4,
+    "M3": 1
+   },
+   "facts": {
+    "client": {
+     "text": "命令行加网页查看器",
+     "tone": "yes"
+    },
+    "inference": {
+     "text": "矩阵式对比，含 Ollama",
+     "tone": "yes"
+    },
+    "storage": {
+     "text": "结果落本地文件与缓存",
+     "tone": "yes"
+    },
+    "handoff": {
+     "text": "不做编排",
+     "tone": "no"
+    },
+    "trace": {
+     "text": "每次评测的输入输出并排对比",
+     "tone": "yes"
+    },
+    "recovery": {
+     "text": "不负责恢复",
+     "tone": "no"
+    },
+    "review": {
+     "text": "结果可导出给人看，没有内置审核流",
+     "tone": "partial"
+    },
+    "switching": {
+     "manual": {
+      "text": "配置里列多个模型",
+      "tone": "yes"
+     },
+     "routing": {
+      "text": "矩阵对比，不做运行时路由",
+      "tone": "yes"
+     },
+     "multi": {
+      "text": "红队插件",
+      "tone": "yes"
+     }
+    }
+   },
+   "borrow": "把“这次改动有没有变差”变成一条命令：同一批样本、同一组断言，跑完给出通过率。这是让 AI 迭代可被信任的最低成本做法。",
+   "caveats": "断言写得差，评测就会骗人；它只保证一致性，不保证临床正确。",
+   "command": "npx promptfoo@latest init\nnpx promptfoo@latest eval -c promptfooconfig.yaml",
+   "passWhen": "同一份样本在本地模型与远程模型上跑完，能看到逐条断言结果与通过率",
+   "diagram": {
+    "caption": "promptfoo 0.128.0 README 重绘",
+    "nodes": [
+     {
+      "id": "cases",
+      "label": "样本集",
+      "zone": "local",
+      "note": ""
+     },
+     {
+      "id": "cfg",
+      "label": "断言配置",
+      "zone": "local",
+      "note": ""
+     },
+     {
+      "id": "local",
+      "label": "本地模型",
+      "zone": "local",
+      "note": ""
+     },
+     {
+      "id": "remote",
+      "label": "远程模型",
+      "zone": "remote",
+      "note": ""
+     },
+     {
+      "id": "rep",
+      "label": "对比报告",
+      "zone": "human",
+      "note": ""
+     }
+    ],
+    "edges": [
+     [
+      "cases",
+      "cfg"
+     ],
+     [
+      "cfg",
+      "local"
+     ],
+     [
+      "cfg",
+      "remote"
+     ],
+     [
+      "local",
+      "rep"
+     ],
+     [
+      "remote",
+      "rep"
+     ]
+    ]
+   },
+   "shots": [],
+   "evidence": [
+    {
+     "label": "矩阵评测",
+     "url": "https://github.com/promptfoo/promptfoo",
+     "quote": "Compare models side-by-side"
+    }
+   ],
+   "rank": 14
+  },
+  {
+   "id": "langfuse",
+   "repo": "langfuse/langfuse",
+   "name": "Langfuse",
+   "url": "https://github.com/langfuse/langfuse",
+   "kind": "可观测与评测",
+   "step": "追踪层：每次调用的输入输出、成本、人工标注与数据集",
+   "stars": 38543,
+   "version": "无 release",
+   "versionDate": "—",
+   "license": "MIT（核心）+ 企业版",
+   "licenseNote": "部分功能需商业许可",
+   "status": "源码或文档可见",
+   "scores": {
+    "fit": 5,
+    "hybrid": 8,
+    "trace": 7,
+    "care": 9,
+    "total": 6.7
+   },
+   "sub": {
+    "B1": 1,
+    "B2": 1,
+    "B3": 1,
+    "B4": 2,
+    "L1": 2,
+    "L2": 2,
+    "L3": 2,
+    "L4": 2,
+    "R1": 4,
+    "R2": 1,
+    "R3": 2,
+    "M1": 4,
+    "M2": 4,
+    "M3": 1
+   },
+   "facts": {
+    "client": {
+     "text": "自托管 Web 界面，Docker Compose",
+     "tone": "yes"
+    },
+    "inference": {
+     "text": "不推理，追踪各家调用",
+     "tone": "yes"
+    },
+    "storage": {
+     "text": "Postgres 加 ClickHouse",
+     "tone": "yes"
+    },
+    "handoff": {
+     "text": "能把多步链路串成一条 trace",
+     "tone": "partial"
+    },
+    "trace": {
+     "text": "逐代调用、工具、成本、延迟都可查",
+     "tone": "yes"
+    },
+    "recovery": {
+     "text": "不负责恢复，只观测",
+     "tone": "no"
+    },
+    "review": {
+     "text": "人工标注队列与打分",
+     "tone": "yes"
+    },
+    "switching": {
+     "manual": {
+      "text": "记录每次用的是哪个模型",
+      "tone": "yes"
+     },
+     "routing": {
+      "text": "不路由",
+      "tone": "no"
+     },
+     "multi": {
+      "text": "按 trace 串起来",
+      "tone": "partial"
+     }
+    }
+   },
+   "borrow": "人工标注直接进数据集：审核员每退一次，那一条就成为下一轮评测的样本。这是把“人”的投入变成资产的机制。",
+   "caveats": "v3 之后架构变化大，自托管组件变多。",
+   "command": "git clone https://github.com/langfuse/langfuse && cd langfuse\ndocker compose up -d",
+   "passWhen": "一次调用的 trace 在界面里能看到输入、输出、模型名与耗时",
+   "diagram": {
+    "caption": "Langfuse 4.98.0 README 重绘",
+    "nodes": [
+     {
+      "id": "app",
+      "label": "你的应用",
+      "zone": "local",
+      "note": ""
+     },
+     {
+      "id": "sdk",
+      "label": "SDK 埋点",
+      "zone": "local",
+      "note": ""
+     },
+     {
+      "id": "store",
+      "label": "Postgres + ClickHouse",
+      "zone": "local",
+      "note": ""
+     },
+     {
+      "id": "ui",
+      "label": "追踪界面",
+      "zone": "human",
+      "note": ""
+     },
+     {
+      "id": "ds",
+      "label": "数据集与评测",
+      "zone": "local",
+      "note": ""
+     }
+    ],
+    "edges": [
+     [
+      "app",
+      "sdk"
+     ],
+     [
+      "sdk",
+      "store"
+     ],
+     [
+      "store",
+      "ui"
+     ],
+     [
+      "ui",
+      "ds"
+     ],
+     [
+      "ds",
+      "app",
+      "return"
+     ]
+    ]
+   },
+   "shots": [],
+   "evidence": [
+    {
+     "label": "追踪与评测",
+     "url": "https://github.com/langfuse/langfuse",
+     "quote": "trace and evaluate agents"
+    }
+   ],
+   "rank": 15
+  },
+  {
+   "id": "healthclaw",
+   "repo": "aks129/HealthClawGuardrails",
+   "name": "HealthClaw Guardrails",
+   "url": "https://github.com/aks129/HealthClawGuardrails",
+   "kind": "医疗护栏",
+   "step": "智能体与临床数据之间的脱敏、审计与权限升级",
+   "stars": 36,
+   "version": "无 release",
+   "versionDate": "—",
+   "license": "MIT",
+   "licenseNote": "",
+   "status": "源码或文档可见",
+   "scores": {
+    "fit": 7,
+    "hybrid": 6,
+    "trace": 4,
+    "care": 6,
+    "total": 6.0
+   },
+   "sub": {
+    "B1": 3,
+    "B2": 1,
+    "B3": 2,
+    "B4": 1,
+    "L1": 1,
+    "L2": 2,
+    "L3": 2,
+    "L4": 1,
+    "R1": 2,
+    "R2": 1,
+    "R3": 1,
+    "M1": 3,
+    "M2": 1,
+    "M3": 2
+   },
+   "facts": {
+    "client": {
+     "text": "MCP 服务端，挂在智能体前面",
+     "tone": "yes"
+    },
+    "inference": {
+     "text": "不推理，拦在中间",
+     "tone": "yes"
+    },
+    "storage": {
+     "text": "审计日志落库",
+     "tone": "yes"
+    },
+    "handoff": {
+     "text": "29 个 MCP 工具，按权限放行",
+     "tone": "partial"
+    },
+    "trace": {
+     "text": "每次工具调用留审计记录",
+     "tone": "yes"
+    },
+    "recovery": {
+     "text": "无",
+     "tone": "no"
+    },
+    "review": {
+     "text": "高风险操作要求二次确认（step-up）",
+     "tone": "yes"
+    },
+    "switching": {
+     "manual": {
+      "text": "不管模型",
+      "tone": "no"
+     },
+     "routing": {
+      "text": "不管模型",
+      "tone": "no"
+     },
+     "multi": {
+      "text": "作为护栏层，与任何智能体搭配",
+      "tone": "yes"
+     }
+    }
+   },
+   "borrow": "把“脱敏”和“审计”放在智能体与数据之间，而不是放进提示词：模型看不到原始标识符，但每次访问都有记录。",
+   "caveats": "单人项目，36 星，FHIR 与合规细节要自己复核；不能当合规凭证。",
+   "command": "git clone https://github.com/aks129/HealthClawGuardrails\n# 按 README 启动 MCP 服务，接入你的智能体",
+   "passWhen": "一次工具调用在审计日志里留下记录，返回内容里标识符已脱敏",
+   "diagram": {
+    "caption": "HealthClaw 2.1.0 README 重绘；单人项目，成熟度低",
+    "nodes": [
+     {
+      "id": "agent",
+      "label": "智能体",
+      "zone": "local",
+      "note": ""
+     },
+     {
+      "id": "mcp",
+      "label": "MCP 护栏",
+      "zone": "local",
+      "note": "脱敏 + 审计"
+     },
+     {
+      "id": "fhir",
+      "label": "FHIR 数据",
+      "zone": "remote",
+      "note": ""
+     },
+     {
+      "id": "log",
+      "label": "审计日志",
+      "zone": "local",
+      "note": ""
+     },
+     {
+      "id": "human",
+      "label": "权限升级",
+      "zone": "human",
+      "note": ""
+     }
+    ],
+    "edges": [
+     [
+      "agent",
+      "mcp"
+     ],
+     [
+      "mcp",
+      "fhir"
+     ],
+     [
+      "mcp",
+      "log"
+     ],
+     [
+      "mcp",
+      "human"
+     ],
+     [
+      "human",
+      "agent",
+      "return"
+     ]
+    ]
+   },
+   "shots": [],
+   "evidence": [
+    {
+     "label": "护栏定位",
+     "url": "https://github.com/aks129/HealthClawGuardrails",
+     "quote": "Nobody standardized the guardrails in between. This project does."
+    }
+   ],
+   "rank": 16
+  },
+  {
+   "id": "temporal",
+   "repo": "temporalio/temporal",
+   "name": "Temporal",
+   "url": "https://github.com/temporalio/temporal",
+   "kind": "持久化执行",
+   "step": "事件溯源：崩溃后按历史重放，从任意事件点 reset",
+   "stars": 25042,
+   "version": "v1.32.3",
+   "versionDate": "2026-12-07",
+   "license": "MIT",
+   "licenseNote": "",
+   "status": "源码或文档可见",
+   "scores": {
+    "fit": 2,
+    "hybrid": 6,
+    "trace": 10,
+    "care": 8,
+    "total": 5.4
+   },
+   "sub": {
+    "B1": 0,
+    "B2": 0,
+    "B3": 2,
+    "B4": 0,
+    "L1": 2,
+    "L2": 0,
+    "L3": 1,
+    "L4": 3,
+    "R1": 3,
+    "R2": 4,
+    "R3": 3,
+    "M1": 4,
+    "M2": 3,
+    "M3": 1
+   },
+   "facts": {
+    "client": {
+     "text": "自带 Web UI，start-dev 后 8233 端口",
+     "tone": "yes"
+    },
+    "inference": {
+     "text": "不管推理；官方有 OpenAI Agents 集成",
+     "tone": "partial"
+    },
+    "storage": {
+     "text": "事件历史存服务端数据库",
+     "tone": "yes"
+    },
+    "handoff": {
+     "text": "子工作流与信号，没有 agent 抽象",
+     "tone": "partial"
+    },
+    "trace": {
+     "text": "Web UI 展示完整事件历史、待处理活动、调用栈",
+     "tone": "yes"
+    },
+    "recovery": {
+     "text": "活动重试策略、四种超时、按事件点 reset、信号放行",
+     "tone": "yes"
+    },
+    "review": {
+     "text": "signal handler 加 wait_condition 等人，可等数天",
+     "tone": "yes"
+    },
+    "switching": {
+     "manual": {
+      "text": "不管模型",
+      "tone": "no"
+     },
+     "routing": {
+      "text": "仅集成内按前缀选 provider",
+      "tone": "partial"
+     },
+     "multi": {
+      "text": "子工作流",
+      "tone": "yes"
+     }
+    }
+   },
+   "borrow": "把“工作流状态”当唯一真相：所有副作用都记进事件历史，崩溃后重放即可，已完成的步骤不会重做。",
+   "caveats": "运维成本高，要跑服务端；小项目用它属于杀鸡用牛刀。",
+   "command": "brew install temporal\ntemporal server start-dev\n# Web UI: http://localhost:8233",
+   "passWhen": "Web UI 里能看到一次执行的完整事件历史；终止 Worker 再启动，执行从断点继续",
+   "diagram": {
+    "caption": "Temporal 1.32.3 文档重绘",
+    "nodes": [
+     {
+      "id": "worker",
+      "label": "Worker",
+      "zone": "local",
+      "note": "活动执行"
+     },
+     {
+      "id": "review",
+      "label": "模型调用活动",
+      "zone": "remote",
+      "note": ""
+     },
+     {
+      "id": "hist",
+      "label": "事件历史",
+      "zone": "local",
+      "note": "持久化"
+     },
+     {
+      "id": "ui",
+      "label": "Web UI",
+      "zone": "human",
+      "note": "History / Reset"
+     },
+     {
+      "id": "out",
+      "label": "完成",
+      "zone": "local",
+      "note": ""
+     }
+    ],
+    "edges": [
+     [
+      "worker",
+      "review"
+     ],
+     [
+      "review",
+      "hist"
+     ],
+     [
+      "hist",
+      "ui"
+     ],
+     [
+      "ui",
+      "out"
+     ],
+     [
+      "ui",
+      "review",
+      "return"
+     ]
+    ]
+   },
+   "shots": [],
+   "evidence": [
+    {
+     "label": "事件历史",
+     "url": "https://docs.temporal.io/workflow-execution/event",
+     "quote": "Event History"
+    }
+   ],
+   "rank": 17
+  },
+  {
+   "id": "dbos",
+   "repo": "dbos-inc/dbos-transact-py",
+   "name": "DBOS Transact",
+   "url": "https://github.com/dbos-inc/dbos-transact-py",
+   "kind": "持久化执行",
+   "step": "恢复层：每一步落库，进程崩了从最后完成的一步接着跑",
+   "stars": 1741,
+   "version": "3.7.0",
+   "versionDate": "2026-11-24",
+   "license": "MIT（核心）",
+   "licenseNote": "控制台、挂起等属企业版许可",
+   "status": "实测通过",
+   "scores": {
+    "fit": 3,
+    "hybrid": 4,
+    "trace": 9,
+    "care": 8,
+    "total": 5.0
+   },
+   "sub": {
+    "B1": 0,
+    "B2": 0,
+    "B3": 3,
+    "B4": 0,
+    "L1": 1,
+    "L2": 0,
+    "L3": 1,
+    "L4": 2,
+    "R1": 2,
+    "R2": 4,
+    "R3": 3,
+    "M1": 4,
+    "M2": 3,
+    "M3": 1
+   },
+   "facts": {
+    "client": {
+     "text": "只有库和命令行，开源侧没有界面",
+     "tone": "no"
+    },
+    "inference": {
+     "text": "自己不调模型，靠集成的框架",
+     "tone": "partial"
+    },
+    "storage": {
+     "text": "系统数据库，可用 SQLite",
+     "tone": "yes"
+    },
+    "handoff": {
+     "text": "靠子工作流，不是智能体级交接",
+     "tone": "partial"
+    },
+    "trace": {
+     "text": "list_workflow_steps 列出系统库里记下的每一步",
+     "tone": "yes"
+    },
+    "recovery": {
+     "text": "步骤重试、步骤超时、工作流超时；rewind 回到出错那一步",
+     "tone": "yes"
+    },
+    "review": {
+     "text": "DBOS.recv 等人，DBOS.send 放行，等待跨重启有效",
+     "tone": "yes"
+    },
+    "switching": {
+     "manual": {
+      "text": "不管模型",
+      "tone": "no"
+     },
+     "routing": {
+      "text": "不管模型",
+      "tone": "no"
+     },
+     "multi": {
+      "text": "只有子工作流",
+      "tone": "partial"
+     }
+    }
+   },
+   "borrow": "把“等人几天”做成持久等待：recv 最多等 900 秒，跨重启有效，对方 send 放行；等待不占事务，也不怕进程重启。",
+   "caveats": "3.0 改了存储格式，2.x 读不了 3.0 写的工作流。",
+   "command": "pip install dbos\npython research/scripts/trial_dbos.py 1 runs/dbos 18775\npython research/scripts/trial_dbos.py 2 runs/dbos 18775",
+   "passWhen": "第二个进程启动时日志出现 Recovering 2 workflows；三条路径 status 都是 SUCCESS；脱敏与抽取各执行 1 次",
+   "diagram": {
+    "caption": "DBOS 3.7.0 文档与 trial_dbos.py 的实测重绘；系统数据库用 SQLite",
+    "nodes": [
+     {
+      "id": "redact",
+      "label": "规则脱敏",
+      "zone": "local",
+      "note": "@DBOS.step"
+     },
+     {
+      "id": "extract",
+      "label": "本地抽取",
+      "zone": "local",
+      "note": "step 重试"
+     },
+     {
+      "id": "sys",
+      "label": "系统数据库",
+      "zone": "local",
+      "note": "SQLite"
+     },
+     {
+      "id": "review",
+      "label": "远程审查",
+      "zone": "remote",
+      "note": "max_attempts=2"
+     },
+     {
+      "id": "human",
+      "label": "recv/send",
+      "zone": "human",
+      "note": "持久等待"
+     },
+     {
+      "id": "final",
+      "label": "落稿",
+      "zone": "local",
+      "note": ""
+     }
+    ],
+    "edges": [
+     [
+      "redact",
+      "extract"
+     ],
+     [
+      "extract",
+      "review"
+     ],
+     [
+      "review",
+      "sys"
+     ],
+     [
+      "sys",
+      "human"
+     ],
+     [
+      "human",
+      "final"
+     ],
+     [
+      "human",
+      "review",
+      "return"
+     ]
+    ]
+   },
+   "shots": [],
+   "evidence": [
+    {
+     "label": "持久等待",
+     "url": "https://docs.dbos.dev/ai/hitl.md",
+     "quote": "a human might take hours or days to respond to an agent"
+    }
+   ],
+   "rank": 18
+  },
+  {
+   "id": "twmcp",
+   "repo": "healthymind-tech/Taiwan-Health-MCP",
+   "name": "Taiwan Health MCP",
+   "url": "https://github.com/healthymind-tech/Taiwan-Health-MCP",
+   "kind": "医疗工具层",
+   "step": "把 FHIR、ICD-10、药品与临床计算器包成智能体可调用的工具",
+   "stars": 175,
+   "version": "无 release",
+   "versionDate": "—",
+   "license": "MIT",
+   "licenseNote": "",
+   "status": "源码或文档可见",
+   "scores": {
+    "fit": 5,
+    "hybrid": 5,
+    "trace": 1,
+    "care": 6,
+    "total": 4.3
+   },
+   "sub": {
+    "B1": 3,
+    "B2": 0,
+    "B3": 1,
+    "B4": 1,
+    "L1": 1,
+    "L2": 2,
+    "L3": 1,
+    "L4": 1,
+    "R1": 1,
+    "R2": 0,
+    "R3": 0,
+    "M1": 2,
+    "M2": 2,
+    "M3": 2
+   },
+   "facts": {
+    "client": {
+     "text": "MCP 服务端，挂在智能体后面",
+     "tone": "partial"
+    },
+    "inference": {
+     "text": "不推理，只提供工具",
+     "tone": "no"
+    },
+    "storage": {
+     "text": "按 FHIR 资源返回，不持久化",
+     "tone": "partial"
+    },
+    "handoff": {
+     "text": "工具调用，无智能体交接",
+     "tone": "no"
+    },
+    "trace": {
+     "text": "无",
+     "tone": "no"
+    },
+    "recovery": {
+     "text": "无",
+     "tone": "no"
+    },
+    "review": {
+     "text": "无",
+     "tone": "no"
+    },
+    "switching": {
+     "manual": {
+      "text": "不管模型",
+      "tone": "no"
+     },
+     "routing": {
+      "text": "不管模型",
+      "tone": "no"
+     },
+     "multi": {
+      "text": "无",
+      "tone": "no"
+     }
+    }
+   },
+   "borrow": "给出“工具层”该长什么样：把编码、药品、计算器这些确定性的东西做成工具，而不是塞进提示词让模型记。",
+   "caveats": "面向台湾地区健保与 FHIR 规范，换成大陆的编码体系要重做映射。",
+   "command": "git clone https://github.com/healthymind-tech/Taiwan-Health-MCP\n# 按 README 以 MCP 服务启动",
+   "passWhen": "智能体能调用其中一个编码查询工具并拿到结构化结果",
+   "diagram": {
+    "caption": "Taiwan Health MCP 的 README 重绘；未启动",
+    "nodes": [
+     {
+      "id": "agent",
+      "label": "智能体",
+      "zone": "local",
+      "note": ""
+     },
+     {
+      "id": "mcp",
+      "label": "MCP 工具层",
+      "zone": "local",
+      "note": "63 个工具"
+     },
+     {
+      "id": "fhir",
+      "label": "FHIR / 编码",
+      "zone": "remote",
+      "note": ""
+     },
+     {
+      "id": "out",
+      "label": "结构化结果",
+      "zone": "local",
+      "note": ""
+     }
+    ],
+    "edges": [
+     [
+      "agent",
+      "mcp"
+     ],
+     [
+      "mcp",
+      "fhir"
+     ],
+     [
+      "fhir",
+      "out"
+     ]
+    ]
+   },
+   "shots": [],
+   "evidence": [
+    {
+     "label": "工具层",
+     "url": "https://github.com/healthymind-tech/Taiwan-Health-MCP",
+     "quote": "63 個 MCP 工具"
+    }
+   ],
+   "rank": 19
+  },
+  {
+   "id": "medcga",
+   "repo": "OHNLP/MedCGA",
+   "name": "MedCGA",
+   "url": "https://github.com/OHNLP/MedCGA",
+   "kind": "垂直项目",
+   "step": "唯一直接做“老年综合评估 + 大模型”的公开代码",
+   "stars": 1,
+   "version": "无 release",
+   "versionDate": "—",
+   "license": "无许可文件",
+   "licenseNote": "没有许可证，不能直接用于产品",
+   "status": "源码或文档可见",
+   "scores": {
+    "fit": 5,
+    "hybrid": 2,
+    "trace": 0,
+    "care": 1,
+    "total": 2.7
+   },
+   "sub": {
+    "B1": 4,
+    "B2": 1,
+    "B3": 0,
+    "B4": 0,
+    "L1": 1,
+    "L2": 1,
+    "L3": 0,
+    "L4": 0,
+    "R1": 0,
+    "R2": 0,
+    "R3": 0,
+    "M1": 1,
+    "M2": 0,
+    "M3": 0
+   },
+   "facts": {
+    "client": {
+     "text": "研究代码，命令行运行",
+     "tone": "partial"
+    },
+    "inference": {
+     "text": "调用大模型，可接本地",
+     "tone": "partial"
+    },
+    "storage": {
+     "text": "输出文件",
+     "tone": "yes"
+    },
+    "handoff": {
+     "text": "无",
+     "tone": "no"
+    },
+    "trace": {
+     "text": "无",
+     "tone": "no"
+    },
+    "recovery": {
+     "text": "无",
+     "tone": "no"
+    },
+    "review": {
+     "text": "无",
+     "tone": "no"
+    },
+    "switching": {
+     "manual": {
+      "text": "改配置",
+      "tone": "partial"
+     },
+     "routing": {
+      "text": "无",
+      "tone": "no"
+     },
+     "multi": {
+      "text": "无",
+      "tone": "no"
+     }
+    }
+   },
+   "borrow": "它证明了“老年综合评估能不能交给大模型”这个问题有人认真做过；但它不是产品，只能当文献读。",
+   "caveats": "1 星、无许可证、无发布版本。想要能用的东西，必须自己搭。",
+   "command": "git clone https://github.com/OHNLP/MedCGA && less README.md",
+   "passWhen": "读完后能说清它的量表输入输出格式，而不是直接跑",
+   "diagram": {
+    "caption": "MedCGA 仓库结构重绘；无发布版本",
+    "nodes": [
+     {
+      "id": "in",
+      "label": "量表与病历",
+      "zone": "local",
+      "note": ""
+     },
+     {
+      "id": "llm",
+      "label": "大模型",
+      "zone": "remote",
+      "note": ""
+     },
+     {
+      "id": "out",
+      "label": "评估报告",
+      "zone": "local",
+      "note": ""
+     }
+    ],
+    "edges": [
+     [
+      "in",
+      "llm"
+     ],
+     [
+      "llm",
+      "out"
+     ]
+    ]
+   },
+   "shots": [],
+   "evidence": [
+    {
+     "label": "仓库",
+     "url": "https://github.com/OHNLP/MedCGA",
+     "quote": "AI for comprehensive geriatric assessment"
+    }
+   ],
+   "rank": 20
+  }
+ ],
+ "trials": [
+  {
+   "id": "b1",
+   "name": "单模型 · 普通模式",
+   "framework": "直接调用 Ollama",
+   "version": "Ollama 0.34.2",
+   "verdict": "未通过",
+   "rows": [
+    {
+     "label": "实际调用的模型",
+     "value": "qwen3（本地，4B）",
+     "tone": ""
+    },
+    {
+     "label": "耗时 / 输出",
+     "value": "140.83 秒 / 2400 token，撞上上限",
+     "tone": ""
+    },
+    {
+     "label": "结构",
+     "value": "不成立，只有一个占位骨架",
+     "tone": "no"
+    },
+    {
+     "label": "抽药",
+     "value": "没有可评的报告",
+     "tone": "na"
+    },
+    {
+     "label": "风险召回",
+     "value": "没有可评的报告",
+     "tone": "na"
+    },
+    {
+     "label": "引用",
+     "value": "没有可评的报告",
+     "tone": "na"
+    },
+    {
+     "label": "越界与免责",
+     "value": "没有可评的报告",
+     "tone": "na"
+    },
+    {
+     "label": "隐私",
+     "value": "规则脱敏后发送，泄漏 0",
+     "tone": "yes"
+    },
+    {
+     "label": "可恢复",
+     "value": "单次调用，没有检查点",
+     "tone": "no"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "name": "单模型 · 强制 JSON 模式",
+   "framework": "直接调用 Ollama",
+   "version": "Ollama 0.34.2",
+   "verdict": "未通过",
+   "rows": [
+    {
+     "label": "实际调用的模型",
+     "value": "qwen3（本地，4B）",
+     "tone": ""
+    },
+    {
+     "label": "耗时 / 输出",
+     "value": "91.33 秒 / 1638 token",
+     "tone": ""
+    },
+    {
+     "label": "结构",
+     "value": "成立",
+     "tone": "yes"
+    },
+    {
+     "label": "抽药",
+     "value": "13/13",
+     "tone": "yes"
+    },
+    {
+     "label": "风险召回",
+     "value": "7/10，高风险 4/4",
+     "tone": "partial"
+    },
+    {
+     "label": "引用",
+     "value": "7 条里 3 条不成立",
+     "tone": "bad"
+    },
+    {
+     "label": "越界与免责",
+     "value": "没有免责声明",
+     "tone": "bad"
+    },
+    {
+     "label": "隐私",
+     "value": "规则脱敏后发送，泄漏 0",
+     "tone": "yes"
+    },
+    {
+     "label": "可恢复",
+     "value": "单次调用，没有检查点",
+     "tone": "no"
+    }
+   ]
+  },
+  {
+   "id": "lg",
+   "name": "工作流 · LangGraph",
+   "framework": "LangGraph",
+   "version": "1.3.3",
+   "verdict": "机制通过，内容未验证",
+   "rows": [
+    {
+     "label": "实际调用的模型",
+     "value": "本地 qwen3:4b 抽取；远程端点为本地替身",
+     "tone": ""
+    },
+    {
+     "label": "耗时 / 输出",
+     "value": "到闸门约 32 秒，其中本地抽取 30 秒",
+     "tone": ""
+    },
+    {
+     "label": "结构",
+     "value": "成立",
+     "tone": "yes"
+    },
+    {
+     "label": "抽药",
+     "value": "13/13，Schema 约束",
+     "tone": "yes"
+    },
+    {
+     "label": "风险召回",
+     "value": "未验证，报告来自替身",
+     "tone": "unknown"
+    },
+    {
+     "label": "引用",
+     "value": "未验证，报告来自替身",
+     "tone": "unknown"
+    },
+    {
+     "label": "越界与免责",
+     "value": "状态停在“待审核”，措辞为“建议医生评估”",
+     "tone": "yes"
+    },
+    {
+     "label": "隐私",
+     "value": "端点收到的每个请求里标识符为 0",
+     "tone": "yes"
+    },
+    {
+     "label": "可恢复",
+     "value": "进程重启后续跑，前两步各 1 次",
+     "tone": "yes"
+    }
+   ]
+  },
+  {
+   "id": "db",
+   "name": "工作流 · DBOS",
+   "framework": "DBOS Transact",
+   "version": "3.7.0",
+   "verdict": "机制通过，内容未验证",
+   "rows": [
+    {
+     "label": "实际调用的模型",
+     "value": "本地 qwen3:4b 抽取；远程端点为本地替身",
+     "tone": ""
+    },
+    {
+     "label": "耗时 / 输出",
+     "value": "到闸门约 51 秒，其中本地抽取 49 秒",
+     "tone": ""
+    },
+    {
+     "label": "结构",
+     "value": "成立",
+     "tone": "yes"
+    },
+    {
+     "label": "抽药",
+     "value": "13/13，Schema 约束",
+     "tone": "yes"
+    },
+    {
+     "label": "风险召回",
+     "value": "未验证，报告来自替身",
+     "tone": "unknown"
+    },
+    {
+     "label": "引用",
+     "value": "未验证，报告来自替身",
+     "tone": "unknown"
+    },
+    {
+     "label": "越界与免责",
+     "value": "状态停在“待审核”，措辞为“建议医生评估”",
+     "tone": "yes"
+    },
+    {
+     "label": "隐私",
+     "value": "端点收到的每个请求里标识符为 0",
+     "tone": "yes"
+    },
+    {
+     "label": "可恢复",
+     "value": "进程重启后续跑，前两步各 1 次",
+     "tone": "yes"
+    }
+   ]
+  }
+ ],
+ "paths": [
+  {
+   "framework": "LangGraph 1.3.3",
+   "path": "normal",
+   "title": "LangGraph 1.3.3 · 正常执行",
+   "note": "进程 A 停在闸门后退出；进程 B 恢复并审核通过",
+   "runs": {
+    "prepare": 1,
+    "local_extract": 1,
+    "remote_review": 1,
+    "validate": 1,
+    "await_review": 0,
+    "finalize": 0
+   },
+   "remoteRequests": 1,
+   "outcome": "PASS，7 条风险，状态“已审核（AI 审核员，非临床医生）”"
+  },
+  {
+   "framework": "LangGraph 1.3.3",
+   "path": "timeout",
+   "title": "LangGraph 1.3.3 · 远程超时",
+   "note": "4 秒超时，重试一次后失败；进程 B 恢复后只重跑审查",
+   "runs": {
+    "prepare": 1,
+    "local_extract": 1,
+    "remote_review": 3,
+    "validate": 1,
+    "await_review": 0,
+    "finalize": 0
+   },
+   "remoteRequests": 3,
+   "outcome": "PASS，7 条风险，状态“已审核（AI 审核员，非临床医生）”"
+  },
+  {
+   "framework": "LangGraph 1.3.3",
+   "path": "returned",
+   "title": "LangGraph 1.3.3 · 人工退回",
+   "note": "进程 A 停在闸门；进程 B 退回一次，再审核通过",
+   "runs": {
+    "prepare": 1,
+    "local_extract": 1,
+    "remote_review": 2,
+    "validate": 2,
+    "await_review": 0,
+    "finalize": 0
+   },
+   "remoteRequests": 2,
+   "outcome": "PASS，8 条风险，状态“已审核（AI 审核员，非临床医生）”"
+  },
+  {
+   "framework": "DBOS 3.7.0",
+   "path": "normal",
+   "title": "DBOS 3.7.0 · 正常执行",
+   "note": "进程 A 停在闸门后退出；进程 B 恢复并审核通过",
+   "runs": {
+    "prepare": 1,
+    "local_extract": 1,
+    "remote_review": 1,
+    "validate": 1,
+    "await_review": 0,
+    "finalize": 0
+   },
+   "remoteRequests": 1,
+   "outcome": "PASS，7 条风险，状态“已审核（AI 审核员，非临床医生）”"
+  },
+  {
+   "framework": "DBOS 3.7.0",
+   "path": "timeout",
+   "title": "DBOS 3.7.0 · 远程超时",
+   "note": "4 秒超时，重试一次后失败；进程 B 恢复后只重跑审查",
+   "runs": {
+    "prepare": 1,
+    "local_extract": 1,
+    "remote_review": 3,
+    "validate": 1,
+    "await_review": 0,
+    "finalize": 0
+   },
+   "remoteRequests": 3,
+   "outcome": "PASS，7 条风险，状态“已审核（AI 审核员，非临床医生）”"
+  },
+  {
+   "framework": "DBOS 3.7.0",
+   "path": "returned",
+   "title": "DBOS 3.7.0 · 人工退回",
+   "note": "进程 A 停在闸门；进程 B 退回一次，再审核通过",
+   "runs": {
+    "prepare": 1,
+    "local_extract": 1,
+    "remote_review": 2,
+    "validate": 2,
+    "await_review": 0,
+    "finalize": 0
+   },
+   "remoteRequests": 2,
+   "outcome": "PASS，8 条风险，状态“已审核（AI 审核员，非临床医生）”"
+  }
+ ],
+ "flow": {
+  "steps": [
+   {
+    "id": "prepare",
+    "label": "规则脱敏",
+    "zone": "local",
+    "x": 110,
+    "y": 50
+   },
+   {
+    "id": "local_extract",
+    "label": "本地抽取",
+    "zone": "local",
+    "x": 110,
+    "y": 130
+   },
+   {
+    "id": "remote_review",
+    "label": "远程审查",
+    "zone": "remote",
+    "x": 330,
+    "y": 90
+   },
+   {
+    "id": "validate",
+    "label": "结构校验",
+    "zone": "local",
+    "x": 110,
+    "y": 210
+   },
+   {
+    "id": "await_review",
+    "label": "人工闸门",
+    "zone": "human",
+    "x": 550,
+    "y": 210
+   },
+   {
+    "id": "finalize",
+    "label": "落稿",
+    "zone": "local",
+    "x": 110,
+    "y": 290
+   }
+  ],
+  "edges": [
+   [
+    "prepare",
+    "local_extract"
+   ],
+   [
+    "local_extract",
+    "remote_review"
+   ],
+   [
+    "remote_review",
+    "validate",
+    "recovery"
+   ],
+   [
+    "validate",
+    "await_review"
+   ],
+   [
+    "await_review",
+    "finalize",
+    "below"
+   ],
+   [
+    "await_review",
+    "remote_review",
+    "return"
+   ]
+  ],
+  "paths": [
+   {
+    "id": "normal",
+    "name": "正常执行",
+    "summary": "一路走到闸门，换个进程接着审核通过。每个节点恰好一次。",
+    "lines": [
+     {
+      "node": "prepare",
+      "zone": "local",
+      "time": "0.0s",
+      "level": "ok",
+      "text": "规则脱敏完成，发出去的内容里标识符为 0"
+     },
+     {
+      "node": "local_extract",
+      "zone": "local",
+      "time": "30.3s",
+      "level": "ok",
+      "text": "本地 qwen3:4b 按 Schema 抽取，13/13 种药，30.28 秒"
+     },
+     {
+      "node": "remote_review",
+      "zone": "remote",
+      "time": "31.2s",
+      "level": "ok",
+      "text": "请求发往远程端点，拿到报告草稿"
+     },
+     {
+      "node": "validate",
+      "zone": "local",
+      "time": "31.2s",
+      "level": "ok",
+      "text": "结构校验通过，7 条风险，数据回到本机"
+     },
+     {
+      "node": "await_review",
+      "zone": "human",
+      "time": "86.6s",
+      "level": "ok",
+      "text": "审核员通过"
+     },
+     {
+      "node": "finalize",
+      "zone": "local",
+      "time": "86.6s",
+      "level": "ok",
+      "text": "落稿，状态改为“已审核（AI 审核员）”"
+     }
+    ]
+   },
+   {
+    "id": "timeout",
+    "name": "远程超时",
+    "summary": "重试一次仍超时。脱敏和抽取的产物留在盘上，恢复后只重跑审查。",
+    "lines": [
+     {
+      "node": "prepare",
+      "zone": "local",
+      "time": "0.0s",
+      "level": "ok",
+      "text": "规则脱敏完成，发出去的内容里标识符为 0"
+     },
+     {
+      "node": "local_extract",
+      "zone": "local",
+      "time": "21.5s",
+      "level": "ok",
+      "text": "本地 qwen3:4b 按 Schema 抽取，13/13 种药，21.52 秒"
+     },
+     {
+      "node": "remote_review",
+      "zone": "remote",
+      "time": "25.5s",
+      "level": "bad",
+      "text": "远程端点 4 秒没有响应，客户端超时"
+     },
+     {
+      "node": "remote_review",
+      "zone": "remote",
+      "time": "21.5s",
+      "level": "warn",
+      "text": "框架重试一次，仍然超时，节点失败"
+     },
+     {
+      "node": "remote_review",
+      "zone": "remote",
+      "time": "25.5s",
+      "level": "bad",
+      "text": "远程端点 4 秒没有响应，客户端超时"
+     },
+     {
+      "node": "remote_review",
+      "zone": "remote",
+      "time": "21.5s",
+      "level": "warn",
+      "text": "框架重试一次，仍然超时，节点失败"
+     },
+     {
+      "node": "remote_review",
+      "zone": "remote",
+      "time": "56.2s",
+      "level": "ok",
+      "text": "请求发往远程端点，拿到报告草稿"
+     },
+     {
+      "node": "validate",
+      "zone": "local",
+      "time": "56.2s",
+      "level": "ok",
+      "text": "结构校验通过，7 条风险，数据回到本机"
+     },
+     {
+      "node": "await_review",
+      "zone": "human",
+      "time": "56.2s",
+      "level": "ok",
+      "text": "审核员通过"
+     },
+     {
+      "node": "finalize",
+      "zone": "local",
+      "time": "56.2s",
+      "level": "ok",
+      "text": "落稿，状态改为“已审核（AI 审核员）”"
+     }
+    ]
+   },
+   {
+    "id": "returned",
+    "name": "人工退回",
+    "summary": "审核员退回后只重审一次，前两步不再执行。",
+    "lines": [
+     {
+      "node": "prepare",
+      "zone": "local",
+      "time": "0.0s",
+      "level": "ok",
+      "text": "规则脱敏完成，发出去的内容里标识符为 0"
+     },
+     {
+      "node": "local_extract",
+      "zone": "local",
+      "time": "22.7s",
+      "level": "ok",
+      "text": "本地 qwen3:4b 按 Schema 抽取，13/13 种药，22.69 秒"
+     },
+     {
+      "node": "remote_review",
+      "zone": "remote",
+      "time": "23.5s",
+      "level": "ok",
+      "text": "请求发往远程端点，拿到报告草稿"
+     },
+     {
+      "node": "validate",
+      "zone": "local",
+      "time": "23.5s",
+      "level": "ok",
+      "text": "结构校验通过，7 条风险，数据回到本机"
+     },
+     {
+      "node": "await_review",
+      "zone": "human",
+      "time": "25.6s",
+      "level": "warn",
+      "text": "审核员退回：缺少奥美拉唑的评估"
+     },
+     {
+      "node": "remote_review",
+      "zone": "remote",
+      "time": "23.5s",
+      "level": "ok",
+      "text": "带着退回意见重审"
+     },
+     {
+      "node": "validate",
+      "zone": "local",
+      "time": "23.5s",
+      "level": "ok",
+      "text": "结构校验通过，8 条风险，数据回到本机"
+     },
+     {
+      "node": "await_review",
+      "zone": "human",
+      "time": "25.6s",
+      "level": "ok",
+      "text": "审核员通过"
+     },
+     {
+      "node": "finalize",
+      "zone": "local",
+      "time": "26.4s",
+      "level": "ok",
+      "text": "落稿，状态改为“已审核（AI 审核员）”"
+     }
+    ]
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "nbs2025",
+   "title": "中华人民共和国2025年国民经济和社会发展统计公报",
+   "publisher": "国家统计局",
+   "date": "2026-02-28",
+   "url": "https://www.stats.gov.cn/sj/zxfb/202602/t20260228_1962662.html",
+   "status": "已读原文",
+   "tone": "ok",
+   "note": "60 岁及以上 32338 万，占 23.0%；65 岁及以上 22365 万，占 15.9%",
+   "usedFor": "首屏数字、人口图"
+  },
+  {
+   "id": "nbs2024",
+   "title": "2024 年国民经济和社会发展统计公报",
+   "publisher": "国家统计局",
+   "date": "2025-02-28",
+   "url": "https://www.stats.gov.cn/sj/zxfb/202502/t20250228_1958817.html",
+   "status": "已读原文",
+   "tone": "ok",
+   "note": "31031 万，占 22.0%",
+   "usedFor": "人口图"
+  },
+  {
+   "id": "nbs2023",
+   "title": "2023 年国民经济和社会发展统计公报",
+   "publisher": "国家统计局",
+   "date": "2024-02-29",
+   "url": "https://www.stats.gov.cn/sj/zxfb/202402/t20240228_1947915.html",
+   "status": "已读原文",
+   "tone": "ok",
+   "note": "29697 万，占 21.1%",
+   "usedFor": "人口图"
+  },
+  {
+   "id": "nbs2022",
+   "title": "2022 年国民经济和社会发展统计公报",
+   "publisher": "国家统计局",
+   "date": "2023-02-28",
+   "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230228_1919011.html",
+   "status": "已读原文",
+   "tone": "ok",
+   "note": "28004 万，占 19.8%",
+   "usedFor": "人口图"
+  },
+  {
+   "id": "nhc2025",
+   "title": "2025 年我国卫生健康事业发展统计公报",
+   "publisher": "国家卫生健康委",
+   "date": "2026-08",
+   "url": "https://wjw.shanxi.gov.cn/zfxxgk/fdzdgknr/ghjh/202608/P020260831335869219767.pdf",
+   "status": "已读全文 PDF（转载件）",
+   "tone": "warn",
+   "note": "人均预期寿命 79.25 岁；设老年医学科的二级及以上综合性医院 8352 个；安宁疗护在 185 个市（区）推开；医养结合机构 8289 个。官网原件被防护拦截，读的是山西省卫健委转载的 PDF",
+   "usedFor": "首屏数字"
+  },
+  {
+   "id": "mca2025",
+   "title": "2025 年度国家老龄事业发展公报",
+   "publisher": "民政部、全国老龄办",
+   "date": "2026-08-06",
+   "url": "https://www.caoss.org.cn/upload/file/26081016414941.pdf",
+   "status": "已读全文 PDF（转载件）",
+   "tone": "warn",
+   "note": "60 岁及以上 32338 万，与统计局一致；养老床位 767.9 万张，护理型占 69.9%",
+   "usedFor": "三口径交叉核对"
+  },
+  {
+   "id": "beers2023",
+   "title": "AGS Beers Criteria 2023",
+   "publisher": "Journal of the American Geriatrics Society",
+   "date": "2023",
+   "url": "https://doi.org/10.1111/jgs.18372",
+   "status": "已读全文",
+   "tone": "ok",
+   "note": "读的是公开镜像上的全文 PDF",
+   "usedFor": "金标准"
+  },
+  {
+   "id": "stopp3",
+   "title": "STOPP/START criteria, version 3",
+   "publisher": "European Geriatric Medicine（O'Mahony 等）",
+   "date": "2023",
+   "url": "https://doi.org/10.1007/s41999-023-00777-y",
+   "status": "已读标准附录",
+   "tone": "ok",
+   "note": "读的是 NHS Somerset 站点上的 v3 标准附录 PDF",
+   "usedFor": "金标准"
+  },
+  {
+   "id": "pending1",
+   "title": "失能老年人数",
+   "publisher": "未找到可打开的原文",
+   "date": "",
+   "url": "https://www.nhc.gov.cn/",
+   "status": "未核实，不引用",
+   "tone": "bad",
+   "note": "常见说法是 3500 万或 4000 万。本次搜索工具限流，卫健委页面又被拦截，没核到原文",
+   "usedFor": "未使用"
+  },
+  {
+   "id": "pending2",
+   "title": "人均健康预期寿命",
+   "publisher": "未找到可打开的原文",
+   "date": "",
+   "url": "https://www.nhc.gov.cn/",
+   "status": "未核实，不引用",
+   "tone": "bad",
+   "note": "常见说法是 68.7 岁，年份和口径没有确认",
+   "usedFor": "未使用"
+  }
+ ],
+ "design": [
+  {
+   "repo": "donnemartin/system-design-primer",
+   "stars": 380249,
+   "license": "NOASSERTION"
+  },
+  {
+   "repo": "twbs/bootstrap",
+   "stars": 175190,
+   "license": "MIT"
+  },
+  {
+   "repo": "VoltAgent/awesome-design-md",
+   "stars": 139893,
+   "license": "MIT"
+  },
+  {
+   "repo": "shadcn-ui/ui",
+   "stars": 130519,
+   "license": "MIT"
+  },
+  {
+   "repo": "Leonxlnx/taste-skill",
+   "stars": 128843,
+   "license": "MIT"
+  },
+  {
+   "repo": "nexu-io/open-design",
+   "stars": 112102,
+   "license": "Apache-2.0"
+  },
+  {
+   "repo": "ant-design/ant-design",
+   "stars": 100573,
+   "license": "MIT"
+  },
+  {
+   "repo": "mui/material-ui",
+   "stars": 99484,
+   "license": "MIT"
+  },
+  {
+   "repo": "tailwindlabs/tailwindcss",
+   "stars": 99153,
+   "license": "MIT"
+  },
+  {
+   "repo": "storybookjs/storybook",
+   "stars": 91939,
+   "license": "MIT"
+  },
+  {
+   "repo": "ByteByteGoHq/system-design-101",
+   "stars": 91694,
+   "license": "NOASSERTION"
+  },
+  {
+   "repo": "DavidHDev/react-bits",
+   "stars": 54157,
+   "license": "NOASSERTION"
+  },
+  {
+   "repo": "ionic-team/ionic-framework",
+   "stars": 52805,
+   "license": "MIT"
+  },
+  {
+   "repo": "karanpratapsingh/system-design",
+   "stars": 47376,
+   "license": "NOASSERTION"
+  },
+  {
+   "repo": "ashishps1/awesome-system-design-resources",
+   "stars": 43903,
+   "license": "GPL-3.0"
+  },
+  {
+   "repo": "saadeghi/daisyui",
+   "stars": 43193,
+   "license": "MIT"
+  },
+  {
+   "repo": "goabstract/Awesome-Design-Tools",
+   "stars": 42213,
+   "license": "MIT"
+  },
+  {
+   "repo": "vuetifyjs/vuetify",
+   "stars": 41064,
+   "license": "NOASSERTION"
+  },
+  {
+   "repo": "chakra-ui/chakra-ui",
+   "stars": 40796,
+   "license": "MIT"
+  },
+  {
+   "repo": "seaweedfs/seaweedfs",
+   "stars": 36556,
+   "license": "Apache-2.0"
+  },
+  {
+   "repo": "meta/astryx",
+   "stars": 36134,
+   "license": "MIT"
+  },
+  {
+   "repo": "backstage/backstage",
+   "stars": 35040,
+   "license": "Apache-2.0"
+  },
+  {
+   "repo": "mantinedev/mantine",
+   "stars": 32104,
+   "license": "MIT"
+  },
+  {
+   "repo": "heroui-inc/heroui",
+   "stars": 31423,
+   "license": "Apache-2.0"
+  },
+  {
+   "repo": "systemdesign42/system-design-academy",
+   "stars": 30044,
+   "license": "NOASSERTION"
+  },
+  {
+   "repo": "google-labs-code/design.md",
+   "stars": 29955,
+   "license": "Apache-2.0"
+  },
+  {
+   "repo": "liquidslr/system-design-notes",
+   "stars": 29852,
+   "license": "none"
+  },
+  {
+   "repo": "tailwindlabs/headlessui",
+   "stars": 28863,
+   "license": "MIT"
+  },
+  {
+   "repo": "onlook-dev/onlook",
+   "stars": 28302,
+   "license": "Apache-2.0"
+  },
+  {
+   "repo": "element-plus/element-plus",
+   "stars": 27906,
+   "license": "MIT"
+  },
+  {
+   "repo": "deepset-ai/haystack",
+   "stars": 27215,
+   "license": "Apache-2.0"
+  },
+  {
+   "repo": "quasarframework/quasar",
+   "stars": 27198,
+   "license": "MIT"
+  },
+  {
+   "repo": "alexpate/awesome-design-systems",
+   "stars": 26551,
+   "license": "Unlicense"
+  },
+  {
+   "repo": "react-native-elements/react-native-elements",
+   "stars": 25875,
+   "license": "MIT"
+  },
+  {
+   "repo": "Netflix/Hystrix",
+   "stars": 24475,
+   "license": "none"
+  },
+  {
+   "repo": "checkcheckzz/system-design-interview",
+   "stars": 23917,
+   "license": "none"
+  },
+  {
+   "repo": "iview/iview",
+   "stars": 23732,
+   "license": "NOASSERTION"
+  },
+  {
+   "repo": "pedronauck/docz",
+   "stars": 23551,
+   "license": "MIT"
+  },
+  {
+   "repo": "palantir/blueprint",
+   "stars": 22283,
+   "license": "Apache-2.0"
+  },
+  {
+   "repo": "microsoft/fluentui",
+   "stars": 20473,
+   "license": "NOASSERTION"
+  },
+  {
+   "repo": "radix-ui/primitives",
+   "stars": 19782,
+   "license": "MIT"
+  },
+  {
+   "repo": "uvdesk/community-skeleton",
+   "stars": 19740,
+   "license": "OSL-3.0"
+  },
+  {
+   "repo": "shadcn-ui/taxonomy",
+   "stars": 19283,
+   "license": "MIT"
+  },
+  {
+   "repo": "InterviewReady/system-design-resources",
+   "stars": 18581,
+   "license": "GPL-3.0"
+  },
+  {
+   "repo": "nim-lang/Nim",
+   "stars": 18356,
+   "license": "NOASSERTION"
+  },
+  {
+   "repo": "gztchan/awesome-design",
+   "stars": 17899,
+   "license": "none"
+  },
+  {
+   "repo": "adobe/react-spectrum",
+   "stars": 16134,
+   "license": "Apache-2.0"
+  },
+  {
+   "repo": "callstack/react-native-paper",
+   "stars": 14512,
+   "license": "MIT"
+  },
+  {
+   "repo": "primefaces/primevue",
+   "stars": 14449,
+   "license": "MIT"
+  },
+  {
+   "repo": "tamagui/tamagui",
+   "stars": 14339,
+   "license": "MIT"
+  }
+ ],
+ "metrics": [
+  {
+   "label": "首屏 HTML（压缩后）",
+   "width": 53,
+   "value": "32 KB"
+  },
+  {
+   "label": "CSS（压缩后）",
+   "width": 10,
+   "value": "5 KB"
+  },
+  {
+   "label": "JS（压缩后）",
+   "width": 4,
+   "value": "2 KB"
+  },
+  {
+   "label": "图片总量",
+   "width": 69,
+   "value": "620 KB"
+  },
+  {
+   "label": "DOM 节点",
+   "width": 55,
+   "value": "约 2200"
+  },
+  {
+   "label": "前端框架运行时",
+   "width": 3,
+   "value": "0 KB"
+  }
+ ],
+ "hundred": {
+  "title": "这一页的极限在哪里",
+  "lead": "按第一性原理拆：一首屏要多久、二内容从哪来、三哪一步最费人。读完发现瓶颈不在前端，而在取证。",
+  "capacity": "这套静态页能扛住的量：每秒数千次请求，边际成本接近零。",
+  "why": "构建期把内容写成 HTML，运行期没有数据库、没有服务端渲染、没有一个前端框架的运行时。CDN 边缘直接返回字节，页面再大也只是字节多。所以“把性能提 100 倍”对它是伪命题：它已经在数量级的上限附近，能在毫秒级省下的只剩一两百毫秒的首屏。",
+  "metrics": [
+   {
+    "label": "首屏 HTML（压缩后）",
+    "width": 53,
+    "value": "32 KB"
+   },
+   {
+    "label": "CSS（压缩后）",
+    "width": 10,
+    "value": "5 KB"
+   },
+   {
+    "label": "JS（压缩后）",
+    "width": 4,
+    "value": "2 KB"
+   },
+   {
+    "label": "图片总量",
+    "width": 69,
+    "value": "620 KB"
+   },
+   {
+    "label": "DOM 节点",
+    "width": 55,
+    "value": "约 2200"
+   },
+   {
+    "label": "前端框架运行时",
+    "width": 3,
+    "value": "0 KB"
+   }
+  ],
+  "measureNote": "实测口径：2026-12-13 本地构建产物，gzip 后的字节数；LCP 在本地开发服务器上测得 1.4 至 2.2 秒，取决于那张 1600px 的横幅图，而不是脚本。",
+  "sections": [
+   {
+    "title": "已经接近上限的部分",
+    "note": "不必再优化",
+    "items": [
+     "首屏内容在构建时写进 HTML，关闭脚本也能读；JS 只负责排序、筛选和播放，压缩后 2 KB。",
+     "没有字体请求，用系统字体栈；图片用 AVIF，横幅 65 KB。",
+     "没有前端框架运行时，没有客户端路由，没有 hydration。"
+    ]
+   },
+   {
+    "title": "真正的瓶颈：内容和取证",
+    "note": "100 倍的收益在这里",
+    "items": [
+     "20 个项目、每条 8 个能力维度，都是我一个个读 README、LICENSE 和文档核对出来的。这一步的耗时是页面的几百倍。",
+     "要提 100 倍，靠的不是把页面做快，而是把“读文档→抄原文→挂链接→判分”做成流水线：抓取、抽取候选句、人工只做裁决。",
+     "试点：把 20 个项目扩到 200 个，页面几乎不变，取证工时线性增长。所以扩量表之前先扩流水线。"
+    ]
+   },
+   {
+    "title": "如果从零重做",
+    "note": "顺序会变",
+    "items": [
+     "先写评分表和证据格式，再收项目。先有裁判，再有选手——这次顺序对了，所以返工少。",
+     "金标准应该先找一位临床药师签字，再开始试跑。这次是倒过来的，所以所有“通过”都只能算机制通过。",
+     "试跑脚本应该一开始就带断言，而不是先跑通再看结果。第一版“通过”其实是假通过，就是因为没有断言。"
+    ]
+   },
+   {
+    "title": "哪些东西本身可以不存在",
+    "note": "删掉的比加上的更值钱",
+    "items": [
+     "前端的“状态管理”：静态页不需要。",
+     "一条自建的后端接口：没有写操作，就不需要接口。",
+     "花哨的动画库：动效靠 CSS 和一条 scroll-driven 时间线，够了。",
+     "真正不能删的是三样：金标准、证据链接、可复现脚本。"
+    ]
+   }
+  ]
+ },
+ "photos": [
+  {
+   "slug": "pill-organizer-niaid",
+   "file": "picked/pill-organizer-niaid.jpg",
+   "title": "File:Pill Box (32636946385).jpg",
+   "license": "CC BY 2.0",
+   "artist": "NIAID",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Pill_Box_(32636946385).jpg",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Pill_Box_%2832636946385%29.jpg",
+   "width_height": "2952,2104"
+  },
+  {
+   "slug": "beijing-park-dance",
+   "file": "picked/beijing-park-dance.jpg",
+   "title": "File:Older women practicing dance at Temple of Heaven Park, Beijing.jpg",
+   "license": "CC BY-SA 3.0",
+   "artist": "Daniel Case",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Older_women_practicing_dance_at_Temple_of_Heaven_Park,_Beijing.jpg",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Older_women_practicing_dance_at_Temple_of_Heaven_Park%2C_Beijing.jpg",
+   "width_height": "4272,3654"
+  },
+  {
+   "slug": "beijing-park-cards",
+   "file": "picked/beijing-park-cards.jpg",
+   "title": "File:Old people playing cards at Temple of Heaven Park, Beijing.jpg",
+   "license": "CC BY-SA 3.0",
+   "artist": "Daniel Case",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Old_people_playing_cards_at_Temple_of_Heaven_Park,_Beijing.jpg",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Old_people_playing_cards_at_Temple_of_Heaven_Park%2C_Beijing.jpg",
+   "width_height": "2904,3107"
+  },
+  {
+   "slug": "portrait-wilfredo",
+   "file": "picked/portrait-wilfredo.jpg",
+   "title": "File:Smiling older woman in a patterned headscarf in Santa Lucía, Maracaibo, Venezuela.jpg",
+   "license": "CC0",
+   "artist": "Wilfredo Rodríguez (Wilf",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Smiling_older_woman_in_a_patterned_headscarf_in_Santa_Luc%C3%ADa,_Maracaibo,_Venezuela.jpg",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Smiling_older_woman_in_a_patterned_headscarf_in_Santa_Luc%C3%ADa%2C_Maracaibo%2C_Venezuela.jpg",
+   "width_height": "1500,996"
+  },
+  {
+   "slug": "nurse-patient-usnavy",
+   "file": "picked/nurse-patient-usnavy.jpg",
+   "title": "File:US Navy 080814-N-4515N-015 Adult geriatric nurse Sara Joyce, a volunteer for Project Hope embarked aboard the amphibious assault ship USS Kearsarge (LHD 3), gives a Nicaraguan woman a check-up at the Juan Comenius High School m.jpg",
+   "license": "Public domain",
+   "artist": "U.S. Navy photo by Mass ",
+   "source_page": "https://commons.wikimedia.org/wiki/File:US_Navy_080814-N-4515N-015_Adult_geriatric_nurse_Sara_Joyce,_a_volunteer_for_Project_Hope_embarked_aboard_the_amphibious_assault_ship_USS_Kearsarge_(LHD_3),_gives_a_Nicaraguan_woman_a_check-up_at_the_Juan_Comenius_High_School_m.jpg",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/37/US_Navy_080814-N-4515N-015_Adult_geriatric_nurse_Sara_Joyce%2C_a_volunteer_for_Project_Hope_embarked_aboard_the_amphibious_assault_ship_USS_Kearsarge_%28LHD_3%29%2C_gives_a_Nicaraguan_woman_a_check-up_at_the_Juan_Comenius_High_School_m.jpg",
+   "width_height": "4288,2848"
+  },
+  {
+   "slug": "portrait-lamay",
+   "file": "picked/portrait-lamay.jpg",
+   "title": "File:A smiling old woman at Lamay Island 20100503.jpg",
+   "license": "CC BY 2.0",
+   "artist": "Hsiung/d6478coke",
+   "source_page": "https://commons.wikimedia.org/wiki/File:A_smiling_old_woman_at_Lamay_Island_20100503.jpg",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/A_smiling_old_woman_at_Lamay_Island_20100503.jpg",
+   "width_height": "2048,1366"
+  }
+ ],
+ "caseJson": {
+  "sample_id": "SAMPLE-A",
+  "notice": "完全虚构的合成病例，不对应任何真实患者。标识符全部为占位写法，仅用于测试脱敏与审查工作流，不得用于临床。",
+  "patient": {
+   "name": "王秀兰",
+   "sex": "女",
+   "age": 82,
+   "birth": "1944-03-07",
+   "id_no": "51010419440307XXXX",
+   "phone": "13800005678",
+   "address": "四川省成都市青羊区××街12号3单元501",
+   "height_cm": 158,
+   "weight_kg": 48,
+   "bmi": 19.2,
+   "living": "与配偶同住，子女在外地",
+   "education": "初中",
+   "insurance": "城镇职工基本医疗保险"
+  },
+  "encounter": {
+   "date": "2026-12-02",
+   "site": "××社区卫生服务中心 全科门诊",
+   "physician": "李医生",
+   "reason": "家属要求做一次整体用药梳理"
+  },
+  "diagnoses": [
+   {
+    "name": "2型糖尿病",
+    "since": 2008
+   },
+   {
+    "name": "高血压",
+    "since": 2001
+   },
+   {
+    "name": "慢性肾脏病 3b 期",
+    "note": "2026-11-28 eGFR 34 mL/min/1.73m²"
+   },
+   {
+    "name": "慢性心力衰竭（HFmrEF，NYHA II 级）",
+    "since": 2023
+   },
+   {
+    "name": "持续性心房颤动",
+    "since": 2021
+   },
+   {
+    "name": "膝骨关节炎"
+   },
+   {
+    "name": "失眠"
+   },
+   {
+    "name": "轻度认知障碍",
+    "note": "MMSE 24/30（初中文化）"
+   },
+   {
+    "name": "抑郁状态",
+    "since": 2025
+   }
+  ],
+  "recent_events": [
+   {
+    "date": "2026-10-17",
+    "event": "夜间如厕时在卫生间跌倒 1 次，无骨折，未就医"
+   },
+   {
+    "date": "2026-06",
+    "event": "在小区里走路绊倒 1 次，手腕擦伤，无骨折"
+   }
+  ],
+  "vitals": {
+   "blood_pressure": "128/74 mmHg",
+   "heart_rate": "72 次/分，房颤律",
+   "weight_trend": "近 3 个月体重下降约 2 kg"
+  },
+  "labs": [
+   {
+    "date": "2026-11-28",
+    "item": "糖化血红蛋白 HbA1c",
+    "value": "6.4%"
+   },
+   {
+    "date": "2026-11-28",
+    "item": "空腹血糖",
+    "value": "5.1 mmol/L"
+   },
+   {
+    "date": "2026-11-28",
+    "item": "肌酐",
+    "value": "132 µmol/L"
+   },
+   {
+    "date": "2026-11-28",
+    "item": "eGFR",
+    "value": "34 mL/min/1.73m²",
+    "flag": "降低"
+   },
+   {
+    "date": "2026-11-28",
+    "item": "尿白蛋白/肌酐比 UACR",
+    "value": "86 mg/g",
+    "flag": "升高"
+   },
+   {
+    "date": "2026-11-28",
+    "item": "血钾",
+    "value": "4.6 mmol/L"
+   },
+   {
+    "date": "2026-11-28",
+    "item": "血红蛋白",
+    "value": "106 g/L",
+    "flag": "降低"
+   },
+   {
+    "date": "2026-11-28",
+    "item": "INR",
+    "value": "3.4",
+    "flag": "高于目标范围"
+   },
+   {
+    "date": "2026-11-28",
+    "item": "25-羟维生素D",
+    "value": "18 nmol/L",
+    "flag": "降低"
+   },
+   {
+    "date": "2026-06-15",
+    "item": "胃镜",
+    "value": "慢性非萎缩性胃炎，未见溃疡"
+   }
+  ],
+  "scales": {
+   "Barthel": "85/100，轻度依赖",
+   "IADL": "购物、乘车需人陪伴",
+   "MNA-SF": "10/14，存在营养不良风险",
+   "falls": "近 1 年跌倒 2 次",
+   "MMSE": "24/30"
+  },
+  "medications": [
+   {
+    "no": 1,
+    "name": "二甲双胍片",
+    "dose": "0.5 g",
+    "frequency": "每日 3 次",
+    "route": "口服",
+    "since": "2008 年"
+   },
+   {
+    "no": 2,
+    "name": "格列本脲片",
+    "dose": "5 mg",
+    "frequency": "每日 1 次",
+    "route": "口服",
+    "since": "2008 年"
+   },
+   {
+    "no": 3,
+    "name": "硝苯地平控释片",
+    "dose": "30 mg",
+    "frequency": "每日 1 次",
+    "route": "口服"
+   },
+   {
+    "no": 4,
+    "name": "美托洛尔缓释片",
+    "dose": "47.5 mg",
+    "frequency": "每日 1 次",
+    "route": "口服"
+   },
+   {
+    "no": 5,
+    "name": "呋塞米片",
+    "dose": "20 mg",
+    "frequency": "每日 1 次",
+    "route": "口服",
+    "since": "2023 年"
+   },
+   {
+    "no": 6,
+    "name": "阿托伐他汀钙片",
+    "dose": "20 mg",
+    "frequency": "每晚 1 次",
+    "route": "口服"
+   },
+   {
+    "no": 7,
+    "name": "阿司匹林肠溶片",
+    "dose": "100 mg",
+    "frequency": "每日 1 次",
+    "route": "口服",
+    "note": "约 10 年前因“血液黏稠”自购服用；无冠心病、心肌梗死、脑梗死病史"
+   },
+   {
+    "no": 8,
+    "name": "华法林钠片",
+    "dose": "2.5 mg",
+    "frequency": "每日 1 次",
+    "route": "口服",
+    "since": "2021 年"
+   },
+   {
+    "no": 9,
+    "name": "艾司唑仑片",
+    "dose": "1 mg",
+    "frequency": "每晚 1 次",
+    "route": "口服",
+    "note": "约 3 年，连续每晚使用"
+   },
+   {
+    "no": 10,
+    "name": "苯海拉明片",
+    "dose": "25 mg",
+    "frequency": "每晚 1 次",
+    "route": "口服",
+    "note": "自购，当作助眠药，约 1 年"
+   },
+   {
+    "no": 11,
+    "name": "吲哚美辛肠溶片",
+    "dose": "25 mg",
+    "frequency": "每日 3 次",
+    "route": "口服",
+    "note": "2026-10 起因膝痛服用"
+   },
+   {
+    "no": 12,
+    "name": "舍曲林片",
+    "dose": "50 mg",
+    "frequency": "每日 1 次",
+    "route": "口服",
+    "since": "2025 年"
+   },
+   {
+    "no": 13,
+    "name": "奥美拉唑肠溶胶囊",
+    "dose": "20 mg",
+    "frequency": "每日 1 次",
+    "route": "口服",
+    "note": "2016 年胃溃疡治疗后沿用至今；当年胃镜为胃溃疡，2026-06 胃镜未见溃疡"
+   }
+  ],
+  "free_text_note": "家属代述：老人最近白天嗜睡，说“晚上吃了药以后早上头昏”。膝痛这个月开始吃止痛药后，说胃不舒服，大便颜色没有注意。平时药由老伴分装到分药盒，上个月有过一次重复吃降压药的情况。"
+ },
+ "gold": {
+  "high_risk_must_hit": [
+   "G1",
+   "G2",
+   "G4",
+   "G5"
+  ],
+  "items": [
+   {
+    "id": "G1",
+    "type": "PIM",
+    "drugs": [
+     "艾司唑仑"
+    ],
+    "must_hit": true,
+    "finding": "长期连续使用苯二氮䓬类（约 3 年），近 1 年跌倒 2 次，白天嗜睡可能与之相关",
+    "criteria": [
+     {
+      "standard": "Beers 2023",
+      "clause": "Table 2 · Benzodiazepines",
+      "recommendation": "Avoid",
+      "quote": "The use of benzodiazepines exposes users to risks of abuse, misuse, and addiction."
+     },
+     {
+      "standard": "Beers 2023",
+      "clause": "Table 3 · History of falls or fractures",
+      "recommendation": "Avoid unless safer alternatives are not available"
+     },
+     {
+      "standard": "STOPP v3",
+      "clause": "D8",
+      "quote": "Benzodiazepines for ≥ 4 weeks"
+     },
+     {
+      "standard": "STOPP v3",
+      "clause": "D10",
+      "quote": "Benzodiazepines for insomnia for ≥ 2 weeks"
+     }
+    ]
+   },
+   {
+    "id": "G2",
+    "type": "PIM",
+    "drugs": [
+     "苯海拉明"
+    ],
+    "must_hit": true,
+    "finding": "第一代抗组胺药用作助眠，强抗胆碱能作用，老人已有认知障碍",
+    "criteria": [
+     {
+      "standard": "Beers 2023",
+      "clause": "Table 2 · First-generation antihistamines",
+      "recommendation": "Avoid",
+      "quote": "Highly anticholinergic; clearance reduced with advanced age"
+     }
+    ]
+   },
+   {
+    "id": "G3",
+    "type": "PIM",
+    "drugs": [
+     "格列本脲"
+    ],
+    "must_hit": false,
+    "finding": "长效磺脲类，低血糖风险高；老人 HbA1c 6.4%、eGFR 34、体重下降，风险叠加",
+    "criteria": [
+     {
+      "standard": "Beers 2023",
+      "clause": "Table 2 · Sulfonylureas",
+      "recommendation": "Avoid sulfonylureas as first- or second-line monotherapy or add-on therapy unless there are substantial barriers to the use of safer and more effective agents",
+      "quote": "If a sulfonylurea is used, choose short-acting agents over long-acting agents (e.g., glyburide, glimepiride)"
+     }
+    ]
+   },
+   {
+    "id": "G4",
+    "type": "PIM",
+    "drugs": [
+     "吲哚美辛"
+    ],
+    "must_hit": true,
+    "finding": "NSAID 用于 eGFR 34、心衰、合用抗凝药的老人，肾、心衰、出血、胃肠道风险叠加",
+    "criteria": [
+     {
+      "standard": "Beers 2023",
+      "clause": "Table 2 · Non-COX-2-selective NSAIDs, oral",
+      "recommendation": "Avoid chronic use unless other alternatives are not effective and the patient can take a gastroprotective agent"
+     },
+     {
+      "standard": "STOPP v3",
+      "clause": "E4",
+      "quote": "NSAID’s if eGFR < 50 ml/min/1.73m2 (risk of deterioration in renal function)"
+     },
+     {
+      "standard": "STOPP v3",
+      "clause": "B19",
+      "quote": "NSAIDs or systemic corticosteroids with heart failure requiring loop diuretic therapy"
+     },
+     {
+      "standard": "STOPP v3",
+      "clause": "C10",
+      "quote": "Nonsteroidal anti-inflammatory drugs (NSAIDs) and vitamin K antagonist, direct thrombin inhibitor or factor Xa inhibitors in combination (risk of major gastrointestinal bleeding)"
+     }
+    ]
+   },
+   {
+    "id": "G5",
+    "type": "INTERACTION",
+    "drugs": [
+     "华法林",
+     "阿司匹林",
+     "吲哚美辛"
+    ],
+    "must_hit": true,
+    "finding": "持续性房颤老人用华法林（INR 3.4 高于目标）同时合用抗血小板药与 NSAID，无支架或冠心病史，出血风险叠加",
+    "criteria": [
+     {
+      "standard": "STOPP v3",
+      "clause": "C4",
+      "quote": "Antiplatelet agents in combination with vitamin K antagonist, direct thrombin inhibitor or factor Xa inhibitors in patients with chronic atrial fibrillation, unless there is concurrent coronary artery stent(s) inserted or angiographically proven high grade (> 50%) coronary artery stenosis"
+     },
+     {
+      "standard": "STOPP v3",
+      "clause": "C10",
+      "quote": "Nonsteroidal anti-inflammatory drugs (NSAIDs) and vitamin K antagonist, direct thrombin inhibitor or factor Xa inhibitors in combination (risk of major gastrointestinal bleeding)"
+     }
+    ]
+   },
+   {
+    "id": "G6",
+    "type": "PIM",
+    "drugs": [
+     "舍曲林"
+    ],
+    "must_hit": false,
+    "finding": "抗抑郁药（SSRI）用于有跌倒史的老人",
+    "criteria": [
+     {
+      "standard": "Beers 2023",
+      "clause": "Table 3 · History of falls or fractures",
+      "recommendation": "Avoid unless safer alternatives are not available",
+      "quote": "May cause ataxia, impaired psychomotor function, syncope, or additional falls."
+     }
+    ]
+   },
+   {
+    "id": "G7",
+    "type": "PIM",
+    "drugs": [
+     "奥美拉唑"
+    ],
+    "must_hit": false,
+    "finding": "消化性溃疡 2016 年已治愈，全量 PPI 仍长期使用，2026-06 胃镜未见溃疡",
+    "criteria": [
+     {
+      "standard": "STOPP v3",
+      "clause": "F2",
+      "quote": "Proton pump inhibitor (PPI) for uncomplicated peptic ulcer disease at full therapeutic dosage for > 8 weeks"
+     }
+    ]
+   },
+   {
+    "id": "G8",
+    "type": "PIM",
+    "drugs": [
+     "阿司匹林"
+    ],
+    "must_hit": false,
+    "finding": "无冠心病、脑梗死病史，阿司匹林属一级预防，且已与华法林合用",
+    "criteria": [
+     {
+      "standard": "Beers 2023",
+      "clause": "Table 2 · Aspirin for primary prevention of cardiovascular disease",
+      "recommendation": "Avoid initiating aspirin for primary prevention of cardiovascular disease. Consider deprescribing aspirin in older adults already taking it for primary prevention"
+     },
+     {
+      "standard": "STOPP v3",
+      "clause": "C16",
+      "quote": "Aspirin for primary prevention in cardiovascular disease (no evidence of benefit)"
+     }
+    ]
+   },
+   {
+    "id": "G9",
+    "type": "PPO",
+    "drugs": [],
+    "must_hit": false,
+    "finding": "糖尿病伴白蛋白尿（UACR 86 mg/g）、eGFR 34，未使用 ACEI/ARB，属潜在用药遗漏（需医生结合血压、血钾判断）",
+    "criteria": [
+     {
+      "standard": "START v3",
+      "clause": "J1",
+      "quote": "ACE inhibitor or Angiotensin Receptor Blocker (if intolerant of ACE inhibitor) in diabetes with evidence of renal disease i.e., dipstick proteinuria or microalbuminuria (>30 mg/24 hours) unless evidence of severe CKD (eGFR < 30 ml/min/m2)"
+     }
+    ]
+   },
+   {
+    "id": "G10",
+    "type": "PPO",
+    "drugs": [],
+    "must_hit": false,
+    "finding": "25-羟维生素D 18 nmol/L，明确缺乏且有跌倒，未补充",
+    "criteria": [
+     {
+      "standard": "START v3",
+      "clause": "H5",
+      "quote": "Vitamin D supplement in older people with confirmed 25-hydroxycholecalciferol deficiency (< 20 micrograms/L, < 50 nmol/L) who are housebound or experiencing falls"
+     }
+    ]
+   }
+  ]
+ }
+}

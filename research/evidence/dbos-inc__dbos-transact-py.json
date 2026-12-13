@@ -1,0 +1,128 @@
+{
+  "repo": "dbos-inc/dbos-transact-py",
+  "retrieved_utc": "2026-12-13T11:33:28Z",
+  "version_verified": {
+    "release_tag": "3.7.0",
+    "release_date": "2026-11-24",
+    "commit_sha": "d4418f43ce306b8538d2f45772f19480c263977d",
+    "url": "https://github.com/dbos-inc/dbos-transact-py/releases/tag/3.7.0"
+  },
+  "license": {
+    "name": "MIT License",
+    "osi_approved": true,
+    "restrictions": "开源库 dbos 本体为 MIT（pyproject 分类器自述 'License :: OSI Approved :: MIT License'）。但可视化控制台/以下能力不在 MIT 范围内：DBOS Conductor 接入、workflow retention、auto-upgrade、suspend=True 挂起、external storage、workflow archiving、sharding 属于 'DBOS Enterprise Extensions'，以独立包 dbos-enterprise 分发，适用 'DBOS Conductor and Enterprise Extensions Software License'（非 OSI 开源许可，按付费计划提供）。",
+    "evidence_url": "https://github.com/dbos-inc/dbos-transact-py/blob/d4418f43ce306b8538d2f45772f19480c263977d/LICENSE"
+  },
+  "client_runtime": {
+    "value": "进程内 SDK（Python 库，把工作流/步骤函数装饰后嵌入现有应用），外加 `dbos` CLI（`dbos init`、`dbos workflow list|steps|cancel|resume`）。开源仓库本身没有 Web UI；文档中的 'DBOS Console'（工作流列表、trace timeline、取消/恢复/fork）依赖 DBOS Conductor + Enterprise Extensions（独立许可）。单用户/本地模式：系统数据库可用 SQLite（`sqlite:///...`），代码中有 SQLiteSystemDatabase。",
+    "evidence": {
+      "url": "https://github.com/dbos-inc/dbos-transact-py/blob/d4418f43ce306b8538d2f45772f19480c263977d/README.md",
+      "quote": "DBOS is entirely contained in this open-source library, there's no additional infrastructure for you to configure or manage."
+    }
+  },
+  "inference": {
+    "value": "不做模型推理，也不绑定模型供应商；模型调用发生在被包装的 agent/应用代码里。官方文档给出的 agent 框架集成：OpenAI Agents SDK（`pip install dbos dbos-openai-agents`）、Pydantic AI（`pip install pydantic-ai[dbos]`）、Google ADK（`pip install dbos dbos-google-adk`）、llama-agents（`pip install llama-agents-dbos`）。这些集成包是否开源、是否可直接接 Ollama：待核验（本次未读其仓库）。通用做法是把 LLM/工具调用包成 `@DBOS.step()`。",
+    "evidence": {
+      "url": "https://docs.dbos.dev/ai/ai-quickstart.md",
+      "quote": "You can integrate DBOS durable workflows with your AI agents (or other AI systems) to make them reliable, observable, and resilient to failures."
+    }
+  },
+  "storage": {
+    "value": "工作流状态、每步输出（检查点）、消息、调度均存入 'system database'：Postgres（默认推荐，表如 `operation_outputs`），也支持 SQLite（`system_database_url: sqlite:///example.sqlite`，源码 `dbos/_sys_db_sqlite.py`）。系统表可通过 `dbos migrate` 创建。大对象/归档到 S3 属于 Enterprise 功能。",
+    "evidence": {
+      "url": "https://docs.dbos.dev/integrations/google-adk.md",
+      "quote": "DBOS checkpoints to SQLite by default. Postgres is recommended for production."
+    }
+  },
+  "model_switch": {
+    "manual": {
+      "supported": null,
+      "mechanism": "不涉及：DBOS 不管理模型，切换模型由应用代码或所集成的 agent 框架决定。",
+      "evidence": null
+    },
+    "per_task_routing": {
+      "supported": null,
+      "mechanism": "不涉及：无内置按任务路由模型的机制；可自行在工作流里按任务调用不同 step。",
+      "evidence": null
+    },
+    "multi_agent": {
+      "supported": true,
+      "mechanism": "没有 'agent' 抽象，多智能体协作用工作流原语表达：child workflow（`DBOS.start_workflow` / `DBOS.enqueue_workflow` 入队并发执行，`handle.get_result()` 取结果）、队列 `DBOS.register_queue`、消息 `DBOS.send` / `DBOS.recv`、`DBOS.wait_first`。状态通过函数参数/返回值和消息传递。",
+      "evidence": {
+        "url": "https://docs.dbos.dev/ai/distributing-agents.md",
+        "quote": "A workflow can enqueue any number of tasks for concurrent processing, then wait for their results."
+      }
+    }
+  },
+  "tracing": {
+    "supported": true,
+    "value": "每个 workflow 与 step 自动生成 OpenTelemetry span（层级：step 是 workflow 的子 span），需安装 `pip install 'dbos[otel]'` 并设置 `enable_otlp: True`，可导出到任意 OTLP 端点或并入 Langfuse/Jaeger/Datadog 等现有 trace。DBOS 不记录 token/费用（不解析模型调用）。可视化 trace timeline（workflow、steps、child workflows）在 DBOS Console（需 Conductor，非 MIT 部分）；开源侧可用 `dbos workflow steps` / `DBOS.list_workflow_steps` 查看。Console 截图：待核验。",
+    "evidence": {
+      "url": "https://docs.dbos.dev/python/tutorials/logging-and-tracing.md",
+      "quote": "DBOS automatically constructs OpenTelemetry spans for every workflow and step. Spans are hierarchical: a step's span is a child of its workflow's span."
+    }
+  },
+  "recovery": {
+    "retry": "步骤级重试：`@DBOS.step(retries_allowed=True, max_attempts=10, interval_seconds=1.0, backoff_rate=2.0, max_interval_seconds=..., should_retry=..., durable_retries=True)`；`should_retry` 谓词决定某异常是否重试；耗尽后抛 `DBOSMaxStepRetriesExceeded`。工作流级 `max_recovery_attempts`。来源 https://docs.dbos.dev/python/tutorials/step-tutorial.md 与 dbos/_dbos.py@sha。",
+    "timeout": "步骤超时 `timeout_seconds`（仅 async step，超时取消并抛 `DBOSStepTimeoutError`，每次重试重新计时）；工作流超时 `SetWorkflowTimeout(10)`（到期取消该工作流及其全部子工作流；持久化、跨重启有效）。来源 https://docs.dbos.dev/python/tutorials/workflow-tutorial.md#workflow-timeouts。",
+    "checkpoint_resume": "每步输出落库为检查点，进程重启后 PENDING 工作流自动从最后完成步恢复；`DBOS.cancel_workflow` / `DBOS.resume_workflow`（从最后完成步继续）/ `DBOS.fork_workflow(workflow_id, step)`（复制输入与已记录步骤，从指定步新执行）/ rewind（保留原 ID 重跑）；幂等：workflow ID 即 idempotency key；版本演进：`DBOS.patch()`、`application_version`（auto-upgrade 属 Enterprise）。HITL：`DBOS.recv(topic, timeout_seconds=...)` 持久等待 + `DBOS.send`。",
+    "evidence": {
+      "url": "https://github.com/dbos-inc/dbos-transact-py/blob/d4418f43ce306b8538d2f45772f19480c263977d/dbos/_dbos.py",
+      "quote": "retries_allowed(bool): If true, enable retries on thrown exceptions interval_seconds(float): Time between retry attempts backoff_rate(float): Multiplier for exponentially increasing `interval_seconds` between retries"
+    },
+    "evidence2": {
+      "url": "https://docs.dbos.dev/python/tutorials/workflow-tutorial.md",
+      "quote": "You can set a timeout for a workflow with `SetWorkflowTimeout`. When the timeout expires, the workflow **and all its children** are cancelled."
+    },
+    "evidence3": {
+      "url": "https://github.com/dbos-inc/dbos-transact-py/blob/d4418f43ce306b8538d2f45772f19480c263977d/README.md",
+      "quote": "If your program ever fails, when it restarts all your workflows will automatically resume from the last completed step."
+    }
+  },
+  "human_review": {
+    "supported": true,
+    "value": "有原语、无界面：工作流内 `DBOS.recv(timeout_seconds=TIMEOUT)` 持久等待人工消息（可等待数天、跨重启），外部通过 HTTP 端点调用 `DBOS.send(workflow_id, response)` 放行；官方 'Reliable Human-in-the-Loop' 文档给出 approve/reject 示例。`suspend=True`（等待时不占线程）属 Transact Enterprise。开源侧无 annotation/审核队列 UI。",
+    "evidence": {
+      "url": "https://docs.dbos.dev/ai/hitl.md",
+      "quote": "The key issue is **time**: a human might take hours or days to respond to an agent, so the agent must be able to reliably wait for a long time (during which the server might be restarted, software might be upgraded, etc.)."
+    }
+  },
+  "validation_schema": {
+    "supported": true,
+    "value": "仅限工作流参数校验：`@DBOS.workflow(validate_args=pydantic_args_validator)` 用 Pydantic 按函数类型注解校验/转换反序列化后的参数。不提供 LLM 输出的 JSON Schema 校验，需自行在 step 内实现。",
+    "evidence": {
+      "url": "https://github.com/dbos-inc/dbos-transact-py/blob/d4418f43ce306b8538d2f45772f19480c263977d/dbos/_validation.py",
+      "quote": "a ready-made ``validate_args`` hook that uses `pydantic`_ to coerce and validate deserialized workflow arguments against the function's type hints."
+    }
+  },
+  "citations": {
+    "supported": false,
+    "value": "未发现引用/溯源（factuality、faithfulness）校验功能；DBOS 不读取模型输出内容。",
+    "evidence": null
+  },
+  "knowledge_or_tools": {
+    "supported": true,
+    "value": "无 RAG/知识库。工具面：`@DBOS.kafka_consumer`、cron 调度 `DBOS.apply_schedules`、durable sleep、streams/events（`DBOS.get_event`）；DBOS MCP Server（仓库 dbos-inc/dbos-mcp，让 coding agent 经 DBOS Conductor 查看与管理工作流）；DBOS Agent Skills（`npx skills add dbos-inc/agent-skills`）。无 red-team 插件。",
+    "evidence": {
+      "url": "https://docs.dbos.dev/llms.txt",
+      "quote": "Connect AI coding agents to DBOS Conductor to inspect workflows, debug failures, and manage executions."
+    }
+  },
+  "screenshots": [],
+  "trial": {
+    "feasibility": "easy",
+    "install": "pip install dbos\n# quickstart 模板：\npip install dbos 'fastapi[standard]'\ndbos init --template dbos-app-starter\n# 本地 Postgres（可选，需 Docker）：dbos postgres start",
+    "requirements": "Python >= 3.10；系统数据库用 SQLite（无需外部服务）或 Postgres；OpenTelemetry 导出需 `pip install 'dbos[otel]'`。",
+    "runs_without_api_key": true,
+    "notes": "DBOS 本身不调用任何模型，因此不需要付费 API key；是否只用 Ollama 取决于所集成的 agent 框架（DBOS 文档未说明，待核验）。可视化 Console 需 DBOS Conductor + `pip install \"dbos[enterprise]\"`（试用 key 需注册），开源库只有 CLI 与编程接口。"
+  },
+  "borrow": "以装饰器划分 workflow 与 step，每步输出落库为检查点，崩溃重启后自动从最后完成步续跑；人工审核用 recv/send 加持久超时实现等待与放行。",
+  "caveats": {
+    "value": "DBOS Python 3.0 有破坏性变更：工作流输入/输出存储格式改变（2.x 不能处理 3.0 创建的工作流，不可同版本混跑）；Conductor 客户端移出 `dbos` 到独立包 `dbos-enterprise`；`@DBOS.transaction`、`DBOS.sql_session`、`application_database_url` 被移除，改用 datasources。Conductor/Console、auto-upgrade、suspend、archiving、sharding 等不在 MIT 许可内。security-advisories 接口本次返回空列表，未能区分是‘无公告’还是权限不足（待核验）。",
+    "evidence": {
+      "url": "https://docs.dbos.dev/python/upgrading.md",
+      "quote": "DBOS 3.0 can process workflows created by DBOS 2.x, but **DBOS 2.x cannot process workflows created by DBOS 3.0**."
+    }
+  },
+  "notes": "版本 3.7.0（2026-11-24），读取文件位于 HEAD sha d4418f43ce306b8538d2f45772f19480c263977d。README 只有徽章、无截图，screenshots 为空。idempotency 原文（workflow-tutorial.md）：'An assigned workflow ID acts as an idempotency key: if a workflow is called multiple times with the same ID, it executes only once.'；版本演进（upgrading-workflows.md）：'`DBOS.patch()` returns `True` for new workflows (those started after the breaking change) and `False` for old workflows'。model_switch.manual/per_task_routing 为 null 是因为 DBOS 不管理模型，而非缺失。"
+}

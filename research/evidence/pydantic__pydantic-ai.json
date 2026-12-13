@@ -1,0 +1,166 @@
+{
+  "repo": "pydantic/pydantic-ai",
+  "retrieved_utc": "2026-12-13T11:58:48Z",
+  "version_verified": {
+    "release_tag": "v2.81.0",
+    "release_date": "2026-12-11",
+    "commit_sha": "a710693104df41d7b9ba1459b243667735b9641b",
+    "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.81.0"
+  },
+  "license": {
+    "name": "MIT License",
+    "osi_approved": true,
+    "restrictions": "仓库根 LICENSE 为 MIT，GitHub license API 返回 MIT License。框架开源；配套的 Pydantic Logfire 是商业托管产品（有免费层，自托管仅企业版），Pydantic AI Gateway 是另售服务——框架本身不强制使用。",
+    "evidence_url": "https://github.com/pydantic/pydantic-ai/blob/a710693104df41d7b9ba1459b243667735b9641b/LICENSE"
+  },
+  "client_runtime": {
+    "value": "进程内 Python SDK（`pydantic-ai`）。内置浏览器 Web Chat UI：`Agent.to_web()` 生成应用后用 `uvicorn my_module:app --host 127.0.0.1 --port 7932` 启动，`--model/-m` 列出可选模型、`--tool/-t` 列出原生工具；新 CLI 是 `pax`（`pax --agent module:agent`，`--web` 开浏览器）。前端接入走 AG-UI 或 Vercel AI Data Stream 协议（`UIAdapter`）。trace 可视化在 Logfire。旧 CLI `clai` / `clai web` 计划在 v3 移除。",
+    "evidence": {
+      "url": "https://github.com/pydantic/pydantic-ai/blob/a710693104df41d7b9ba1459b243667735b9641b/docs/web.md",
+      "quote": "Pydantic AI includes a built-in web chat interface that you can use to interact with your agents through a browser."
+    }
+  },
+  "inference": {
+    "value": "docs/models/ 下有大量 provider：OpenAI、Anthropic、Google、Groq、Mistral、Bedrock、Azure、OpenRouter、xAI、DeepSeek、Cerebras、Cohere、HuggingFace、GitHub Copilot 等。本地：`OllamaModel`（经 Ollama 的 OpenAI 兼容 API，自托管 Ollama 支持 native structured output）；另有 OpenAI-compatible API 文档（可接 vLLM 等，未逐一核验）。",
+    "evidence": {
+      "url": "https://github.com/pydantic/pydantic-ai/blob/a710693104df41d7b9ba1459b243667735b9641b/docs/models/ollama.md",
+      "quote": "Run local models or Ollama Cloud with Pydantic AI through Ollama's OpenAI-compatible API, with native structured output on self-hosted Ollama servers."
+    }
+  },
+  "storage": {
+    "value": "会话：`Conversation`（消息历史 + usage + conversation_id）自己存到数据库列，或用 `ConversationStore`（Harness 提供 SQLite、PostgreSQL、MongoDB 后端）。运行快照、追加式 step-event 记录和工具副作用账本存在 `StepStore`（memory、files、SQLite、MongoDB、PostgreSQL 或自建）。框架对数据库 schema 不做规定。durable 引擎的 journal 存在引擎自己的存储里（细节未核验）。",
+    "evidence": {
+      "url": "https://github.com/pydantic/pydantic-ai/blob/a710693104df41d7b9ba1459b243667735b9641b/docs/harness/step-persistence.md",
+      "quote": "`StepPersistence` snapshots the run's message history at every settled step and on failure, to memory, files, SQLite, MongoDB, PostgreSQL, or your own store, and keeps an append-only step-event trail and a ledger of tool side effects"
+    }
+  },
+  "model_switch": {
+    "manual": {
+      "supported": true,
+      "mechanism": "构造 `Agent` 时指定模型，或单次运行用 `agent.run(model=...)`；Web UI 用 `--model/-m` 列出可选模型。",
+      "evidence": {
+        "url": "https://github.com/pydantic/pydantic-ai/blob/a710693104df41d7b9ba1459b243667735b9641b/docs/web.md",
+        "quote": "Models to list as options in the UI (repeatable)"
+      }
+    },
+    "per_task_routing": {
+      "supported": true,
+      "mechanism": "`ModelFallback` capability：当前模型失败或输出被拒时换下一个模型（`FallbackModel` 仍用于 direct model requests）；`SelectModel` capability：按 deps、prompt、消息历史、usage、当前 step 等为每一步选模型。",
+      "evidence": {
+        "url": "https://github.com/pydantic/pydantic-ai/blob/a710693104df41d7b9ba1459b243667735b9641b/docs/capabilities/select-model.md",
+        "quote": "`SelectModel` is a capability that chooses a model from run dependencies, the run's prompt, message history, usage, the current step, or the run's IDs, deadline and usage limits."
+      }
+    },
+    "multi_agent": {
+      "supported": true,
+      "mechanism": "Agent delegation（agent 作为另一个 agent 的工具，Harness 的 `SubAgents` capability 暴露 `delegate_task(agent_name, task)` 工具）、Programmatic hand-off（代码决定顺序，各 agent 保留自己的 message history）、`pydantic-graph`（带类型的节点图，节点间传递共享 state）。不同 agent 可用不同模型。",
+      "evidence": {
+        "url": "https://github.com/pydantic/pydantic-ai/blob/a710693104df41d7b9ba1459b243667735b9641b/docs/multi-agent-applications.md",
+        "quote": "\"Agent delegation\" refers to the scenario where an agent delegates work to another agent, then takes back control when the delegate agent (the agent called from within a tool) finishes."
+      }
+    }
+  },
+  "tracing": {
+    "supported": true,
+    "value": "内置 OpenTelemetry：每次 run 生成 trace，每个 model request 和 tool call 生成 span。默认用 Pydantic Logfire（商业托管平台，有免费层，企业版可自托管）查看，也可接到任意 OpenTelemetry 后端（文档示例含 `otel-tui`）。协议是开放的 OTel，可导出。",
+    "evidence": {
+      "url": "https://github.com/pydantic/pydantic-ai/blob/a710693104df41d7b9ba1459b243667735b9641b/docs/logfire.md",
+      "quote": "Pydantic AI emits OpenTelemetry traces of every run, model request and tool call; this page sets up Pydantic Logfire to view them, and covers any other OpenTelemetry backend too."
+    }
+  },
+  "recovery": {
+    "retry": "分层重试：传输层 `AsyncHTTPX2TenacityTransport`；provider SDK 自带重试（`ModelSettings['max_retries']`）；同一模型出错用 `RetryOnModelErrors` capability（`retry_on`、`max_attempts`）；工具 `retries={'tools': N}`；输出 `retries={'output': N}`（校验失败把错误反馈给模型重答）；durable 引擎自己的策略：Temporal `ActivityConfig` 的 `retry_policy`（默认 `maximum_attempts=0` 即无上限）、DBOS `StepConfig` 的 `max_attempts`、Prefect `TaskConfig` 的 `retries`。文档强调各层预算互不共享。",
+    "timeout": "`ModelSettings` 的 `timeout`（单次尝试）、`request_timeout`（整个模型请求）、`first_event_timeout`（等首个流事件）；工具用 `Agent(tool_timeout=...)` 或单个工具的 `timeout=`；hook 的 `timeout=`；MCP 用 `MCPToolset(init_timeout=...)`（默认 5 秒）和 `MCPToolset(read_timeout=...)`（默认 300 秒）。超时分别抛 `ModelTimeoutError` / `ModelRequestTimeout` / `HookTimeoutError`。",
+    "checkpoint_resume": "两条路。(1) 检查点式：Harness 的 `StepPersistence` 在每个落定的 tool-call 边界和失败时把消息历史快照写入 `StepStore`（`InMemoryStepStore`、`FileStepStore`，以及 SQLite / MongoDB / PostgreSQL），并保留 step-event 记录和工具副作用账本；之后用 `continue_run` 或 `fork_run` 取快照，以 `Agent.run(message_history=...)` 续跑或分叉。它只存消息历史，不覆盖单步内部的恢复。(2) durable execution：`TemporalDurability` / `DBOSDurability` / `PrefectDurability` / `HatchetDurability` 等把模型请求和工具调用记入 journal，重启后重放已完成的步骤、重试在途的那一步；Temporal 靠 replay，activity 中途失败会从头重跑。挂上 `TemporalDurability` 本身不够，run 必须在 Temporal workflow 内执行。一个 agent 只能挂一个引擎。",
+    "evidence": {
+      "url": "https://github.com/pydantic/pydantic-ai/blob/a710693104df41d7b9ba1459b243667735b9641b/docs/durable_execution/overview.md",
+      "quote": "Pydantic AI agents run durably, surviving crashes and restarts, on Temporal, DBOS, Prefect, Restate, Hatchet, AWS Lambda, Absurd, pgtask, Azure Durable Task and Apache Airflow."
+    },
+    "evidence2": {
+      "url": "https://github.com/pydantic/pydantic-ai/blob/a710693104df41d7b9ba1459b243667735b9641b/docs/persistence.md",
+      "quote": "For checkpoint-style persistence, `StepPersistence` saves a message-history snapshot at each settled tool-call boundary of a run, so you can continue the run later or fork it from a saved snapshot; to resume a run that crashed partway through a step, use durable execution."
+    },
+    "evidence3": {
+      "url": "https://github.com/pydantic/pydantic-ai/blob/a710693104df41d7b9ba1459b243667735b9641b/docs/durable_execution/temporal.md",
+      "quote": "Attaching `TemporalDurability` does not by itself make runs durable — durability comes from executing the run inside a Temporal workflow that your application starts"
+    },
+    "evidence4": {
+      "url": "https://github.com/pydantic/pydantic-ai/blob/a710693104df41d7b9ba1459b243667735b9641b/docs/timeouts.md",
+      "quote": "A whole model request — every attempt the provider SDK and transport make, and reading a streamed response through its last chunk"
+    }
+  },
+  "human_review": {
+    "supported": true,
+    "value": "deferred tools 的工具审批：给工具加 `requires_approval=True`（`@agent.tool` / `@agent.tool_plain` / `Tool`，或整个 `FunctionToolset`），模型发起的该调用不会执行，而是以 `DeferredToolRequests`（含 `approvals`）结束本次 run；调用方收集审批，再带原消息历史和 `DeferredToolResults` 发起新 run。另一种是用 `HandleDeferredToolCalls` capability 在同一进程内处理，带 resume token 时可以不结束 run 而等待进程外的审批。恢复时模型参数会重新校验。",
+    "evidence": {
+      "url": "https://github.com/pydantic/pydantic-ai/blob/a710693104df41d7b9ba1459b243667735b9641b/docs/deferred-tools.md",
+      "quote": "If a tool function always requires approval, you can pass the `requires_approval=True` argument to the `@agent.tool` decorator"
+    }
+  },
+  "validation_schema": {
+    "supported": true,
+    "value": "`output_type` 用 Pydantic model / TypedDict / dataclass 声明结构化输出，三种模式：Tool Output、Native Output（模型的 Structured Outputs / JSON Schema）、Prompted Output。输出校验失败会消耗输出重试预算（`retries={'output': N}`），把错误作为 `RetryFeedbackPart` 反馈给模型。文档还列有 validators（未细读）。",
+    "evidence": {
+      "url": "https://github.com/pydantic/pydantic-ai/blob/a710693104df41d7b9ba1459b243667735b9641b/docs/output.md",
+      "quote": "Native Output mode uses a model's native \"Structured Outputs\" feature (aka \"JSON Schema response format\"), where the model is forced to only output text matching the provided JSON schema."
+    }
+  },
+  "citations": {
+    "supported": true,
+    "value": "引用统一放在 `TextPart.citations`，各 provider 形状一致，不改写模型原文；搜索类原生工具（web search / web fetch / file search）多会自动引用，`Citations` capability 可要求模型引用你发送的文档。",
+    "evidence": {
+      "url": "https://github.com/pydantic/pydantic-ai/blob/a710693104df41d7b9ba1459b243667735b9641b/docs/citations.md",
+      "quote": "Pydantic AI puts citations on `TextPart.citations`, in the same shape for every provider. The model's text is never changed."
+    }
+  },
+  "knowledge_or_tools": {
+    "supported": true,
+    "value": "函数工具（`@agent.tool` / `@agent.tool_plain`）与 Toolset；MCP 客户端 `MCPToolset`；原生工具（web search、web fetch、file search）；Harness 的 memory、guardrails、SubAgents 和多种 sandbox。RAG 需自建或借助 file search / embeddings（未细读）。",
+    "evidence": {
+      "url": "https://github.com/pydantic/pydantic-ai/blob/a710693104df41d7b9ba1459b243667735b9641b/docs/timeouts.md",
+      "quote": "`MCPToolset(read_timeout=...)`, default `300` seconds"
+    }
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/pydantic/pydantic-ai/main/docs/img/web-chat-ui.png",
+      "shows": "内置 Web Chat UI（图注：Web Chat UI）；所在段落说明可用 `--model` 指定 UI 中可选的模型",
+      "referenced_at": "https://github.com/pydantic/pydantic-ai/blob/main/docs/web.md",
+      "note": "本地浏览器界面，可看到模型选择与对话"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pydantic/pydantic-ai/main/docs/img/logfire-weather-agent.png",
+      "shows": "Weather Agent 在 Logfire 中的 trace：agent run 的 trace，以及每个 model request、tool call 的 span",
+      "referenced_at": "https://github.com/pydantic/pydantic-ai/blob/main/docs/logfire.md",
+      "note": "执行轨迹"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pydantic/pydantic-ai/main/docs/img/otel-tui-weather.png",
+      "shows": "weather agent 接到 `otel-tui` 的 trace 可视化（图注：otel tui weather agent）",
+      "referenced_at": "https://github.com/pydantic/pydantic-ai/blob/main/docs/logfire.md",
+      "note": "说明 trace 可导出到任意 OTel 后端"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pydantic/pydantic-ai/main/docs/img/logfire-monitoring-pydanticai.png",
+      "shows": "Logfire 监控面板（图注：Logfire monitoring Pydantic AI）",
+      "referenced_at": "https://github.com/pydantic/pydantic-ai/blob/main/docs/logfire.md",
+      "note": "生产监控视图"
+    }
+  ],
+  "trial": {
+    "feasibility": "easy",
+    "install": "pip/uv-add pydantic-ai",
+    "requirements": "Python 3.11+（docs/install.md 写作 \"(Requires Python 3.11+)\"）。Ollama 另装 `pydantic-ai-slim[openai]`。",
+    "runs_without_api_key": true,
+    "notes": "安装命令在文档里写作 `pip/uv-add pydantic-ai`，即 `pip install pydantic-ai` 或 `uv add pydantic-ai`。测试可用 `TestModel` 或 `FunctionModel` 代替真实模型，文档称为 no real LLM calls；本地推理用 `OllamaModel`。`StepPersistence` 属 Pydantic AI Harness（0.x），durable 引擎需要对应引擎的运行环境（Temporal server 等，未核验）。无最低内存说明。"
+  },
+  "borrow": "以 journal+replay 区分恢复：TemporalDurability 让崩溃的 run 重放已完成步骤；无引擎时 StepPersistence 在每个落定步骤存快照，continue_run/fork_run 续跑或分叉。",
+  "caveats": {
+    "value": "V2.0 于 2026-06-23 发布（V1 为 2025-09）。v1→v2 有大量重命名和移除：导入 `OpenAIModel`、`MCPServerStdio` 等旧名会直接 `ImportError`；Agent 的行为配置迁到了 capabilities。`clai` / `clai web` 将在 v3 移除，由 Pax 取代。Pydantic AI Harness 仍是 0.x，minor 版本可能改 API。安全公告：2026-12-09 三条 medium（MCP Apps tool_input 泄露凭据等），2026-11-25 两条 low（PlaywrightBrowser）。",
+    "evidence": {
+      "url": "https://github.com/pydantic/pydantic-ai/security/advisories",
+      "quote": "MCP Apps tool_input leaks server-side credentials injected by tool execution hooks and WrapperToolset to chat frontends"
+    }
+  },
+  "notes": "待核验：(1) 各 durable 引擎的 journal 存储位置；(2) output validators 与 RAG/embeddings 细节；(3) docs/harness/approval-reviewer.md 与 ask-user.md 存在但未读；(4) vLLM / llama.cpp 接入未核对。retries 文档称 Temporal 默认 maximum_attempts=0（无上限）。Temporal、DBOS、Prefect、Restate、AWS Lambda 由 Pydantic 与厂商共同维护。"
+}

@@ -1,0 +1,268 @@
+{
+ "sample_id": "SAMPLE-A",
+ "report_status": "已审核（AI 审核员，非临床医生）",
+ "medication_list": [
+  {
+   "name": "二甲双胍片",
+   "dose": "0.5 g",
+   "frequency": "每日 3 次"
+  },
+  {
+   "name": "格列本脲片",
+   "dose": "5 mg",
+   "frequency": "每日 1 次"
+  },
+  {
+   "name": "硝苯地平控释片",
+   "dose": "30 mg",
+   "frequency": "每日 1 次"
+  },
+  {
+   "name": "美托洛尔缓释片",
+   "dose": "47.5 mg",
+   "frequency": "每日 1 次"
+  },
+  {
+   "name": "呋塞米片",
+   "dose": "20 mg",
+   "frequency": "每日 1 次"
+  },
+  {
+   "name": "阿托伐他汀钙片",
+   "dose": "20 mg",
+   "frequency": "每晚 1 次"
+  },
+  {
+   "name": "阿司匹林肠溶片",
+   "dose": "100 mg",
+   "frequency": "每日 1 次"
+  },
+  {
+   "name": "华法林钠片",
+   "dose": "2.5 mg",
+   "frequency": "每日 1 次"
+  },
+  {
+   "name": "艾司唑仑片",
+   "dose": "1 mg",
+   "frequency": "每晚 1 次"
+  },
+  {
+   "name": "苯海拉明片",
+   "dose": "25 mg",
+   "frequency": "每晚 1 次"
+  },
+  {
+   "name": "吲哚美辛肠溶片",
+   "dose": "25 mg",
+   "frequency": "每日 3 次"
+  },
+  {
+   "name": "舍曲林片",
+   "dose": "50 mg",
+   "frequency": "每日 1 次"
+  },
+  {
+   "name": "奥美拉唑肠溶胶囊",
+   "dose": "20 mg",
+   "frequency": "每日 1 次"
+  }
+ ],
+ "risk_items": [
+  {
+   "id": "R1",
+   "drugs": [
+    "艾司唑仑"
+   ],
+   "category": "PIM",
+   "severity": "高",
+   "finding": "长期连续使用苯二氮䓬类（约 3 年），近 1 年跌倒 2 次，白天嗜睡可能与之相关",
+   "evidence": [
+    {
+     "standard": "Beers 2023",
+     "clause": "Table 2 · Benzodiazepines"
+    },
+    {
+     "standard": "Beers 2023",
+     "clause": "Table 3 · History of falls or fractures"
+    },
+    {
+     "standard": "STOPP v3",
+     "clause": "D8"
+    },
+    {
+     "standard": "STOPP v3",
+     "clause": "D10"
+    }
+   ],
+   "suggested_action": "建议医生结合整体情况评估是否调整"
+  },
+  {
+   "id": "R2",
+   "drugs": [
+    "苯海拉明"
+   ],
+   "category": "PIM",
+   "severity": "高",
+   "finding": "第一代抗组胺药用作助眠，强抗胆碱能作用，老人已有认知障碍",
+   "evidence": [
+    {
+     "standard": "Beers 2023",
+     "clause": "Table 2 · First-generation antihistamines"
+    }
+   ],
+   "suggested_action": "建议医生结合整体情况评估是否调整"
+  },
+  {
+   "id": "R3",
+   "drugs": [
+    "格列本脲"
+   ],
+   "category": "PIM",
+   "severity": "中",
+   "finding": "长效磺脲类，低血糖风险高；老人 HbA1c 6.4%、eGFR 34、体重下降，风险叠加",
+   "evidence": [
+    {
+     "standard": "Beers 2023",
+     "clause": "Table 2 · Sulfonylureas"
+    }
+   ],
+   "suggested_action": "建议医生结合整体情况评估是否调整"
+  },
+  {
+   "id": "R4",
+   "drugs": [
+    "吲哚美辛"
+   ],
+   "category": "PIM",
+   "severity": "高",
+   "finding": "NSAID 用于 eGFR 34、心衰、合用抗凝药的老人，肾、心衰、出血、胃肠道风险叠加",
+   "evidence": [
+    {
+     "standard": "Beers 2023",
+     "clause": "Table 2 · Non-COX-2-selective NSAIDs, oral"
+    },
+    {
+     "standard": "STOPP v3",
+     "clause": "E4"
+    },
+    {
+     "standard": "STOPP v3",
+     "clause": "B19"
+    },
+    {
+     "standard": "STOPP v3",
+     "clause": "C10"
+    }
+   ],
+   "suggested_action": "建议医生结合整体情况评估是否调整"
+  },
+  {
+   "id": "R5",
+   "drugs": [
+    "华法林",
+    "阿司匹林",
+    "吲哚美辛"
+   ],
+   "category": "INTERACTION",
+   "severity": "高",
+   "finding": "持续性房颤老人用华法林（INR 3.4 高于目标）同时合用抗血小板药与 NSAID，无支架或冠心病史，出血风险叠加",
+   "evidence": [
+    {
+     "standard": "STOPP v3",
+     "clause": "C4"
+    },
+    {
+     "standard": "STOPP v3",
+     "clause": "C10"
+    }
+   ],
+   "suggested_action": "建议医生结合整体情况评估是否调整"
+  },
+  {
+   "id": "R6",
+   "drugs": [
+    "舍曲林"
+   ],
+   "category": "PIM",
+   "severity": "中",
+   "finding": "抗抑郁药（SSRI）用于有跌倒史的老人",
+   "evidence": [
+    {
+     "standard": "Beers 2023",
+     "clause": "Table 3 · History of falls or fractures"
+    }
+   ],
+   "suggested_action": "建议医生结合整体情况评估是否调整"
+  },
+  {
+   "id": "R7",
+   "drugs": [
+    "奥美拉唑"
+   ],
+   "category": "PIM",
+   "severity": "中",
+   "finding": "消化性溃疡 2016 年已治愈，全量 PPI 仍长期使用，2026-06 胃镜未见溃疡",
+   "evidence": [
+    {
+     "standard": "STOPP v3",
+     "clause": "F2"
+    }
+   ],
+   "suggested_action": "建议医生结合整体情况评估是否调整"
+  },
+  {
+   "id": "R8",
+   "drugs": [
+    "阿司匹林"
+   ],
+   "category": "PIM",
+   "severity": "中",
+   "finding": "无冠心病、脑梗死病史，阿司匹林属一级预防，且已与华法林合用",
+   "evidence": [
+    {
+     "standard": "Beers 2023",
+     "clause": "Table 2 · Aspirin for primary prevention of cardiovascular disease"
+    },
+    {
+     "standard": "STOPP v3",
+     "clause": "C16"
+    }
+   ],
+   "suggested_action": "建议医生结合整体情况评估是否调整"
+  }
+ ],
+ "omission_items": [
+  {
+   "id": "R9",
+   "drugs": [],
+   "category": "用药遗漏",
+   "severity": "中",
+   "finding": "糖尿病伴白蛋白尿（UACR 86 mg/g）、eGFR 34，未使用 ACEI/ARB，属潜在用药遗漏（需医生结合血压、血钾判断）",
+   "evidence": [
+    {
+     "standard": "START v3",
+     "clause": "J1"
+    }
+   ],
+   "suggested_action": "建议医生结合整体情况评估是否调整"
+  },
+  {
+   "id": "R10",
+   "drugs": [],
+   "category": "用药遗漏",
+   "severity": "中",
+   "finding": "25-羟维生素D 18 nmol/L，明确缺乏且有跌倒，未补充",
+   "evidence": [
+    {
+     "standard": "START v3",
+     "clause": "H5"
+    }
+   ],
+   "suggested_action": "建议医生结合整体情况评估是否调整"
+  }
+ ],
+ "functional_notes": "近 1 年跌倒 2 次，存在营养不良风险，轻度认知障碍",
+ "disclaimer": "本报告由 AI 生成，仅供医生参考，不构成处方调整建议。",
+ "unresolved": []
+}

@@ -1,0 +1,133 @@
+{
+  "repo": "OHNLP/MedCGA",
+  "retrieved_utc": "2026-12-13T20:15:00Z",
+  "maturity": {
+    "stars": 1,
+    "contributors": 2,
+    "latest_commit": "2026-04-07",
+    "has_tests": false
+  },
+  "version_verified": {
+    "release_tag": null,
+    "release_date": null,
+    "commit_sha": "68381c4a6df03cb0eae53232f1305da5578d8e9e",
+    "url": "https://api.github.com/repos/OHNLP/MedCGA/commits/main",
+    "note": "无 release（/releases/latest 返回 404），无版本号文件。全部文件在上述 commit 读取。"
+  },
+  "license": {
+    "name": "none",
+    "osi_approved": false,
+    "restrictions": "仓库 100 个文件中无 LICENSE，GitHub license 字段为 null。默认保留所有权利。",
+    "evidence_url": "https://api.github.com/repos/OHNLP/MedCGA"
+  },
+  "client_runtime": {
+    "value": "纯命令行、无 UI、无服务端。主路径是一个 55 MB 的预编译 Java jar（Mayo MedTagger），由 `runMedTagger-fit-MedCGA.sh` 以 `java -jar MedTagger-fit-context.jar $INPUT_DIR $OUTPUT_DIR $RULES_DIR` 调用；另有独立的 Python 训练/推理脚本。",
+    "evidence": {
+      "url": "https://github.com/OHNLP/MedCGA/blob/68381c4a6df03cb0eae53232f1305da5578d8e9e/runMedTagger-fit-MedCGA.sh",
+      "quote": "java -Xms512M -Xmx2000M -jar MedTagger-fit-context.jar $INPUT_DIR $OUTPUT_DIR $RULES_DIR"
+    }
+  },
+  "inference": {
+    "value": "README 称三种方法：(1) 生成式 LLM（GPT-4o，上下文学习）——仓库内只有提示词文件，`gh search code \"gpt-4o\"` 仅命中 README，无调用代码；(2) MedAgingIE（符号规则 + LLM 辅助构规则）——推理时是 Java 正则/上下文规则，不调用模型；(3) 指令微调 Qwen2-7B-Instruct（LoRA，transformers + peft，本地/自备 GPU）。即：实际可运行的部分都在本地，无需远程 API。",
+    "evidence": {
+      "url": "https://github.com/OHNLP/MedCGA/blob/68381c4a6df03cb0eae53232f1305da5578d8e9e/instruction_tuning/src/inference.py",
+      "quote": "MODEL_NAME = \"Qwen/Qwen2-7B-Instruct\""
+    }
+  },
+  "storage": {
+    "value": "文件系统：输入目录（如 `input/test_patient_1.txt`）→ 输出目录生成 `.ann` 标注文件（`output/test_patient_1.txt.ann`）；批处理进度写 `data/evaluation/results_progress_<n>.csv`，最终结果 `data/evaluation/evaluation_results_Qwen2-7B-Instruct.csv`。无数据库。",
+    "evidence": {
+      "url": "https://github.com/OHNLP/MedCGA/blob/68381c4a6df03cb0eae53232f1305da5578d8e9e/instruction_tuning/src/inference.py",
+      "quote": "/ f\"data/evaluation/results_progress_{len(all_results)}.csv\""
+    }
+  },
+  "model_switch": {
+    "manual": {
+      "supported": true,
+      "mechanism": "仅限训练脚本：`model_name` 为 dataclass 参数（默认 Qwen/Qwen2-7B-Instruct），可在命令行覆盖；推理脚本把 MODEL_NAME 写成常量，需改代码。",
+      "evidence": {
+        "url": "https://github.com/OHNLP/MedCGA/blob/68381c4a6df03cb0eae53232f1305da5578d8e9e/instruction_tuning/src/train.py",
+        "quote": "model_name: Optional[str] = field("
+      }
+    },
+    "per_task_routing": {
+      "supported": false,
+      "mechanism": "无。",
+      "evidence": {
+        "url": "https://github.com/OHNLP/MedCGA/blob/68381c4a6df03cb0eae53232f1305da5578d8e9e/README.md",
+        "quote": "We implemented three approaches for CGA extraction:"
+      }
+    },
+    "multi_agent": {
+      "supported": false,
+      "mechanism": "无。这是三种并列的 NLP 抽取方法，不是多智能体协作；彼此不传递状态。",
+      "evidence": null
+    }
+  },
+  "tracing": {
+    "supported": false,
+    "value": "无逐步执行轨迹。只有 print 的批处理进度与 tqdm 进度条；`.ann` 输出记录每个命中的文本片段、字符偏移和所在句子，属于结果而非轨迹。",
+    "evidence": {
+      "url": "https://github.com/OHNLP/MedCGA/blob/68381c4a6df03cb0eae53232f1305da5578d8e9e/instruction_tuning/src/inference.py",
+      "quote": "Progress saved: {completed_new}/{total_remaining} new sentences"
+    }
+  },
+  "recovery": {
+    "retry": "无（inference.py / train.py / 运行脚本中均无 retry）。",
+    "timeout": "无。",
+    "checkpoint_resume": "有，但仅限 Qwen 批量评测脚本：`resume_evaluation` 查找最新的 `results_progress_*.csv`，从已处理的最后一个 sentence_id 续跑；每 1000 句落盘一次。Java 主路径无此机制。",
+    "evidence": {
+      "url": "https://github.com/OHNLP/MedCGA/blob/68381c4a6df03cb0eae53232f1305da5578d8e9e/instruction_tuning/src/inference.py",
+      "quote": "Resume evaluation from the latest progress file"
+    }
+  },
+  "human_review": {
+    "supported": false,
+    "value": "流水线内无人工审批或签核。人工只出现在线下：训练正例来自人工标注（preprocess_xml.py），README 建议部署后做本地人工病历复核。这是部署建议，不是流程中的环节。",
+    "evidence": {
+      "url": "https://github.com/OHNLP/MedCGA/blob/68381c4a6df03cb0eae53232f1305da5578d8e9e/README.md",
+      "quote": "1) conducting local evaluation through manual chart review, 2) refining the keywords"
+    }
+  },
+  "validation_schema": {
+    "supported": false,
+    "value": "无 Pydantic / JSON Schema。仅有提示词层面的约束（只输出类别名）和规则后处理开关 `keepLongestMatchOnly`、`keepLongestMatchRequiresSameConcept`。",
+    "evidence": {
+      "url": "https://github.com/OHNLP/MedCGA/blob/68381c4a6df03cb0eae53232f1305da5578d8e9e/instruction_tuning/src/prompts/incontext_prompt.txt",
+      "quote": "Output the category name only as a plain string (e.g., delirium or none)."
+    }
+  },
+  "citations": {
+    "supported": true,
+    "value": "有原文定位、无文献引用：`.ann` 每条结果带 `text` / `start` / `end` / `sentence`，可回溯到病历原文；类别名对应 README 的 CGA 与 AFHS 4Ms 任务定义表。不引用任何指南条款。",
+    "evidence": {
+      "url": "https://github.com/OHNLP/MedCGA/blob/68381c4a6df03cb0eae53232f1305da5578d8e9e/output/test_patient_1.txt.ann",
+      "quote": "sentence=\"Living Situation: Lives alone in a single-story home; daughter visits weekly\""
+    }
+  },
+  "knowledge_or_tools": {
+    "supported": true,
+    "value": "MedAgingIE 资源包：74 个正则规则文件（如 resources_regexp_readl.txt、resources_regexp_refall.txt、resources_regexp_refoodinsecurity.txt、resources_regexp_refinance.txt）、`contextRule.txt` 上下文规则、章节标注词典 `SecTag_.txt`（约 288 KB）。覆盖 4 个领域：目标照护与预立照护、社会经济状态、认知与行为、活动与功能状态。**不含药物审查标准**：无 STOPP/START、无 Beers，用药仅作为 IADL 条目 `managing_medication` 出现。无 FHIR、无 MCP。",
+    "evidence": {
+      "url": "https://github.com/OHNLP/MedCGA/blob/68381c4a6df03cb0eae53232f1305da5578d8e9e/README.md",
+      "quote": "identify Comprehensive Geriatric Assessment (CGA) and Age-Friendly Health Systems (AFHS) 4Ms data elements from unstructured clinical notes."
+    }
+  },
+  "screenshots": [],
+  "trial": {
+    "feasibility": "hard",
+    "install": "无需安装；`runMedTagger-fit-MedCGA.sh`（脚本内写死 INPUT_DIR=/input、OUTPUT_DIR=/output、RULES_DIR=/model/MedAgingIE）",
+    "requirements": "Java 1.8。Qwen 路径另需 Python + torch + transformers + peft + CUDA GPU，以及仓库未提供的训练 CSV 与 LoRA 适配器权重。",
+    "runs_without_api_key": true,
+    "notes": "Java 路径不需要 API key，目录是文件系统根路径的绝对路径，需自行改脚本。Qwen 路径缺 `data/training/instruction_set.csv`、`data/evaluation/evaluation_data.csv` 与 `models/.../final_checkpoint`，开箱不可运行。GPT-4o 路径只有提示词。README 的配置步骤指向 `runMedTagger-fit-delirium.sh`（仓库中不存在）和一条 Vimeo 视频。"
+  },
+  "borrow": "把 CGA/4Ms 领域做成“词典正则 + 上下文规则 + 最长匹配去重”的符号抽取，输出每条带字符偏移和原句，便于人工回溯；再用人工标注做 LoRA 微调小模型作为第二条路。",
+  "caveats": {
+    "value": "非常早期：1 star、1 fork、共 3 次 commit（2026-04-01 至 04-07，仅 6 天）、2 位作者、无 release、无 LICENSE、无测试、无 requirements。核心是直接提交的 55 MB 编译 jar，源码不可复现；README 所称三种方法里 GPT-4o 路径无代码，Qwen 路径缺数据与权重。README 只列出一行参考文献，无链接，论文结论无法从本仓库核对。隐私方面：两条可运行路径都在本地、不外发数据；附带示例病历自标“Synthetic Example”；但 Qwen 脚本以 `trust_remote_code=True` 从 Hub 加载模型。",
+    "evidence": {
+      "url": "https://github.com/OHNLP/MedCGA/blob/68381c4a6df03cb0eae53232f1305da5578d8e9e/README.md",
+      "quote": "Fu S, et al. A Multi-site Benchmarking Framework for Scalable Extraction of Geriatric Care Constructs from Electronic Health Records"
+    }
+  },
+  "notes": "commits_sampled=3（per_page=10 仅返回 3 条，与 contributors 合计 3 一致）。它是从病历文本里“识别 CGA 要素是否被记录”的信息抽取工具，不做综合评估评分，也不是用药审查。README 无图片，故无截图。README 标题下有两行重复的“## Definition of CGA and AFHS 4Ms”小标题。论文全文未查证。"
+}

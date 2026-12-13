@@ -1,0 +1,134 @@
+{
+  "repo": "temporalio/temporal",
+  "retrieved_utc": "2026-12-13T12:06:47Z",
+  "version_verified": {
+    "release_tag": "v1.32.3",
+    "release_date": "2026-12-07",
+    "commit_sha": "a55758331857c781a15af304295fab0798b29fba",
+    "url": "https://github.com/temporalio/temporal/releases/tag/v1.32.3"
+  },
+  "license": {
+    "name": "MIT License",
+    "osi_approved": true,
+    "restrictions": "服务端仓库 temporalio/temporal 的 LICENSE 为 MIT（'The MIT License'，版权 Temporal Technologies Inc. / Uber Technologies, Inc.），无附加条款。同属官方的 SDK 与集成仓库经 GitHub API 确认同为 MIT：temporalio/sdk-python（spdx MIT，HEAD 4cfe7c3f7700b0b5054db69fe7cb52812a624402，最新 release 1.38.0 / 2026-12-09）、temporalio/ai-integrations（spdx MIT）。Temporal Cloud 属托管商业服务，不在本仓库内（其条款未核验）。",
+    "evidence_url": "https://github.com/temporalio/temporal/blob/a55758331857c781a15af304295fab0798b29fba/LICENSE"
+  },
+  "client_runtime": {
+    "value": "本仓库是 Temporal Server（Go）源码；业务代码用各语言 SDK（进程内 Worker + Client，Python SDK 在独立仓库 temporalio/sdk-python）编写。可视化是 Temporal Web UI：`temporal server start-dev` 自带，访问 http://localhost:8233（`--headless` 关闭，`--ui-port` 改端口）。CLI `temporal workflow list|signal|update|cancel|reset`。单机/本地模式：开发服务器单进程运行，用 SQLite 文件持久化。",
+    "evidence": {
+      "url": "https://github.com/temporalio/temporal/blob/a55758331857c781a15af304295fab0798b29fba/README.md",
+      "quote": "Try [Temporal Web UI](https://docs.temporal.io/web-ui) by opening [http://localhost:8233](http://localhost:8233) for viewing your sample workflows executing on Temporal."
+    }
+  },
+  "inference": {
+    "value": "不做推理、不绑定供应商。开源仓库中确有官方 agent 集成：temporalio/ai-integrations（MIT）的 Python 'OpenAI Agents SDK Integration'（包 `temporalio-openai-agents`，API `OpenAIAgentsPlugin`），模型调用在 Worker 的 Activity 中执行；README 的 Model Providers 表只列 OpenAI、LiteLLM、以及 'Any OpenAI-compatible API, through a custom `ModelProvider`'。因此 Ollama 只能经 OpenAI 兼容端点或 LiteLLM 接入——该 README 未出现 'Ollama' 字样，显式 Ollama 支持：待核验。sdk-python 的 contrib 目录还含 langgraph、google_adk_agents、google_genai、strands、deepagents、langsmith。",
+    "evidence": {
+      "url": "https://github.com/temporalio/ai-integrations/blob/main/python/openai_agents/README.md",
+      "quote": "Model calls run in an Activity on the Worker, so they use the provider set on the Worker with `OpenAIAgentsPlugin(model_provider=...)`."
+    }
+  },
+  "storage": {
+    "value": "工作流状态以 Event History（事件历史）形式持久化在服务端数据库：仓库 schema/ 目录含 cassandra、elasticsearch、mysql、postgresql、sqlite。开发服务器默认不落盘，指定 `--db-filename` 才写 SQLite 文件。",
+    "evidence": {
+      "url": "https://github.com/temporalio/cli/blob/main/internal/temporalcli/commands.yaml",
+      "quote": "Path to file for persistent Temporal state store. By default, Workflow Executions are lost when the server process dies."
+    }
+  },
+  "model_switch": {
+    "manual": {
+      "supported": null,
+      "mechanism": "Temporal 核心不管理模型。仅在 OpenAI Agents 集成内：`RunConfig.model` 覆盖所有 agent 的模型，`OpenAIAgentsPlugin(model_provider=...)` 设 provider。",
+      "evidence": {
+        "url": "https://github.com/temporalio/ai-integrations/blob/main/python/openai_agents/README.md",
+        "quote": "`RunConfig.model` overrides every agent's own model, as in the Python Agents SDK."
+      }
+    },
+    "per_task_routing": {
+      "supported": true,
+      "mechanism": "仅限 OpenAI Agents 集成：`MultiProvider` 按模型名前缀映射选 provider（配置在 Worker 上，Workflow 内不能改 provider）。",
+      "evidence": {
+        "url": "https://github.com/temporalio/ai-integrations/blob/main/python/openai_agents/README.md",
+        "quote": "To use several providers, set a `MultiProvider` with a prefix map there and choose a provider by model name. A Workflow cannot set its own provider"
+      }
+    },
+    "multi_agent": {
+      "supported": true,
+      "mechanism": "通用工作流原语，无 'agent' 抽象：child workflow（`workflow.execute_child_workflow` / `workflow.start_child_workflow`，参数与返回值传递状态）、消息（`workflow.set_signal_handler` + `WorkflowHandle.signal`）、同步更新（`workflow.set_update_handler` + `WorkflowHandle.execute_update`，可返回结果）、跨工作流句柄 `workflow.get_external_workflow_handle`。agent 之间的 handoff 由所集成框架（如 OpenAI Agents SDK）负责。",
+      "evidence": {
+        "url": "https://github.com/temporalio/sdk-python/blob/4cfe7c3f7700b0b5054db69fe7cb52812a624402/temporalio/workflow/_workflow_ops.py",
+        "quote": "async def execute_child_workflow("
+      }
+    }
+  },
+  "tracing": {
+    "supported": true,
+    "value": "服务端记录每次 Workflow Execution 的完整 Event History；Web UI 的工作流页展示 History（Timeline 按时间顺序列出事件）、Workers、Relationships（父子层级树）、Pending Activities、Queries、Metadata，Call stack 显示 `__stack_trace` 查询结果（工作流代码停在哪一行等待），并可把 Event History 以 JSON 下载或导入另一环境的 Web UI。SDK 侧：`temporalio.contrib.opentelemetry.TracingInterceptor` 为所有 client 调用及 worker 上的 activity/workflow 调用建 span，经服务端串联成一条 trace；指标经 `OpenTelemetryConfig` / `PrometheusConfig` / `MetricBuffer` 导出。Temporal 核心不统计 token/费用（模型调用对它只是一个 activity）。",
+    "evidence": {
+      "url": "https://docs.temporal.io/web-ui",
+      "quote": "Select a Workflow Execution to view the Workflow Execution's History, Workers, Relationships, pending Activities and Nexus Operations, Queries, and Metadata."
+    }
+  },
+  "recovery": {
+    "retry": "活动级 `retry_policy=temporalio.common.RetryPolicy`：`initial_interval`（默认 1s）、`backoff_coefficient`（默认 2.0）、`maximum_interval`（默认 100×initial）、`maximum_attempts`（0 = 不限）、`non_retryable_error_types`（列出不可重试的异常类型）。来源 temporalio/sdk-python temporalio/common.py@4cfe7c3。",
+    "timeout": "`workflow.execute_activity(..., start_to_close_timeout=..., schedule_to_close_timeout=..., schedule_to_start_timeout=..., heartbeat_timeout=..., retry_policy=...)`；工作流内等待用 `workflow.wait_condition(fn, timeout=...)`（超时抛 `asyncio.TimeoutError`）。来源 temporalio/sdk-python temporalio/workflow/_activities.py 与 _context.py@4cfe7c3。",
+    "checkpoint_resume": "事件溯源：Event History 持久化，Worker/服务崩溃后按历史重放恢复；活动结果已入史则不重复执行。人工/运维恢复：`temporal workflow reset --workflow-id ... --event-id ...`（`--type FirstWorkflowTask|LastWorkflowTask|LastContinuedAsNew|BuildId`）从历史某点续跑而不丢此前进度；`WorkflowHandle.cancel` / `terminate`；信号 `WorkflowHandle.signal`、更新 `WorkflowHandle.execute_update` / `start_update`。幂等：`WorkflowIDReusePolicy`（ALLOW_DUPLICATE / ALLOW_DUPLICATE_FAILED_ONLY / REJECT_DUPLICATE / TERMINATE_IF_RUNNING）与 `WorkflowIDConflictPolicy`（FAIL…）。版本演进：`workflow.patched(id)` / `workflow.deprecate_patch`；超长历史用 `workflow.continue_as_new`。",
+    "evidence": {
+      "url": "https://github.com/temporalio/sdk-python/blob/4cfe7c3f7700b0b5054db69fe7cb52812a624402/temporalio/common.py",
+      "quote": "initial_interval: timedelta = timedelta(seconds=1) \"\"\"Backoff interval for the first retry. Default 1s.\"\"\" backoff_coefficient: float = 2.0 maximum_attempts: int = 0 \"\"\"Maximum number of attempts. If 0, the default, there is no maximum.\"\"\""
+    },
+    "evidence2": {
+      "url": "https://github.com/temporalio/cli/blob/main/internal/temporalcli/commands.yaml",
+      "quote": "Reset a Workflow Execution so it can resume from a point in its Event History without losing its progress up to that point"
+    },
+    "evidence3": {
+      "url": "https://github.com/temporalio/sdk-python/blob/4cfe7c3f7700b0b5054db69fe7cb52812a624402/temporalio/workflow/_context.py",
+      "quote": "This function returns when the callback returns true (invoked each loop iteration) or the timeout has been reached."
+    }
+  },
+  "human_review": {
+    "supported": true,
+    "value": "有原语、可配 UI：工作流用 `workflow.set_signal_handler(\"approve\", ...)` + `await workflow.wait_condition(lambda: approved, timeout=...)` 挂起等待（可等数天，不占线程），外部用 `WorkflowHandle.signal(\"approve\", arg)` 放行；需要同步拿到结果的审核用 Workflow Update（`workflow.set_update_handler` / `handle.execute_update`）。Web UI 可直接对工作流发 Signal/Update 或 Cancel/Terminate。OpenAI Agents 集成提供工具级审批：`@function_tool(needs_approval=True)` 暂停，`RunState.to_string()` / `RunState.from_string()` 跨 run 恢复，`state.approve(interruption)` 批准。无 annotation 队列/评分界面。",
+    "evidence": {
+      "url": "https://docs.temporal.io/web-ui",
+      "quote": "Workflow Executions can request a Cancellation, send a Signal or Update, or Reset and Terminate directly from the UI."
+    }
+  },
+  "validation_schema": {
+    "supported": true,
+    "value": "核心不校验 LLM 输出结构；可选 `temporalio[pydantic]` 的 `pydantic_data_converter`（`PydanticPayloadConverter`）对含 Pydantic 模型的 payload 在序列化/反序列化时按类型校验，可作为 workflow/activity 参数与返回值的结构校验手段。",
+    "evidence": {
+      "url": "https://github.com/temporalio/sdk-python/blob/4cfe7c3f7700b0b5054db69fe7cb52812a624402/temporalio/contrib/pydantic.py",
+      "quote": "To use, pass ``pydantic_data_converter`` as the ``data_converter`` argument to"
+    }
+  },
+  "citations": {
+    "supported": false,
+    "value": "未发现引用/溯源（factuality、faithfulness）校验功能。",
+    "evidence": null
+  },
+  "knowledge_or_tools": {
+    "supported": true,
+    "value": "无 RAG/知识库、无 red-team 插件。工具面：Worker 插件机制（`OpenAIAgentsPlugin`）；OpenAI Agents 集成支持 MCP（`OpenAIAgentsPlugin(mcp_servers={...})`）与沙箱执行；服务端含 Nexus（跨 namespace 调用）；SDK 有 `workflow.sleep`、Query（`set_query_handler`）、Search Attributes（`upsert_search_attributes`）。",
+    "evidence": {
+      "url": "https://github.com/temporalio/ai-integrations/blob/main/python/openai_agents/README.md",
+      "quote": "A workflow can pause a run for tool approval (`@function_tool(needs_approval=True)`) and resume it later, including across `continue_as_new`, by serializing the state with `RunState.to_string()`"
+    }
+  },
+  "screenshots": [],
+  "trial": {
+    "feasibility": "easy",
+    "install": "# 服务端 + Web UI（README / 快速开始）\nbrew install temporal\ntemporal server start-dev\n# 持久化到 SQLite 文件：temporal server start-dev --db-filename temporal.db\n# Python SDK\npython -m pip install temporalio",
+    "requirements": "README 给的安装方式是 `brew install temporal`（其他平台安装方式见官方 CLI 文档，本次未核验）；UI 默认 8233 端口；Python SDK 的 Python 版本下限：待核验。OpenAI Agents 集成要求 Python 3.11+ 与 Temporal 1.36+：`uv add temporalio-openai-agents`。",
+    "runs_without_api_key": true,
+    "notes": "Temporal 核心不做模型调用，本地开发服务器不需要任何 API key。要跑 agent 集成需自备模型：README 只保证 OpenAI、LiteLLM 和自定义 OpenAI 兼容 `ModelProvider`，用 Ollama 需走 OpenAI 兼容端点（文档未明示，待核验）。"
+  },
+  "borrow": "以事件历史为唯一事实源：工作流代码可重放，崩溃后自动恢复；出错或改版后用 workflow reset 从指定事件续跑；人工审核用 signal/update 配合 wait_condition 挂起等待，不占线程。",
+  "caveats": {
+    "value": "v1.32.3 发布说明含 'Fix security vulnerabilities for 1.32 minor release'（PR #13529）与 'Upgrade all Alpine packages in Docker images'（#13639）——说明 1.32 线上曾有安全修复，旧版不宜再用。破坏性变更：OpenAI Agents 集成已从 SDK 迁出为独立包 `temporalio-openai-agents`（`temporalio.contrib.openai_agents` 仅保留兼容导入），且 'A run recorded on 1.x that passed its own provider fails replay on this version'；`RunConfig.model_provider` 非默认值会 `ValueError`。security-advisories 接口返回空列表，无法区分‘无公告’与权限不足（待核验）。",
+    "evidence": {
+      "url": "https://github.com/temporalio/temporal/releases/tag/v1.32.3",
+      "quote": "Fix security vulnerabilities for 1.32 minor release by @timl3136 in https://github.com/temporalio/temporal/pull/13529"
+    }
+  },
+  "notes": "读取位置：服务端 HEAD a55758331857c781a15af304295fab0798b29fba（2026-12-12）；Python SDK HEAD 4cfe7c3f7700b0b5054db69fe7cb52812a624402。Python 装饰器确切写法是 `@workflow.defn` + `@workflow.run`、`@activity.defn`（非 `@workflow`）。`get_version` 在 sdk-python 代码搜索中未命中，现行版本演进 API 为 `workflow.patched` / `deprecate_patch`。服务端仓库树中无 png/gif 图片，README 只有一张视频封面，Web UI 截图：待核验，故 screenshots 为空。活动重试确切字段名（Python）：initial_interval / backoff_coefficient / maximum_interval / maximum_attempts / non_retryable_error_types。"
+}

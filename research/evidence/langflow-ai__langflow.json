@@ -1,0 +1,157 @@
+{
+  "repo": "langflow-ai/langflow",
+  "retrieved_utc": "2026-12-13T11:39:31Z",
+  "version_verified": {
+    "release_tag": "v1.14.0",
+    "release_date": "2026-12-08",
+    "commit_sha": "cd11f71272941a78ba40f7139026988d90a47eaf",
+    "url": "https://github.com/langflow-ai/langflow/releases/tag/v1.14.0"
+  },
+  "license": {
+    "name": "MIT License",
+    "osi_approved": true,
+    "restrictions": "标准 MIT，无附加限制（版权 2024 Langflow）。仅需保留版权与许可声明。",
+    "evidence_url": "https://github.com/langflow-ai/langflow/blob/cd11f71272941a78ba40f7139026988d90a47eaf/LICENSE"
+  },
+  "client_runtime": {
+    "value": "自托管 Web UI（http://127.0.0.1:7860，pip/uv 或 Docker 启动）+ 官方 Langflow Desktop 桌面应用（Windows、macOS）；每个流程可暴露为 API 与 MCP server。",
+    "evidence": {
+      "url": "https://github.com/langflow-ai/langflow/blob/cd11f71272941a78ba40f7139026988d90a47eaf/README.md",
+      "quote": "Langflow Desktop is the easiest way to get started with Langflow. All dependencies are included, so you don't need to manage Python environments or install packages manually."
+    }
+  },
+  "inference": {
+    "value": "本地：Ollama 组件（Ollama Chat Model 等），Base URL 默认 http://127.0.0.1:11434，连上后在下拉中选择本地模型。远程：各提供商 bundle（OpenAI、Anthropic、Google、Groq、Azure、Bedrock、DeepSeek、Mistral、Cohere、HuggingFace、OpenRouter/CometAPI 等，按 docs/Components 的 bundles-*.mdx 计）。是否支持 Xinference/LocalAI/vLLM 直连：待核验。",
+    "evidence": {
+      "url": "https://github.com/langflow-ai/langflow/blob/cd11f71272941a78ba40f7139026988d90a47eaf/docs/docs/Components/bundles-ollama.mdx",
+      "quote": "In the **Base URL** field, enter the address for your locally running Ollama server."
+    }
+  },
+  "storage": {
+    "value": "默认 SQLite（langflow.db），可用 LANGFLOW_DATABASE_URL 换成 PostgreSQL；flows、message history、logs 等结构化数据入库；Traces 存在 trace 与 span 表，HITL 检查点存 checkpoint 表。文件保存在本地缓存目录（具体路径变量待核验）。",
+    "evidence": {
+      "url": "https://github.com/langflow-ai/langflow/blob/cd11f71272941a78ba40f7139026988d90a47eaf/docs/docs/Develop/configuration-custom-database.mdx",
+      "quote": "Langflow's default database is [SQLite](https://www.sqlite.org/docs.html), but you can configure Langflow to use PostgreSQL instead."
+    }
+  },
+  "model_switch": {
+    "manual": {
+      "supported": true,
+      "mechanism": "在每个 Language Model / Agent 组件里改 Model Name（示例文档把第二个 Agent 的模型改成 gpt-4.1）；Ollama 组件在 Model Name 下拉选本地模型。",
+      "evidence": {
+        "url": "https://github.com/langflow-ai/langflow/blob/cd11f71272941a78ba40f7139026988d90a47eaf/docs/docs/Agents/agents-tools.mdx",
+        "quote": "In the second **Agent** component, change the model to `gpt-4.1`, and then enable **Tool Mode**."
+      }
+    },
+    "per_task_routing": {
+      "supported": true,
+      "mechanism": "每个 Agent / Language Model 组件独立配置模型（per-node）。Conditional Router 组件按条件把数据路由到不同分支，从而把不同任务送到不同模型的 Agent。内置的自动模型负载均衡/降级：未见（待核验）。",
+      "evidence": {
+        "url": "https://github.com/langflow-ai/langflow/blob/cd11f71272941a78ba40f7139026988d90a47eaf/docs/docs/Agents/agents-tools.mdx",
+        "quote": "This lets the primary agent know that this tool uses the `gpt-4.1` model, which could be helpful for tasks requiring a larger context window"
+      }
+    },
+    "multi_agent": {
+      "supported": true,
+      "mechanism": "Agent as a tool：把另一个 Agent 组件设为 Tool Mode，接到主 Agent 的 Tools 端口（supervisor 式委派，工具描述告知主 agent 何时委派）；另有 Flow Tool / Run Flow / Sub Flow 组件（把流程当工具或子流程调用），聊天记忆按 session_id 在 agent 间共享。",
+      "evidence": {
+        "url": "https://github.com/langflow-ai/langflow/blob/cd11f71272941a78ba40f7139026988d90a47eaf/docs/docs/Agents/agents-tools.mdx",
+        "quote": "To create multi-agent flows, you can set another **Agent** component to **Tool Mode**, and then attach that agent as a tool for your primary **Agent** component."
+      }
+    }
+  },
+  "tracing": {
+    "supported": true,
+    "value": "内置 Traces：记录 flow 级 trace 与每个组件的 span（inputs、outputs、latency、errors、token 用量、模型名），HITL 审批以 'Human In The Loop: Approved/Rejected' span 记入同一 trace；UI 的 Flow Activity 与 Trace Details 页面查看，可下载 JSON，API /monitor/traces 查询；开关 LANGFLOW_NATIVE_TRACING，可换 Langfuse/LangSmith。",
+    "evidence": {
+      "url": "https://github.com/langflow-ai/langflow/blob/cd11f71272941a78ba40f7139026988d90a47eaf/docs/docs/Develop/traces.mdx",
+      "quote": "**Component spans**: Spans for each component in the flow, including inputs, outputs, latency, and errors."
+    }
+  },
+  "recovery": {
+    "retry": "后台 Celery 任务级重试：worker 任务装饰器 soft_time_limit=30、max_retries=3，超时后 self.retry(countdown=2)。组件级 Retry On Fail 一类的可视化重试设置：文档未找到（待核验）。",
+    "timeout": "Human Input 组件 Timeout 参数（超时后改走 fallback 分支，设 0 表示无限等待；服务端对 suspended run 有过期期限）；worker soft_time_limit=30 秒。",
+    "checkpoint_resume": "HITL 暂停是持久的：暂停前把图状态序列化为 checkpoint 写入数据库 checkpoint 表，任务转 SUSPENDED，进程重启后仍可恢复，且不重跑/不重复计费已完成的步骤；恢复接口 /api/v2/workflows/{job_id}/resume，single-flight 原子抢占保证一次决策只应用一次。代码位置 src/lfx/src/lfx/graph/checkpoint/resume.py（resume_from_checkpoint）。",
+    "evidence": {
+      "url": "https://github.com/langflow-ai/langflow/blob/cd11f71272941a78ba40f7139026988d90a47eaf/docs/features/durable-execution-hitl.md",
+      "quote": "The pause is **durable**: it is checkpointed to the database, survives a process restart, and resumes without re-running or re-billing already-completed work."
+    },
+    "evidence2": {
+      "url": "https://github.com/langflow-ai/langflow/blob/cd11f71272941a78ba40f7139026988d90a47eaf/src/backend/base/langflow/worker.py",
+      "quote": "@celery_app.task(bind=True, soft_time_limit=30, max_retries=3)"
+    },
+    "evidence3": {
+      "url": "https://github.com/langflow-ai/langflow/blob/cd11f71272941a78ba40f7139026988d90a47eaf/src/lfx/src/lfx/components/flow_controls/human_input.py",
+      "quote": "A response received after this window is rerouted to the fallback path (when enabled) instead of the chosen action."
+    }
+  },
+  "human_review": {
+    "supported": true,
+    "mechanism_note": "",
+    "value": "Human Input 组件（flow_controls/human_input.py）：暂停流程等待人工决定并按所选动作分支。User Choices 预设 Approve / Reject / Escalate 或自定义，每个动作是一个分支输出；Timeout 与 Enable Fallback 提供超时兜底分支。决定记录为 trace 中的 HITL gate span。",
+    "evidence": {
+      "url": "https://github.com/langflow-ai/langflow/blob/cd11f71272941a78ba40f7139026988d90a47eaf/src/lfx/src/lfx/components/flow_controls/human_input.py",
+      "quote": "description = \"Pause the flow for a human-in-the-loop (HITL) decision and route on the chosen action.\""
+    }
+  },
+  "validation_schema": {
+    "supported": true,
+    "value": "Structured Output 组件：用 LLM 把任意输入转成 JSON 或 Table，并按 output schema 定义格式；Agent 组件内置 Structured Response 输出，无需单独组件。",
+    "evidence": {
+      "url": "https://github.com/langflow-ai/langflow/blob/cd11f71272941a78ba40f7139026988d90a47eaf/docs/docs/Components/structured-output.mdx",
+      "quote": "The **Structured Output** component uses an LLM to transform any input into structured data (`JSON` or `Table`) using natural language formatting instructions and an output schema definition."
+    }
+  },
+  "citations": {
+    "supported": true,
+    "value": "聊天界面有 Sources 条（SourcesStrip 组件）展示引用来源；哪些组件会产生 citations（如 Vector Store RAG 或搜索工具）未在文档中逐项核验。",
+    "evidence": {
+      "url": "https://github.com/langflow-ai/langflow/blob/cd11f71272941a78ba40f7139026988d90a47eaf/src/frontend/src/components/core/chatComponents/SourcesStrip.tsx",
+      "quote": "export function SourcesStrip({ citations }: { citations: CitationContent[] }) {"
+    }
+  },
+  "knowledge_or_tools": {
+    "supported": true,
+    "value": "Knowledge Base / Files Ingestion / Vector Store 组件（FAISS、Chroma、Astra 等）、Document Loaders、Embeddings；MCP client 组件、MCP server（把流程发布成 MCP 工具）、A2A server；Agent 的 tools 与 Toolset；CrewAI、Cuga 等 bundle。",
+    "evidence": {
+      "url": "https://github.com/langflow-ai/langflow/blob/cd11f71272941a78ba40f7139026988d90a47eaf/README.md",
+      "quote": "- **Deploy as an MCP server** and turn your flows into tools for MCP clients."
+    }
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/langflow-ai/langflow/cd11f71272941a78ba40f7139026988d90a47eaf/docs/static/img/component-ollama-model.png",
+      "shows": "Ollama component used as the LLM in an agent flow（文档图注）。",
+      "referenced_at": "https://github.com/langflow-ai/langflow/blob/cd11f71272941a78ba40f7139026988d90a47eaf/docs/docs/Components/bundles-ollama.mdx",
+      "note": "本地模型配置"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/langflow-ai/langflow/cd11f71272941a78ba40f7139026988d90a47eaf/docs/static/img/agent-example-agent-as-tool.png",
+      "shows": "Agent as a tool（文档图注）：第二个 Agent 开启 Tool Mode 后其 Toolset 端口接到主 Agent 的 Tools 端口。",
+      "referenced_at": "https://github.com/langflow-ai/langflow/blob/cd11f71272941a78ba40f7139026988d90a47eaf/docs/docs/Agents/agents-tools.mdx",
+      "note": "多 Agent 编排画布"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/langflow-ai/langflow/cd11f71272941a78ba40f7139026988d90a47eaf/docs/static/img/agent-example-add-chat.png",
+      "shows": "A basic agent chat flow with Chat Input, Agent, and Chat Output components.（文档图注）",
+      "referenced_at": "https://github.com/langflow-ai/langflow/blob/cd11f71272941a78ba40f7139026988d90a47eaf/docs/docs/Agents/agents.mdx",
+      "note": "基础 Agent 流程画布"
+    }
+  ],
+  "trial": {
+    "feasibility": "easy",
+    "install": "uv pip install langflow -U && uv run langflow run  （Docker：docker run -p 7860:7860 -e LANGFLOW_SUPERUSER_PASSWORD langflowai/langflow:latest）",
+    "requirements": "Python 3.11–3.14 与 uv（README 推荐）；正式版默认关闭自动登录，启动前必须设置 LANGFLOW_SUPERUSER_PASSWORD，用户名 langflow。CPU/RAM 最低配置 README 未给出（待核验）。",
+    "runs_without_api_key": true,
+    "notes": "用 Ollama 组件（默认 Base URL http://127.0.0.1:11434）可只用本地模型，不需付费 API Key；Embedding 等也需换成 Ollama 组件。管理员密码是必填环境变量，不是 API Key。"
+  },
+  "borrow": "HITL 暂停即检查点：暂停前把图状态写入 checkpoint 表、任务转 SUSPENDED；恢复时 resume_from_checkpoint 重建图从断点继续，重启不丢、已完成步骤不重跑，单飞抢占保证一次决策只应用一次。",
+  "caveats": {
+    "value": "MIT 许可无附加限制。GitHub 已发布 40 条 security advisories。durable-execution-hitl.md 自标 Status: Draft（生成于 2026-06-23），其引用的配套文档 CZL/HITL_STATUS.md 在仓库中不存在（404）；HITL 能力以源码 human_input.py 与 traces.mdx 为准。默认 SQLite，多用户生产建议 PostgreSQL。正式版默认关闭自动登录。仓库活跃：pushed_at 2026-12-13，最新 v1.14.0 发布于 2026-12-08。",
+    "evidence": {
+      "url": "https://github.com/langflow-ai/langflow/blob/cd11f71272941a78ba40f7139026988d90a47eaf/docs/features/durable-execution-hitl.md",
+      "quote": "> Status: Draft"
+    }
+  },
+  "notes": "advisories 计数来自 gh api repos/langflow-ai/langflow/security-advisories（40 条，URL https://github.com/langflow-ai/langflow/security/advisories）。未核验：组件级重试控件、自动模型负载均衡/降级、Xinference/LocalAI/vLLM 直连、文件存储路径、Traces/HITL 的官方截图（docs/static/img 中未找到）。截图为 docs/static/img 下由文档 mdx 引用的图片，路径钉在 commit cd11f71272941a78ba40f7139026988d90a47eaf。"
+}

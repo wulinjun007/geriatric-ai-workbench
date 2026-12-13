@@ -1,0 +1,140 @@
+{
+  "repo": "SDH-Lab/AD-CARE",
+  "retrieved_utc": "2026-12-13T20:00:00Z",
+  "maturity": {
+    "stars": 2,
+    "contributors": 1,
+    "latest_commit": "2026-09-10",
+    "has_tests": false
+  },
+  "version_verified": {
+    "release_tag": null,
+    "release_date": null,
+    "commit_sha": "55f88549484336627e033dc44084032bab7f9753",
+    "url": "https://api.github.com/repos/SDH-Lab/AD-CARE/commits/main",
+    "note": "无 release（/releases/latest 返回 404）。pyproject.toml 声明 version = \"2.0.0\"。全部文件在上述 commit 读取。"
+  },
+  "license": {
+    "name": "none",
+    "osi_approved": false,
+    "restrictions": "仓库无 LICENSE 文件，/license 接口返回 404，pyproject.toml 也无 license 字段。默认保留所有权利，不可安全复用代码。",
+    "evidence_url": "https://api.github.com/repos/SDH-Lab/AD-CARE/license"
+  },
+  "client_runtime": {
+    "value": "两种：(1) 命令行 `python -m adcare CASE.json`；(2) 自托管 Web 平台，FastAPI 后端 + 单文件 SPA 前端同端口（`PORT=8000 bash platform/run.sh`）。另有 3D MRI 查看器（内置 niivue.js）。",
+    "evidence": {
+      "url": "https://github.com/SDH-Lab/AD-CARE/blob/55f88549484336627e033dc44084032bab7f9753/README.md",
+      "quote": "PORT=8000 bash platform/run.sh"
+    }
+  },
+  "inference": {
+    "value": "仅调用远程大模型 API：openai / azure / claude / qwen(DashScope) / deepseek / gemini，以及 `local`（任意 OpenAI 兼容端点，文档举例 vLLM、Ollama）。默认 PROVIDER=openai、MODEL=gpt-4o。可本地运行的一步只有 MRI 分割（FastSurfer，经 Docker，权重不随仓库分发，Deep-MI 许可）；LLM 步骤无内置本地模型。",
+    "evidence": {
+      "url": "https://github.com/SDH-Lab/AD-CARE/blob/55f88549484336627e033dc44084032bab7f9753/adcare/agents/llm.py",
+      "quote": "local     — Any OpenAI-compatible server (vLLM, Ollama, ...)"
+    }
+  },
+  "storage": {
+    "value": "输入为本地患者 JSON / 示例病例 / 表单录入；上传的 T1 写入 `~/.adcare/fastsurfer/uploads`；FastSurfer 结果缓存于 `~/.adcare/fastsurfer`。诊断结果与步骤轨迹只存于后端进程内存（`_jobs` dict），未落盘、无数据库。",
+    "evidence": {
+      "url": "https://github.com/SDH-Lab/AD-CARE/blob/55f88549484336627e033dc44084032bab7f9753/platform/backend/app.py",
+      "quote": "_jobs: dict[str, dict] = {}"
+    }
+  },
+  "model_switch": {
+    "manual": {
+      "supported": true,
+      "mechanism": ".env 的 PROVIDER / MODEL；Web 平台每次请求可带 `model` 字段（DiagnoseReq.model），后端用 `_get_llm(model)` 建立并缓存 LLMClient。注意只能换模型名，provider 仍取自环境变量。",
+      "evidence": {
+        "url": "https://github.com/SDH-Lab/AD-CARE/blob/55f88549484336627e033dc44084032bab7f9753/platform/backend/app.py",
+        "quote": "model: Optional[str] = None"
+      }
+    },
+    "per_task_routing": {
+      "supported": false,
+      "mechanism": "无。diagnose() 把同一个 llm 对象传给 staging、4 个 specialist 和 arbitration，无按步骤配置模型。",
+      "evidence": {
+        "url": "https://github.com/SDH-Lab/AD-CARE/blob/55f88549484336627e033dc44084032bab7f9753/adcare/scaffold/pipeline.py",
+        "quote": "evidence → staging → (NC/MCI exit) or specialists → arbitration"
+      }
+    },
+    "multi_agent": {
+      "supported": true,
+      "mechanism": "硬编码流水线（非框架）：deterministic skill bank → Staging Agent → 4 个 Specialist Agents（AD/DLB/FTD/VaD，同一 planning_output 各自独立调用）→ Arbitration Agent（把四份意见的 JSON 拼进 user message 做最终 AD vs non-AD）。状态以 Python dict（planning_output / opinions）顺序传递。",
+      "evidence": {
+        "url": "https://github.com/SDH-Lab/AD-CARE/blob/55f88549484336627e033dc44084032bab7f9753/adcare/agents/differential_agent.py",
+        "quote": "→ If Dementia: 4 Specialist Agents in parallel\n                     (AD, DLB, FTD, VaD)\n                   → Arbitration Agent (final AD vs non-AD decision)"
+      }
+    }
+  },
+  "tracing": {
+    "supported": true,
+    "value": "Web 平台每个 job 用 `push(step, data)` 把步骤名、数据和时间戳追加到内存列表，前端经 `/api/diagnose/poll/{job_id}` 轮询展示；每个 agent 的原始回复保存在 `raw_llm_response`。无持久化、无导出格式、无 token/耗时统计。",
+    "evidence": {
+      "url": "https://github.com/SDH-Lab/AD-CARE/blob/55f88549484336627e033dc44084032bab7f9753/platform/backend/app.py",
+      "quote": "_jobs[job_id][\"steps\"].append({\"step\": step, \"data\": data, \"t\": time.time()})"
+    }
+  },
+  "recovery": {
+    "retry": "两层：(a) LLMClient `_MAX_RETRIES = 5`、`_BASE_DELAY = 2.0` 指数退避，针对 RateLimitError 和空回复；(b) `_run_llm_agent(max_retries=2)` 对 JSON 解析失败最多 3 次，把错误回复回灌并要求只输出 JSON；arbitration 另有 3 次尝试。",
+    "timeout": "无（llm.py 中无 timeout 设置）。",
+    "checkpoint_resume": "无。job 仅在内存，进程重启即丢失。",
+    "evidence": {
+      "url": "https://github.com/SDH-Lab/AD-CARE/blob/55f88549484336627e033dc44084032bab7f9753/adcare/agents/llm.py",
+      "quote": "_MAX_RETRIES = 5"
+    },
+    "evidence2": {
+      "url": "https://github.com/SDH-Lab/AD-CARE/blob/55f88549484336627e033dc44084032bab7f9753/adcare/agents/differential_agent.py",
+      "quote": "Your response was not valid JSON. Output ONLY a valid JSON object. No markdown, no extra text."
+    }
+  },
+  "human_review": {
+    "supported": false,
+    "value": "无人工审批或签核环节。人工介入仅限：表单里修改约 40 个临床字段、切换示例病例。流程从输入到诊断输出全自动，无 interrupt / approve 节点。",
+    "evidence": {
+      "url": "https://github.com/SDH-Lab/AD-CARE/blob/55f88549484336627e033dc44084032bab7f9753/README.md",
+      "quote": "To try your own data, use a local JSON on the CLI, or Manual entry /\npaste-a-note on the platform."
+    }
+  },
+  "validation_schema": {
+    "supported": true,
+    "value": "请求体用 Pydantic（`DiagnoseReq(BaseModel)`）；LLM 输出用 `_extract_json` 正则抽取 + `json.loads`，非 Pydantic/JSON Schema 校验；表单字段由 curated schema（schema.py / full_schema.json）定义。无输出 schema 约束。",
+    "evidence": {
+      "url": "https://github.com/SDH-Lab/AD-CARE/blob/55f88549484336627e033dc44084032bab7f9753/platform/backend/app.py",
+      "quote": "class DiagnoseReq(BaseModel):"
+    }
+  },
+  "citations": {
+    "supported": true,
+    "value": "提示词内嵌诊断标准并要求逐条引用数据字段：NIA-AA 2011（McKhann et al.）、FTD 与 DLB 的 2011 International Consensus Criteria；输出含 `evidence_for` / `evidence_against`。但引用的是输入字段而非文献链接，且标准年份较旧（2011）。",
+    "evidence": {
+      "url": "https://github.com/SDH-Lab/AD-CARE/blob/55f88549484336627e033dc44084032bab7f9753/adcare/agents/prompt_versions/prompts_v9.py",
+      "quote": "For each feature, cite the specific data fields that support your conclusion."
+    }
+  },
+  "knowledge_or_tools": {
+    "supported": true,
+    "value": "确定性打分引擎 6 个（cognitive / behavioral / motor / vascular / MRI / genetic），输入字段基于 UDS3（约 40 个上表单，全量 265 字段 schema）；`normative_data.json` 做 MRI 年龄常模；FastSurfer 分割。无 FHIR、无 MCP、无药物标准（不含 STOPP/START 或 Beers）。",
+    "evidence": {
+      "url": "https://github.com/SDH-Lab/AD-CARE/blob/55f88549484336627e033dc44084032bab7f9753/platform/backend/schema.py",
+      "quote": "We do NOT expose all 265 UDS3 fields. Instead we surface ~40 fields that\nactually drive the six diagnostic tools, grouped by tool domain."
+    }
+  },
+  "screenshots": [],
+  "trial": {
+    "feasibility": "medium",
+    "install": "python3 -m venv .venv && source .venv/bin/activate; pip install -e \".[platform]\"; cp .env.example .env; PORT=8000 bash platform/run.sh",
+    "requirements": "Python >=3.10；openai>=1.0；平台另需 fastapi、uvicorn、pydantic>=2、python-multipart；上传新 T1 需 Docker + FastSurfer 镜像（可选）。",
+    "runs_without_api_key": null,
+    "notes": "README 写明 `--skills-only` 不需要 LLM；完整 scaffold 需要 .env 中的 LLM key。代码有 `local` provider（OpenAI 兼容端点，api_key 缺省填 \"not-needed\"），理论上可接本地 vLLM/Ollama，但 README 未给出本地运行说明，未实测。"
+  },
+  "borrow": "先用确定性规则引擎把原始临床数据算成可核对的技能分数，再交 LLM 做「分期→专科→仲裁」推理；提示词要求逐条标准引用具体数据字段，缺失数据不视为阳性。",
+  "caveats": {
+    "value": "极早期、单一作者项目：2 star、0 fork、共 4 次 commit（集中在 2026-09-04 与 09-10 两天）、1 位贡献者、无 release、无 LICENSE、96 个文件中无任何测试目录。README 自述为“public-facing rewrite”，不含论文来源与评估数据（“Paper sources and evaluation JSONL”列在“未包含”清单中），因此论文结论无法在本仓库复核。Web 平台默认无鉴权，仅在设置 ADCARE_PASSWORD 时启用 HTTP Basic；README 还建议用 cloudflared 临时隧道对外暴露，用于真实患者数据有隐私风险。非 CGI/老年综合评估工具，针对痴呆分型。",
+    "evidence": {
+      "url": "https://github.com/SDH-Lab/AD-CARE/blob/55f88549484336627e033dc44084032bab7f9753/README.md",
+      "quote": "This repository is a **software release**, not a clinical dataset:\nidentifiable patient records cannot be redistributed, so we do not ship a larger"
+    }
+  },
+  "notes": "commit 总数依据：/commits?per_page=5 仅返回 4 条，contributors 显示 willenhou 4 次；因网络中断未能用 per_page=100 二次确认，但两者一致。README 提到的旧名 AD-CARE/ 与域名 adcare-study.xyz 均不在仓库内。无官方截图（README 中 0 张图片）。commits_sampled=4。"
+}

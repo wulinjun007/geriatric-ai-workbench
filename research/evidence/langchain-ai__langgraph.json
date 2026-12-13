@@ -1,0 +1,163 @@
+{
+  "repo": "langchain-ai/langgraph",
+  "retrieved_utc": "2026-12-13T11:44:01Z",
+  "version_verified": {
+    "release_tag": "1.3.3",
+    "release_date": "2026-12-12",
+    "commit_sha": "288f4046d72b2af31b1c5a9b3b8f5ce6a97ed0db",
+    "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.3"
+  },
+  "license": {
+    "name": "MIT License",
+    "osi_approved": true,
+    "restrictions": "根目录 LICENSE 为标准 MIT（Copyright (c) 2024 LangChain, Inc.），仅要求保留版权与许可声明；GitHub license API 也返回 MIT。各 libs 子包的独立 LICENSE 未逐一核对（仓库 libs/checkpoint 下另有 LICENSE 文件，内容未读）。",
+    "evidence_url": "https://github.com/langchain-ai/langgraph/blob/288f4046d72b2af31b1c5a9b3b8f5ce6a97ed0db/LICENSE"
+  },
+  "client_runtime": {
+    "value": "进程内 SDK（Python 包 `langgraph`，另有独立的 LangGraph.js）。开发期 UI 是 LangSmith Studio：用 `langgraph dev` 在本机 127.0.0.1:2024 启动 Agent Server（内存模式），浏览器打开 smith.langchain.com/studio/?baseUrl=... 查看图、逐步 trace、state 并交互；自建前端用 React hook `useStream` 配 AI Elements / CopilotKit / assistant-ui / OpenUI。注意 Studio 是 LangSmith 托管的网页 UI，连接本地 agent 需要 LangSmith API key；`LANGSMITH_TRACING=false` 可阻止数据外传。",
+    "evidence": {
+      "url": "https://docs.langchain.com/oss/python/langgraph/studio",
+      "quote": "Studio connects to your locally running agent to show you each step your agent takes: the prompts sent to the model, tool calls and their results, and the final output."
+    }
+  },
+  "inference": {
+    "value": "与模型无关：节点里用任意 chat model。经 LangChain 集成接入远程 provider（OpenAI / Anthropic / Google 等，`init_chat_model`），本地可用 `ChatOllama`（langchain-ollama）和 vLLM；路由/代理可选 `ChatLiteLLMRouter`（routing and fallbacks）。这些模型集成都在 LangChain 系列包里，不在 langgraph 核心包内。",
+    "evidence": {
+      "url": "https://docs.langchain.com/oss/python/integrations/chat",
+      "quote": "Routers and proxies give you access to models from multiple providers through a single API and credential. They can simplify billing, let you switch between models without changing integrations, and offer features like automatic fallbacks."
+    }
+  },
+  "storage": {
+    "value": "Checkpoint 由 checkpointer 按 `thread_id` 存储：`InMemorySaver`（内存，重启即丢）、`SqliteSaver` / `AsyncSqliteSaver`（SQLite，包 langgraph-checkpoint-sqlite）、`PostgresSaver` / `AsyncPostgresSaver`（Postgres，包 langgraph-checkpoint-postgres）、`MongoDBSaver`、CosmosDBSaver。跨 thread 的长期记忆另用 `store`。默认序列化 `JsonPlusSerializer`。`langgraph dev` 启动的 Agent Server 为内存模式。",
+    "evidence": {
+      "url": "https://docs.langchain.com/oss/python/langgraph/checkpointers",
+      "quote": "langgraph-checkpoint-sqlite: An implementation of LangGraph checkpointer that uses SQLite database (SqliteSaver / AsyncSqliteSaver). Ideal for experimentation and local workflows. Needs to be installed separately."
+    }
+  },
+  "model_switch": {
+    "manual": {
+      "supported": true,
+      "mechanism": "节点是普通函数，可各自实例化任意模型；quickstart 用 `init_chat_model` 并说明换 provider 只需改模型初始化。",
+      "evidence": {
+        "url": "https://docs.langchain.com/oss/python/langgraph/quickstart",
+        "quote": "To use another provider, see [chat model integrations](https://docs.langchain.com/oss/python/integrations/chat.md) and adapt the model initialization in the next steps."
+      }
+    },
+    "per_task_routing": {
+      "supported": true,
+      "mechanism": "LangGraph 核心没有模型级 router/fallback 对象；按步骤的模型路由靠条件边 / `Command(goto=...)` 选择节点，再由节点内代码选模型。文档给出按 attempt 数切到备用调用的写法；模型层的 routing and fallbacks 由 `ChatLiteLLMRouter` 等外部集成提供（`FallbackModel` 属 LangChain，未在本次核验）。",
+      "evidence": {
+        "url": "https://docs.langchain.com/oss/python/langgraph/fault-tolerance",
+        "quote": "Use execution info inside a node to inspect the current attempt number. This is useful for switching to a fallback when the primary call keeps failing:"
+      }
+    },
+    "multi_agent": {
+      "supported": true,
+      "mechanism": "subgraph（子图作为父图的节点；共享 state keys 直接 `add_node`，schema 不同则用 wrapper 函数转换）、`Command(goto=...)` / `Command.PARENT` 导航、`Send` 并行分发；多 agent 可各自保留私有消息历史。",
+      "evidence": {
+        "url": "https://docs.langchain.com/oss/python/langgraph/graph-api-send-command",
+        "quote": "From a node inside a [subgraph](https://docs.langchain.com/oss/python/langgraph/use-subgraphs.md), route to a node in the parent graph with `graph=Command.PARENT`:"
+      }
+    }
+  },
+  "tracing": {
+    "supported": true,
+    "value": "LangSmith Observability：每个 step 记为一个 run，`LANGSMITH_TRACING=true` + `LANGSMITH_API_KEY` 后在 LangSmith 查看/调试（Studio 里也能看 trace）；可用 `tracing_context` 选择性记录。支持 OpenTelemetry（`LANGSMITH_OTEL_ENABLED` / Collector fan-out）。langgraph 核心包不含自托管的 trace 存储，trace 落在 LangSmith。",
+    "evidence": {
+      "url": "https://docs.langchain.com/oss/python/langgraph/observability",
+      "quote": "Traces are a series of steps that your agent takes from input to output. Each of these individual steps is represented as a run."
+    }
+  },
+  "recovery": {
+    "retry": "`RetryPolicy`（`initial_interval`、`backoff_factor`、`max_interval`、`max_attempts`=3、`jitter`、`retry_on`），按节点 `add_node(..., retry_policy=...)` 或 compile 时设默认；`default_retry_on` 对 requests/httpx 只重试 5xx，`NodeTimeoutError` 默认可重试；顺序固定：先 retry，耗尽后才跑 error handler。",
+    "timeout": "`TimeoutPolicy(run_timeout, idle_timeout, refresh_on)`，按节点 `add_node(..., timeout=...)`（float 秒或 timedelta 简写）；`run_timeout` 是单次尝试的硬上限，`idle_timeout` 无进展超时，可配 `runtime.heartbeat()`；超时抛 `NodeTimeoutError` 并丢弃该次尝试的写入。文档注明 per-node timeout 需 `langgraph>=1.2`，且依赖 asyncio 协作式取消。",
+    "checkpoint_resume": "checkpointer（`InMemorySaver` / `SqliteSaver` / `PostgresSaver`）按 `thread_id` 在每个 super-step 边界写 checkpoint。暂停：节点内调用 `interrupt(value)` 抛出 `GraphInterrupt`；恢复：`graph.invoke(Command(resume=...), config)`，节点从开头**重新执行**。崩溃后在同一 thread_id 传 `None` 恢复。Time travel：`get_state_history` 取历史 checkpoint，带其 config 再 invoke 即 replay；`update_state` 做 fork。幂等：节点是 at-least-once，已完成的 `@task` 结果在 checkpoint 中、resume 不重跑。未核验到内置的 Temporal / DBOS / Restate 等外部 durable 集成。",
+    "evidence": {
+      "url": "https://github.com/langchain-ai/langgraph/blob/288f4046d72b2af31b1c5a9b3b8f5ce6a97ed0db/libs/langgraph/langgraph/types.py",
+      "quote": "To use an `interrupt`, you must enable a checkpointer, as the feature relies on persisting the graph state."
+    },
+    "evidence2": {
+      "url": "https://docs.langchain.com/oss/python/langgraph/fault-tolerance",
+      "quote": "A retry re-runs the entire node function from the start. That gives at-least-once semantics for node execution: when a policy matches, LangGraph invokes the node again. It does not make external side effects happen exactly once."
+    },
+    "evidence3": {
+      "url": "https://github.com/langchain-ai/langgraph/blob/288f4046d72b2af31b1c5a9b3b8f5ce6a97ed0db/libs/langgraph/langgraph/types.py",
+      "quote": "run_timeout: float | timedelta | None = None"
+    },
+    "evidence4": {
+      "url": "https://docs.langchain.com/oss/python/langgraph/functional-api",
+      "quote": "**Checkpointing**: Task results are saved so resume can restore them."
+    }
+  },
+  "human_review": {
+    "supported": true,
+    "value": "`interrupt()` + `Command(resume=...)`：节点内调用 `interrupt()` 暂停图并把 payload 交给客户端（流式时在 `interrupts` 字段，`__interrupt__` 中可见），客户端用 `Command(resume=...)` 回传审批值，它成为 `interrupt()` 的返回值。可用 `interrupt(..., response_schema=Decision)` 声明审批表单 schema。并行分支同时中断时按 interrupt id 映射多个 resume 值。Studio 能渲染中断表单。",
+    "evidence": {
+      "url": "https://docs.langchain.com/oss/python/langgraph/interrupts",
+      "quote": "When you're ready to continue, you resume execution by re-invoking the graph using `Command`, which then becomes the return value of the `interrupt()` call from inside the node."
+    }
+  },
+  "validation_schema": {
+    "supported": true,
+    "value": "人审输入校验：`interrupt(..., response_schema=...)` 接受 Pydantic model / TypedDict / dataclass，转成 JSON Schema 并校验 resume 值，非法输入抛 `pydantic.ValidationError`，可用同一 thread_id 重新提交。图状态本身由 TypedDict/Pydantic schema + reducer 约束。模型的结构化输出在模型层（LangChain `with_structured_output`），非 langgraph 核心（未在本次核验）。prebuilt 的 `ValidationNode` 已标记 deprecated。",
+    "evidence": {
+      "url": "https://docs.langchain.com/oss/python/langgraph/interrupts",
+      "quote": "Pass a Pydantic model class, a `TypedDict` from `typing_extensions`, or a dataclass to validate resume values."
+    }
+  },
+  "citations": {
+    "supported": null,
+    "value": "langgraph 核心是编排层，未见内置的引用/答案溯源机制；是否带引用取决于所用模型与 RAG 工具（待核验）。",
+    "evidence": null
+  },
+  "knowledge_or_tools": {
+    "supported": true,
+    "value": "编排层本身不含 RAG。工具通过 LangChain `@tool` + prebuilt 包的 `ToolNode` / `tools_condition` 接入，可注入 `InjectedState` / `InjectedStore` / `ToolRuntime`；长期记忆用 `store`（跨 thread KV）。MCP 需要额外的适配包（未核验）。",
+    "evidence": {
+      "url": "https://github.com/langchain-ai/langgraph/blob/288f4046d72b2af31b1c5a9b3b8f5ce6a97ed0db/libs/prebuilt/langgraph/prebuilt/__init__.py",
+      "quote": "\"ToolNode\","
+    }
+  },
+  "screenshots": [
+    {
+      "url": "https://mintcdn.com/langchain-5e9cc07a/u62GP5wl5NeQqwjE/images/langgraph-interrupt-response-schema.png",
+      "shows": "Studio 中的 interrupt 表单：审批开关、备注框和数值输入（图注原文：Studio interrupt form with an approval toggle, a note field, and a numeric amount set to 125.50）",
+      "referenced_at": "https://docs.langchain.com/oss/python/langgraph/interrupts",
+      "note": "人审关卡：由 response_schema 生成的类型化表单"
+    },
+    {
+      "url": "https://mintcdn.com/langchain-5e9cc07a/TCDks4pdsHdxWmuJ/oss/images/studio_create-agent.png",
+      "shows": "Studio UI 的 Agent 视图（图注：Agent view in the Studio UI）",
+      "referenced_at": "https://docs.langchain.com/oss/python/langgraph/studio",
+      "note": "本地 Agent Server 的可视化界面，非仓库内文件"
+    },
+    {
+      "url": "https://mintcdn.com/langchain-5e9cc07a/dL5Sn6Cmy9pwtY0V/oss/images/re_play.png",
+      "shows": "Replay：从历史 checkpoint 重放",
+      "referenced_at": "https://docs.langchain.com/oss/python/langgraph/use-time-travel",
+      "note": "时间旅行/重放示意"
+    },
+    {
+      "url": "https://mintcdn.com/langchain-5e9cc07a/-_xGPoyjhyiDWTPJ/oss/images/checkpoints_full_story.jpg",
+      "shows": "Fork：从过去的 checkpoint 分叉出新分支",
+      "referenced_at": "https://docs.langchain.com/oss/python/langgraph/use-time-travel",
+      "note": "仓库 README 只有 logo，图片均来自官方文档站"
+    }
+  ],
+  "trial": {
+    "feasibility": "easy",
+    "install": "pip install -U langgraph",
+    "requirements": "Python >=3.11（libs/langgraph/pyproject.toml: requires-python = \">=3.11\"）。本地 UI 需 `pip install -U \"langgraph-cli[inmem]\"` 后运行 `langgraph dev`。纯编排无最低内存要求说明。",
+    "runs_without_api_key": true,
+    "notes": "checkpoint / interrupt / resume 可以完全不接模型演示：interrupt 文档的首个示例只用 `InMemorySaver` 和纯函数节点。接本地模型需另装 `langchain-ollama`。但 LangSmith Studio 连接本地 agent 需要 LangSmith API key（可免费注册）。"
+  },
+  "borrow": "checkpointer 按 thread_id 在每个 super-step 落盘；interrupt() 抛可恢复异常暂停，Command(resume=...) 从节点开头重放；节点重跑是 at-least-once，副作用须幂等。",
+  "caveats": {
+    "value": "1.0.0 于 2025-10-17 发布，之后为 1.x；节点级 timeout 与 error handler 需 `langgraph>=1.2`。prebuilt 包的 `ValidationNode` 已弃用（提示改用 `create_agent`），prebuilt/interrupt.py 的辅助函数带 `@deprecated`。恢复时节点从头重跑，外部副作用需自行幂等。Studio 需 LangSmith API key。安全公告：GHSA-fvww-7h3r-vfhp（high，2026-08-28）、GHSA-4hm6-w6qq-w73v（high，2026-09-28，JS Store 跨用户访问）、GHSA-8prr-f582-jqq3（medium，2026-10-19）。",
+    "evidence": {
+      "url": "https://github.com/langchain-ai/langgraph/security/advisories/GHSA-fvww-7h3r-vfhp",
+      "quote": "LangGraph SDK custom auth silently ignores actions= on resource decorators"
+    }
+  },
+  "notes": "待核验：(1) 外部 durable 编排器集成（Temporal / DBOS / Restate / Prefect）——仓库代码搜索 temporal / dbos 无结果，官方 docs 的 durable-execution 链接现在重定向到 Persistence 页，页内无相关字样；(2) LangGraph 1.x 逐条破坏性变更清单未核对；(3) `FallbackModel`、MCP 适配、`with_structured_output` 属 LangChain 包，未在本次核验。另外 backward-compatibility 文档明确：LangGraph 对每个 thread 立即应用最新图代码，不把运行固定在启动时的代码版本。"
+}

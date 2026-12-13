@@ -1,0 +1,163 @@
+{
+ "framework": "langgraph",
+ "phase": "2",
+ "paths": {
+  "normal": {
+   "runs_in_checkpoint": {
+    "prepare": 1,
+    "local_extract": 1,
+    "remote_review": 1,
+    "validate": 1,
+    "await_review": 1,
+    "finalize": 1
+   },
+   "timeline": [
+    {
+     "t": 1797162814.862,
+     "node": "prepare"
+    },
+    {
+     "t": 1797162845.146,
+     "node": "local_extract"
+    },
+    {
+     "t": 1797162846.053,
+     "node": "remote_review"
+    },
+    {
+     "t": 1797162846.057,
+     "node": "validate"
+    },
+    {
+     "t": 1797162901.417,
+     "node": "await_review"
+    },
+    {
+     "t": 1797162901.418,
+     "node": "finalize"
+    }
+   ],
+   "node_executions": {
+    "prepare": 1,
+    "local_extract": 1,
+    "remote_review": 1,
+    "validate": 1,
+    "await_review": 0,
+    "finalize": 0
+   },
+   "remote_requests_received": 1,
+   "final_verdict": "PASS",
+   "risk_items": 7,
+   "final_status": "已审核（AI 审核员，非临床医生）"
+  },
+  "timeout": {
+   "runs_in_checkpoint": {
+    "prepare": 1,
+    "local_extract": 1,
+    "remote_review": 1,
+    "validate": 1,
+    "await_review": 1,
+    "finalize": 1
+   },
+   "timeline": [
+    {
+     "t": 1797162846.065,
+     "node": "prepare"
+    },
+    {
+     "t": 1797162867.585,
+     "node": "local_extract"
+    },
+    {
+     "t": 1797162902.301,
+     "node": "remote_review"
+    },
+    {
+     "t": 1797162902.304,
+     "node": "validate"
+    },
+    {
+     "t": 1797162902.31,
+     "node": "await_review"
+    },
+    {
+     "t": 1797162902.314,
+     "node": "finalize"
+    }
+   ],
+   "node_executions": {
+    "prepare": 1,
+    "local_extract": 1,
+    "remote_review": 3,
+    "validate": 1,
+    "await_review": 0,
+    "finalize": 0
+   },
+   "remote_requests_received": 3,
+   "final_verdict": "PASS",
+   "risk_items": 7,
+   "final_status": "已审核（AI 审核员，非临床医生）"
+  },
+  "returned": {
+   "runs_in_checkpoint": {
+    "prepare": 1,
+    "local_extract": 1,
+    "remote_review": 2,
+    "validate": 2,
+    "await_review": 2,
+    "finalize": 1
+   },
+   "timeline": [
+    {
+     "t": 1797162876.725,
+     "node": "prepare"
+    },
+    {
+     "t": 1797162899.421,
+     "node": "local_extract"
+    },
+    {
+     "t": 1797162900.236,
+     "node": "remote_review"
+    },
+    {
+     "t": 1797162900.237,
+     "node": "validate"
+    },
+    {
+     "t": 1797162902.32,
+     "node": "await_review"
+    },
+    {
+     "t": 1797162903.127,
+     "node": "remote_review"
+    },
+    {
+     "t": 1797162903.128,
+     "node": "validate"
+    },
+    {
+     "t": 1797162903.129,
+     "node": "await_review"
+    },
+    {
+     "t": 1797162903.13,
+     "node": "finalize"
+    }
+   ],
+   "node_executions": {
+    "prepare": 1,
+    "local_extract": 1,
+    "remote_review": 2,
+    "validate": 2,
+    "await_review": 0,
+    "finalize": 0
+   },
+   "remote_requests_received": 2,
+   "final_verdict": "PASS",
+   "risk_items": 8,
+   "final_status": "已审核（AI 审核员，非临床医生）"
+  }
+ },
+ "leaks_sent_to_remote": {}
+}

@@ -1,0 +1,141 @@
+{
+  "repo": "n8n-io/n8n",
+  "retrieved_utc": "2026-12-13T11:39:31Z",
+  "version_verified": {
+    "release_tag": "n8n@3.5.6",
+    "release_date": "2026-12-10",
+    "commit_sha": "62f9362faa80d5e1bc160641f6c78eebc75050ef",
+    "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.5.6"
+  },
+  "license": {
+    "name": "Sustainable Use License（Version 1.0）+ n8n Enterprise License（The n8n Enterprise License，适用于文件名/目录含 .ee 的源码）",
+    "osi_approved": false,
+    "restrictions": "非 OSI 认可，自称 fair-code。只能用于自身内部业务目的或非商业/个人用途；只能免费、非商业地分发；不得移除或遮盖许可/版权声明；商标使用受法律约束。含 .ee / .ee. 的源码必须持有有效的 n8n Enterprise License 才能生产使用；master 以外分支的内容未授权。对医院内部自用无障碍，但不可转售、白标或作为托管服务提供给第三方。",
+    "evidence_url": "https://github.com/n8n-io/n8n/blob/62f9362faa80d5e1bc160641f6c78eebc75050ef/LICENSE.md"
+  },
+  "client_runtime": {
+    "value": "自托管 Web 编辑器（浏览器访问，默认端口 5678）或 n8n Cloud；本地可用 Docker 或安装脚本启动。",
+    "evidence": {
+      "url": "https://github.com/n8n-io/n8n/blob/62f9362faa80d5e1bc160641f6c78eebc75050ef/README.md",
+      "quote": "Fair-code platform to build and deploy AI agents and workflows. Combine a visual canvas with custom code, run it self-hosted or in the [cloud](https://app.n8n.cloud/login), and connect to 1500+ integrations."
+    }
+  },
+  "inference": {
+    "value": "远程：OpenAI、Anthropic、Google Gemini/Vertex、Azure OpenAI、AWS Bedrock、Groq、Mistral、DeepSeek、OpenRouter、xAI Grok、NVIDIA、阿里云、Moonshot、MiniMax、Databricks、Vercel AI Gateway、HuggingFace 等 Chat Model 子节点。本地：Ollama Chat Model 子节点（baseUrl 来自凭据），另有 Custom Model Endpoint（LmChatCustomEndpoint）可接 OpenAI 兼容端点（vLLM/LM Studio 需自行验证）。",
+    "evidence": {
+      "url": "https://github.com/n8n-io/n8n/blob/62f9362faa80d5e1bc160641f6c78eebc75050ef/packages/@n8n/nodes-langchain/nodes/llms/LMChatOllama/LmChatOllama.node.ts",
+      "quote": "displayName: 'Ollama Chat Model',"
+    }
+  },
+  "storage": {
+    "value": "默认 SQLite（保存凭据、历史执行、工作流），可选 PostgresDB；Docker 部署把 /home/node/.n8n 放入 n8n_data 卷。工作流文件、凭据、执行记录（含每个节点的输入输出数据）都在该库中；Wait 节点暂停时把执行数据卸载到数据库。",
+    "evidence": {
+      "url": "https://github.com/n8n-io/n8n-docs/blob/084ebe807ab30fbac2599565aa6ac54648249086/docs/deploy/host-n8n/configure-n8n/choose-n8ns-database.md",
+      "quote": "By default, n8n uses SQLite to save credentials, past executions, and workflows. n8n also supports PostgresDB."
+    }
+  },
+  "model_switch": {
+    "manual": {
+      "supported": true,
+      "mechanism": "每个 AI Agent 节点挂接自己的 Chat Model 子节点（在画布上替换子节点即切换模型），README 称可切换提供商而不改架构。",
+      "evidence": {
+        "url": "https://github.com/n8n-io/n8n/blob/62f9362faa80d5e1bc160641f6c78eebc75050ef/README.md",
+        "quote": "Connect to OpenAI, Anthropic, Google, or open-source models and switch providers without changing your architecture"
+      }
+    },
+    "per_task_routing": {
+      "supported": true,
+      "mechanism": "Model Selector 子节点：把多个模型连到它，按 Rules 把工作流数据映射到具体模型（基于数据的规则路由）；每个 Agent/Chain 节点各自挂模型。内置的失败降级/负载均衡 Router 未在文档中找到（待核验）。",
+      "evidence": {
+        "url": "https://github.com/n8n-io/n8n/blob/62f9362faa80d5e1bc160641f6c78eebc75050ef/packages/@n8n/nodes-langchain/nodes/ModelSelector/ModelSelector.node.ts",
+        "quote": "Use this node to select one of the connected models to this node based on workflow data"
+      }
+    },
+    "multi_agent": {
+      "supported": true,
+      "mechanism": "AI Agent Tool node：root-level agent 把其他 agent 当作工具调用，可多层嵌套；另有 Execute Workflow 节点（子工作流，通过 item 传参）、Tool Workflow 子节点、Message an Agent 节点与 Agent channel approval 节点（面向带渠道的 Agents）。状态以 item JSON 在节点间传递。",
+      "evidence": {
+        "url": "https://github.com/n8n-io/n8n-docs/blob/084ebe807ab30fbac2599565aa6ac54648249086/docs/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.toolaiagent.md",
+        "quote": "The AI Agent Tool node allows a root-level agent[^1] in your workflow to call other agents as tools to simplify multi-agent orchestration."
+      }
+    }
+  },
+  "tracing": {
+    "supported": true,
+    "value": "Executions 列表查看每次运行，可打开任一节点看 input/output；失败执行可 Debug in editor、成功执行可 Copy to editor；可选 OpenTelemetry tracing（Custom Span Attributes 仅自托管 Enterprise 可用）。",
+    "evidence": {
+      "url": "https://github.com/n8n-io/n8n-docs/blob/084ebe807ab30fbac2599565aa6ac54648249086/docs/build/understand-workflows/understand-executions/debug-executions.md",
+      "quote": "you can see a failed execution, make changes to your workflow to fix it, then re-run it with the previous execution data."
+    }
+  },
+  "recovery": {
+    "retry": "节点 Settings：Retry On Fail（失败后重跑直到成功，另有 Max Tries / Wait Between Tries，具体字段名待核验）；On Error：Stop Workflow / Continue / Continue (using error output)；Always Output Data。工作流级：Error workflow（以 Error Trigger 开头的另一个工作流，在工作流出错时运行）。Executions 列表可 Retry 失败执行。",
+    "timeout": "环境变量 EXECUTIONS_TIMEOUT（默认 -1 不超时）与 EXECUTIONS_TIMEOUT_MAX（逐工作流最大时长）；Wait 节点 Wait Amount / Wait Unit。",
+    "checkpoint_resume": "Wait 节点：暂停时把执行数据卸载到数据库，条件满足时重新加载继续；Resume 条件为 After Time Interval / At Specified Time / On Webhook Call（$execution.resumeUrl）/ On Form Submitted。崩溃后从失败节点续跑而跳过已完成节点：未见文档说明，待核验。",
+    "evidence": {
+      "url": "https://github.com/n8n-io/n8n-docs/blob/084ebe807ab30fbac2599565aa6ac54648249086/docs/build/understand-workflows/workflow-components/work-with-nodes.md",
+      "quote": "* **Retry On Fail**: When an execution fails, the node reruns until it succeeds."
+    },
+    "evidence2": {
+      "url": "https://github.com/n8n-io/n8n-docs/blob/084ebe807ab30fbac2599565aa6ac54648249086/docs/integrations/builtin/core-nodes/n8n-nodes-base.wait.md",
+      "quote": "When the workflow pauses it offloads the execution data to the database. When the resume condition is met, the workflow reloads the data and the execution continues."
+    },
+    "evidence3": {
+      "url": "https://github.com/n8n-io/n8n-docs/blob/084ebe807ab30fbac2599565aa6ac54648249086/docs/reusable-content/.gitbook/includes/flow-logic/create-set-error-workflow.md",
+      "quote": "Now, when this workflow errors, the related error workflow runs."
+    }
+  },
+  "human_review": {
+    "supported": true,
+    "value": "AI Agent 的 'Human review for tool calls'：把敏感工具接到 Human review 步骤并选择审批渠道（Chat、Slack、Telegram 等），agent 要调用被门控的工具时工作流暂停并发出审批请求，对方可批准或拒绝。另有各消息节点的 'Send and Wait for Approval' 操作（Type of Approval: Approve Only / Approve and Disapprove）、Wait 节点（On Webhook Call / On Form Submitted）与 Agent channel approval 节点。",
+    "evidence": {
+      "url": "https://github.com/n8n-io/n8n-docs/blob/084ebe807ab30fbac2599565aa6ac54648249086/docs/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent/tools-agent.md",
+      "quote": "When the AI wants to use a gated tool, the workflow pauses and sends an approval request through your chosen channel. The recipient can approve (tool executes) or deny (action canceled)."
+    }
+  },
+  "validation_schema": {
+    "supported": true,
+    "value": "AI Agent / AI Agent Tool 的 'Require Specific Output Format'：开启后需连接输出解析器子节点（源码节点目录有 OutputParserStructured、OutputParserAutofixing、OutputParserItemList）。",
+    "evidence": {
+      "url": "https://github.com/n8n-io/n8n-docs/blob/084ebe807ab30fbac2599565aa6ac54648249086/docs/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.toolaiagent.md",
+      "quote": "**Require Specific Output Format**: Whether you want the node to require a specific output format. When turned on, n8n prompts you to connect one of the output parsers"
+    }
+  },
+  "citations": {
+    "supported": null,
+    "value": "未在 AI Agent 官方文档中找到输出引用/来源标注选项（待核验）；RAG 检索结果的元数据以 Vector Store 节点返回为准。",
+    "evidence": null
+  },
+  "knowledge_or_tools": {
+    "supported": true,
+    "value": "Vector Store 子节点与 Vector Store Tool（接 Pinecone、Qdrant、Supabase、pgvector 等，具体清单待核验）、Document Loaders、Text Splitters、Embeddings、Rerankers；MCP Server Trigger / MCP Client / MCP Client Tool 节点；Call n8n Workflow（Tool Workflow）子节点；社区节点生态。",
+    "evidence": {
+      "url": "https://github.com/n8n-io/n8n/blob/62f9362faa80d5e1bc160641f6c78eebc75050ef/README.md",
+      "quote": "1500+ integrations and 9,000+ workflow [templates](https://n8n.io/workflows) to connect AI with your existing systems"
+    }
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/n8n-io/n8n/master/assets/n8n-screenshot-readme.png",
+      "shows": "README 顶部标注 'n8n.io - Screenshot' 的产品截图（工作流画布）。",
+      "referenced_at": "https://github.com/n8n-io/n8n#readme",
+      "note": "任务编排画布；其余文档截图托管在 GitBook，未逐张核验"
+    }
+  ],
+  "trial": {
+    "feasibility": "easy",
+    "install": "docker volume create n8n_data && docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n  （或 curl -fsSL https://get.n8n.io | sh）",
+    "requirements": "Docker（README 的安装脚本与手动部署均要求 Docker）；CPU/RAM 最低配置未在 README 给出（待核验）。",
+    "runs_without_api_key": true,
+    "notes": "有内置 'Ollama Chat Model' 子节点，可只接本地 Ollama，不需要付费 API Key；激活社区版需注册邮箱（n8n 启动时的 owner 账号流程，待核验是否仍需）。"
+  },
+  "borrow": "Wait 节点把“暂停”实现为持久化：暂停时执行数据落库，恢复条件（定时 / Webhook / 表单提交）满足后重新加载继续，$execution.resumeUrl 每次执行唯一，天然支撑人工审批与多路恢复。",
+  "caveats": {
+    "value": "许可证为 fair-code 的 Sustainable Use License（仅限内部业务/非商业用途，禁止转售与白标）而非 OSI 开源；.ee 源码需 Enterprise License。GitHub 已发布 security advisories 达 100 条以上（API 单页上限）。Debug and re-run past executions 自托管需 Registered Community 及以上；OpenTelemetry 的 Custom Span Attributes 需自托管 Enterprise 许可。Agents 功能处于 Preview。仓库活跃：pushed_at 2026-12-13，最新 n8n@3.5.6 发布于 2026-12-10。",
+    "evidence": {
+      "url": "https://github.com/n8n-io/n8n-docs/blob/084ebe807ab30fbac2599565aa6ac54648249086/docs/build/understand-workflows/workflow-components/work-with-nodes.md",
+      "quote": "This setting only appears if you enable OpenTelemetry tracing and have a self-hosted Enterprise license."
+    }
+  },
+  "notes": "advisories 计数来自 gh api repos/n8n-io/n8n/security-advisories（返回 100，为分页上限，实际更多；URL https://github.com/n8n-io/n8n/security/advisories）。未核验项：输出引用（citations）、Max Tries 字段名、崩溃后续跑、CPU/RAM 最低配置、GitBook 托管的文档截图。节点目录清单（llms/agents/mcp/chains/output_parser）来自 gh api contents 在 commit 62f9362faa80d5e1bc160641f6c78eebc75050ef 的读取。"
+}

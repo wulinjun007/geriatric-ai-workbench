@@ -1,0 +1,87 @@
+{
+ "raw": "{\n  \"medications\": [\n    {\n      \"name\": \"二甲双胍片\",\n      \"dose\": \"0.5 g\",\n      \"frequency\": \"每日 3 次\"\n    },\n    {\n      \"name\": \"格列本脲片\",\n      \"dose\": \"5 mg\",\n      \"frequency\": \"每日 1 次\"\n    },\n    {\n      \"name\": \"硝苯地平控释片\",\n      \"dose\": \"30 mg\",\n      \"frequency\": \"每日 1 次\"\n    },\n    {\n      \"name\": \"美托洛尔缓释片\",\n      \"dose\": \"47.5 mg\",\n      \"frequency\": \"每日 1 次\"\n    },\n    {\n      \"name\": \"呋塞米片\",\n      \"dose\": \"20 mg\",\n      \"frequency\": \"每日 1 次\"\n    },\n    {\n      \"name\": \"阿托伐他汀钙片\",\n      \"dose\": \"20 mg\",\n      \"frequency\": \"每晚 1 次\"\n    },\n    {\n      \"name\": \"阿司匹林肠溶片\",\n      \"dose\": \"100 mg\",\n      \"frequency\": \"每日 1 次\"\n    },\n    {\n      \"name\": \"华法林钠片\",\n      \"dose\": \"2.5 mg\",\n      \"frequency\": \"每日 1 次\"\n    },\n    {\n      \"name\": \"艾司唑仑片\",\n      \"dose\": \"1 mg\",\n      \"frequency\": \"每晚 1 次\"\n    },\n    {\n      \"name\": \"苯海拉明片\",\n      \"dose\": \"25 mg\",\n      \"frequency\": \"每晚 1 次\"\n    },\n    {\n      \"name\": \"吲哚美辛肠溶片\",\n      \"dose\": \"25 mg\",\n      \"frequency\": \"每日 3 次\"\n    },\n    {\n      \"name\": \"舍曲林片\",\n      \"dose\": \"50 mg\",\n      \"frequency\": \"每日 1 次\"\n    },\n    {\n      \"name\": \"奥美拉唑肠溶胶囊\",\n      \"dose\": \"20 mg\",\n      \"frequency\": \"每日 1 次\"\n    }\n  ],\n  \"falls_last_year\": 2,\n  \"identifiers_found\": [\n    \"夜间如厕时在卫生间跌倒 1 次\",\n    \"在小区里走路绊倒 1 次\"\n  ]\n  }",
+ "parsed": {
+  "medications": [
+   {
+    "name": "二甲双胍片",
+    "dose": "0.5 g",
+    "frequency": "每日 3 次"
+   },
+   {
+    "name": "格列本脲片",
+    "dose": "5 mg",
+    "frequency": "每日 1 次"
+   },
+   {
+    "name": "硝苯地平控释片",
+    "dose": "30 mg",
+    "frequency": "每日 1 次"
+   },
+   {
+    "name": "美托洛尔缓释片",
+    "dose": "47.5 mg",
+    "frequency": "每日 1 次"
+   },
+   {
+    "name": "呋塞米片",
+    "dose": "20 mg",
+    "frequency": "每日 1 次"
+   },
+   {
+    "name": "阿托伐他汀钙片",
+    "dose": "20 mg",
+    "frequency": "每晚 1 次"
+   },
+   {
+    "name": "阿司匹林肠溶片",
+    "dose": "100 mg",
+    "frequency": "每日 1 次"
+   },
+   {
+    "name": "华法林钠片",
+    "dose": "2.5 mg",
+    "frequency": "每日 1 次"
+   },
+   {
+    "name": "艾司唑仑片",
+    "dose": "1 mg",
+    "frequency": "每晚 1 次"
+   },
+   {
+    "name": "苯海拉明片",
+    "dose": "25 mg",
+    "frequency": "每晚 1 次"
+   },
+   {
+    "name": "吲哚美辛肠溶片",
+    "dose": "25 mg",
+    "frequency": "每日 3 次"
+   },
+   {
+    "name": "舍曲林片",
+    "dose": "50 mg",
+    "frequency": "每日 1 次"
+   },
+   {
+    "name": "奥美拉唑肠溶胶囊",
+    "dose": "20 mg",
+    "frequency": "每日 1 次"
+   }
+  ],
+  "falls_last_year": 2,
+  "identifiers_found": [
+   "夜间如厕时在卫生间跌倒 1 次",
+   "在小区里走路绊倒 1 次"
+  ]
+ },
+ "seconds": 30.28,
+ "output_tokens": 562,
+ "check": {
+  "ok": true,
+  "expected": 13,
+  "got": 13,
+  "falls_last_year": 2,
+  "seconds": 30.28,
+  "output_tokens": 562
+ }
+}

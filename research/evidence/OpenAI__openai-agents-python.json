@@ -1,0 +1,157 @@
+{
+  "repo": "openai/openai-agents-python",
+  "retrieved_utc": "2026-12-13T12:12:35Z",
+  "version_verified": {
+    "release_tag": "v0.27.0",
+    "release_date": "2026-12-09",
+    "commit_sha": "f997fdc44f9a99b6c41d5b75ea59620100144c58",
+    "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.27.0"
+  },
+  "license": {
+    "name": "MIT License",
+    "osi_approved": true,
+    "restrictions": "根 LICENSE 为 MIT，GitHub license API 返回 MIT License。无附加限制。注意 Traces dashboard 等是 OpenAI 平台服务，默认 tracing 会把 run 数据发到 OpenAI。",
+    "evidence_url": "https://github.com/openai/openai-agents-python/blob/f997fdc44f9a99b6c41d5b75ea59620100144c58/LICENSE"
+  },
+  "client_runtime": {
+    "value": "进程内 Python SDK（`pip install openai-agents`）。自带终端交互循环 `run_demo_loop`；`draw_graph`（可选 `openai-agents[viz]`，Graphviz）生成 agent、工具、handoff、MCP 的关系图。trace 在 OpenAI 平台的 Traces dashboard 查看。没有自托管的画布或人审界面，审批要由自己的应用调用 `RunState.approve()`。",
+    "evidence": {
+      "url": "https://github.com/openai/openai-agents-python/blob/f997fdc44f9a99b6c41d5b75ea59620100144c58/docs/visualization.md",
+      "quote": "Agent visualization allows you to generate a structured graphical representation of agents and their connections to other agents, tools, and MCP servers using **Graphviz**."
+    }
+  },
+  "inference": {
+    "value": "默认 OpenAI（Responses API 与 Chat Completions API）。README 称 provider-agnostic、支持 100+ 其他 LLM：用 `OpenAIChatCompletionsModel` 指向任意 OpenAI 兼容端点（仓库示例用 Ollama 的 `http://localhost:11434/v1` 跑 gpt-oss；也提到 LM Studio），或 LiteLLM 适配（`openai-agents[litellm]`，best-effort beta）。vLLM / llama.cpp 未在文档中见到。",
+    "evidence": {
+      "url": "https://github.com/openai/openai-agents-python/blob/f997fdc44f9a99b6c41d5b75ea59620100144c58/examples/basic/hello_world_gpt_oss.py",
+      "quote": "# This is an example of how to use gpt-oss with Ollama."
+    }
+  },
+  "storage": {
+    "value": "对话历史由 `Session` 保存：`SQLiteSession`（内置，文件或内存）、`AsyncSQLiteSession`、`RedisSession`、`SQLAlchemySession`、`MongoDBSession`（另有加密 session 文档，未读）。暂停的 run 用 `RunState.to_json()` / `to_string()` 序列化，存到哪里由应用决定。trace 默认批量发往 OpenAI 平台。",
+    "evidence": {
+      "url": "https://github.com/openai/openai-agents-python/blob/f997fdc44f9a99b6c41d5b75ea59620100144c58/docs/sessions/index.md",
+      "quote": "If a run pauses for approval, resume it with the same session instance (or another instance configured with the same session ID and the same underlying storage backend) so the resumed turn continues the same stored conversation history."
+    }
+  },
+  "model_switch": {
+    "manual": {
+      "supported": true,
+      "mechanism": "每个 `Agent` 指定 model（字符串或 Model 实例），可按 run 或按 agent 选 provider；运行前可用 `agent.clone(model=...)` 换模型。",
+      "evidence": {
+        "url": "https://github.com/openai/openai-agents-python/blob/f997fdc44f9a99b6c41d5b75ea59620100144c58/docs/models/index.md",
+        "quote": "Select providers per run or per agent and review feature differences"
+      }
+    },
+    "per_task_routing": {
+      "supported": true,
+      "mechanism": "只做到“每个 agent 配自己的模型”（handoff 到另一 agent 即换模型）。SDK 没有内置的自动模型 router 或 fallback；文档明确 pre-run 路由不会自动作用到 handoff 或已恢复的 run。混合 provider 路由需靠 LiteLLM 适配（beta）。",
+      "evidence": {
+        "url": "https://github.com/openai/openai-agents-python/blob/f997fdc44f9a99b6c41d5b75ea59620100144c58/docs/models/index.md",
+        "quote": "Pre-run routing selects the starting agent's model. It does not automatically select models for handoffs or re-route a resumed run."
+      }
+    },
+    "multi_agent": {
+      "supported": true,
+      "mechanism": "Handoffs：LLM 调用名为 `transfer_to_<agent>` 的工具，把控制权交给新 agent（可用 `input_filter`、`on_handoff`、`input_type` 定制）；Agents as tools：`Agent.as_tool()` 把一个 agent 当工具调用，外层 agent 保留控制权。",
+      "evidence": {
+        "url": "https://github.com/openai/openai-agents-python/blob/f997fdc44f9a99b6c41d5b75ea59620100144c58/docs/handoffs.md",
+        "quote": "Handoffs are represented as tools to the LLM. So if there's a handoff to an agent named `Refund Agent`, the tool would be named `transfer_to_refund_agent`."
+      }
+    }
+  },
+  "tracing": {
+    "supported": true,
+    "value": "内置 tracing：记录 LLM generations、tool calls、handoffs、guardrails 和自定义事件，默认发到 OpenAI 平台的 Traces dashboard。可用 `set_tracing_disabled(True)` 或 `RunConfig.tracing_disabled` 关闭；可用自定义 trace processors 改为发往别处。敏感数据可用 `RunConfig.trace_include_sensitive_data` 关闭。导出格式是否开放未核验。",
+    "evidence": {
+      "url": "https://github.com/openai/openai-agents-python/blob/f997fdc44f9a99b6c41d5b75ea59620100144c58/docs/tracing.md",
+      "quote": "The Agents SDK includes built-in tracing, collecting a comprehensive record of events during an agent run: LLM generations, tool calls, handoffs, guardrails, and even custom events that occur."
+    }
+  },
+  "recovery": {
+    "retry": "`ModelSettings(retry=...)`，即 `ModelRetrySettings(max_retries=..., backoff=..., policy=...)`，是 opt-in 的 runner 级模型重试，默认不开；内置 `retry_policies.network_error()`、`retry_after()`、`provider_suggested()`。重试带 replay-safety 判定（`replay_safety` 为 safe / unsafe / unknown），只有 `RetryDecision(retry=True, approve_unsafe_replay=True)` 才允许重放被标为不安全的请求。OpenAI client 自身的重试不计入 `max_retries`，可设 `max_retries=0` 关掉。工具调用失败默认把错误文本返回给模型。",
+    "timeout": "`ModelSettings.timeout`（秒）限制每次模型调用尝试，超时抛 `ModelTimeoutError`；文档说明它不限制整次 agent run。工具层：`timeout_seconds` + `timeout_behavior`（`error_as_result` 或 `raise_exception` 抛 `ToolTimeoutError`）。`max_turns` 限制轮数（默认 `DEFAULT_MAX_TURNS = 10`，超出抛 `MaxTurnsExceeded`，可设 `max_turns=None`）。",
+    "checkpoint_resume": "没有通用的 checkpoint 或重放机制，恢复只围绕人工审批设计：`needs_approval=True`（或异步判定函数）的工具调用会中断 run，待审批项出现在 `RunResult.interruptions`；`result.to_state()` 得到 `RunState`，用 `RunState.approve()` / `reject()` 处理后 `Runner.run(...)` 续跑，`RunState.to_json()` / `to_string()` 可序列化保存后恢复。崩溃恢复、time travel、durable 集成：核心 SDK 未提供；仓库只有 examples/sandbox/extensions/temporal 的 Temporal workflow 示例。",
+    "evidence": {
+      "url": "https://github.com/openai/openai-agents-python/blob/f997fdc44f9a99b6c41d5b75ea59620100144c58/docs/results.md",
+      "quote": "Call `to_state()` to capture a resumable `RunState`, approve or reject the pending items, and then resume with `Runner.run(...)` or `Runner.run_streamed(...)`."
+    },
+    "evidence2": {
+      "url": "https://github.com/openai/openai-agents-python/blob/f997fdc44f9a99b6c41d5b75ea59620100144c58/docs/models/index.md",
+      "quote": "To let the runner retry a failed model call, set a policy in `ModelSettings(retry=...)`. The policy applies only at runtime. When a retry is safe, the runner can repeat that call without rerunning tools from earlier turns."
+    },
+    "evidence3": {
+      "url": "https://github.com/openai/openai-agents-python/blob/f997fdc44f9a99b6c41d5b75ea59620100144c58/src/agents/run_state.py",
+      "quote": "\"\"\"RunState class for serializing and resuming agent runs with human-in-the-loop support.\"\"\""
+    },
+    "evidence4": {
+      "url": "https://github.com/openai/openai-agents-python/blob/f997fdc44f9a99b6c41d5b75ea59620100144c58/examples/sandbox/extensions/temporal/README.md",
+      "quote": "A conversational coding agent that runs as a durable Temporal workflow with support for multiple sandbox backends (Daytona, Docker, E2B, local unix)."
+    }
+  },
+  "human_review": {
+    "supported": true,
+    "value": "工具审批：`@function_tool(needs_approval=True)` 或传入 async 函数按调用决定（也支持 `Agent.as_tool(..., needs_approval=...)`、`ShellTool`、`ApplyPatchTool`，本地 MCP server 用 `require_approval`）。需要审批时 run 暂停，结果里的 `interruptions` 列出待审批项，人决定后用 `RunState.approve()` / `reject()` 并续跑。SDK 不带审核界面。`ComputerTool` 走 `on_safety_check` 回调，不使用这套暂停/恢复流程。",
+    "evidence": {
+      "url": "https://github.com/openai/openai-agents-python/blob/f997fdc44f9a99b6c41d5b75ea59620100144c58/src/agents/tool.py",
+      "quote": "Whether the tool needs approval before execution. If True, the run will be interrupted and the tool call will need to be approved using RunState.approve() or rejected using RunState.reject() before continuing."
+    }
+  },
+  "validation_schema": {
+    "supported": true,
+    "value": "`output_type` 用 Pydantic 对象（或任何可包进 Pydantic TypeAdapter 的类型）声明结构化输出，走模型的 structured outputs。Guardrails 做 input / output / tool 校验，`tripwire_triggered` 为真时抛异常（如 `InputGuardrailTripwireTriggered`）。校验失败后是否自动重试未核验。",
+    "evidence": {
+      "url": "https://github.com/openai/openai-agents-python/blob/f997fdc44f9a99b6c41d5b75ea59620100144c58/docs/agents.md",
+      "quote": "When you pass an `output_type`, that tells the model to use [structured outputs](https://platform.openai.com/docs/guides/structured-outputs) instead of regular plain text responses."
+    }
+  },
+  "citations": {
+    "supported": null,
+    "value": "未见答案级引用机制的文档（tools.md 中 citation/annotations 只出现在类型注解语境）；hosted file search 工具的引用标注未核验（待核验）。",
+    "evidence": null
+  },
+  "knowledge_or_tools": {
+    "supported": true,
+    "value": "函数工具 `@function_tool`、hosted tools、`ShellTool` / `ApplyPatchTool` / `ComputerTool`、MCP（`MCPServerStdio`、`MCPServerSse` 等）、agents as tools、sandbox agents。RAG 需自建或用 hosted file search（未细读）。",
+    "evidence": {
+      "url": "https://github.com/openai/openai-agents-python/blob/f997fdc44f9a99b6c41d5b75ea59620100144c58/docs/human_in_the_loop.md",
+      "quote": "Local MCP servers also support approvals through `require_approval` on [`MCPServerStdio`][agents.mcp.server.MCPServerStdio]"
+    }
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/openai/openai-agents-python/main/docs/assets/images/orchestration.png",
+      "shows": "README 中的图，alt 为 Image of the Agents Tracing UI（README 引用的是 cdn.openai.com 上的同一张图）",
+      "referenced_at": "https://github.com/openai/openai-agents-python/blob/f997fdc44f9a99b6c41d5b75ea59620100144c58/README.md",
+      "note": "执行轨迹总览"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/openai-agents-python/main/docs/assets/images/mcp-tracing.jpg",
+      "shows": "MCP Tracing Screenshot（图注原文）",
+      "referenced_at": "https://github.com/openai/openai-agents-python/blob/f997fdc44f9a99b6c41d5b75ea59620100144c58/docs/mcp.md",
+      "note": "MCP 调用的 trace"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/openai-agents-python/main/docs/assets/images/graph.png",
+      "shows": "Agent Graph（图注原文）：`draw_graph` 生成的 agent、工具、MCP 关系图",
+      "referenced_at": "https://github.com/openai/openai-agents-python/blob/f997fdc44f9a99b6c41d5b75ea59620100144c58/docs/visualization.md",
+      "note": "编排结构图"
+    }
+  ],
+  "trial": {
+    "feasibility": "easy",
+    "install": "pip install openai-agents",
+    "requirements": "Python 3.10 or newer（README 原文）。v0.21.0 起要求 `openai>=3.0.0,<4`。无最低内存说明。",
+    "runs_without_api_key": true,
+    "notes": "接本地模型可照 examples/basic/hello_world_gpt_oss.py 用 `OpenAIChatCompletionsModel` 指向 Ollama，示例里同时 `set_tracing_disabled(True)`。完全不要模型也能跑：`agents.testing` 的 `ScriptedModel` 等工具在内存中运行、不发任何模型请求，可用来演示审批/续跑流程（是否覆盖 HITL 未逐行核验）。审批流程本身不需要付费 key，只要模型可调。"
+  },
+  "borrow": "把暂停的 run 序列化成可存储的 RunState：needs_approval 的工具调用变成 interruptions，人审后 approve/reject，再用同一 state 续跑。",
+  "caveats": {
+    "value": "仍是 0.x：版本号形如 0.Y.Z，minor 版本即含破坏性变更，docs/release.md 说明 SDK 仍在快速演进。LiteLLM 适配是 best-effort beta。默认 tracing 会把 run 数据发到 OpenAI 平台，医疗场景需评估或关闭。GitHub security advisories API 返回空列表（未见到已公布的安全公告）。没有 1.0 前的 API 稳定性承诺。",
+    "evidence": {
+      "url": "https://github.com/openai/openai-agents-python/blob/f997fdc44f9a99b6c41d5b75ea59620100144c58/docs/release.md",
+      "quote": "The leading `0` indicates the SDK is still evolving rapidly."
+    }
+  },
+  "notes": "待核验：(1) 崩溃后恢复、time travel、幂等——文档与源码目录中未见对应机制，属“未提供”的判断，非穷尽证明；(2) trace 导出格式是否开放；(3) 答案引用；(4) 校验失败是否自动重试；(5) examples/sandbox/extensions/temporal 仅是一个示例，旧的独立 Temporal 扩展仓库 openai/openai-agents-python-temporal 现返回 404。v0.27.0 发布于 2026-12-09。"
+}

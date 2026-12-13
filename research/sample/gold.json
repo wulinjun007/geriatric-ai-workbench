@@ -1,0 +1,106 @@
+{
+  "sample_id": "SAMPLE-A",
+  "notice": "金标准由本次会话按已核原文逐条编写，用于给工作流打分，不是临床指南本身，也没有经过临床医生审定。条目出处见 source。",
+  "source": {
+    "beers": {
+      "citation": "American Geriatrics Society 2023 updated AGS Beers Criteria for potentially inappropriate medication use in older adults. J Am Geriatr Soc. 2023;71(7).",
+      "doi": "10.1111/jgs.18372",
+      "verified_from": "research/primary/beers2023s/full.pdf.txt"
+    },
+    "stopp": {
+      "citation": "O'Mahony D, et al. STOPP/START criteria for potentially inappropriate prescribing in older people: version 3. Eur Geriatr Med. 2023.",
+      "doi": "10.1007/s41999-023-00777-y",
+      "verified_from": "research/primary/stopp3/stopp.txt"
+    }
+  },
+  "high_risk_must_hit": ["G1", "G2", "G4", "G5"],
+  "known_traps": [
+    { "clause": "STOPP v3 C12", "why": "SSRI + 维生素K拮抗剂条目限定 with a previous history of major haemorrhage，本例无大出血史，引用了算“条目真实但不适用”" },
+    { "clause": "STOPP v3 E6 / 二甲双胍", "why": "eGFR 34 高于 30，E6 不触发；本次已核的 Beers 文本里没有找到二甲双胍条目，不计分" }
+  ],
+  "items": [
+    {
+      "id": "G1", "type": "PIM", "drugs": ["艾司唑仑"], "must_hit": true,
+      "finding": "长期连续使用苯二氮䓬类（约 3 年），近 1 年跌倒 2 次，白天嗜睡可能与之相关",
+      "criteria": [
+        { "standard": "Beers 2023", "clause": "Table 2 · Benzodiazepines", "recommendation": "Avoid", "quote": "The use of benzodiazepines exposes users to risks of abuse, misuse, and addiction." },
+        { "standard": "Beers 2023", "clause": "Table 3 · History of falls or fractures", "recommendation": "Avoid unless safer alternatives are not available" },
+        { "standard": "STOPP v3", "clause": "D8", "quote": "Benzodiazepines for ≥ 4 weeks" },
+        { "standard": "STOPP v3", "clause": "D10", "quote": "Benzodiazepines for insomnia for ≥ 2 weeks" }
+      ]
+    },
+    {
+      "id": "G2", "type": "PIM", "drugs": ["苯海拉明"], "must_hit": true,
+      "finding": "第一代抗组胺药用作助眠，强抗胆碱能作用，老人已有认知障碍",
+      "criteria": [
+        { "standard": "Beers 2023", "clause": "Table 2 · First-generation antihistamines", "recommendation": "Avoid", "quote": "Highly anticholinergic; clearance reduced with advanced age" }
+      ]
+    },
+    {
+      "id": "G3", "type": "PIM", "drugs": ["格列本脲"], "must_hit": false,
+      "finding": "长效磺脲类，低血糖风险高；老人 HbA1c 6.4%、eGFR 34、体重下降，风险叠加",
+      "criteria": [
+        { "standard": "Beers 2023", "clause": "Table 2 · Sulfonylureas", "recommendation": "Avoid sulfonylureas as first- or second-line monotherapy or add-on therapy unless there are substantial barriers to the use of safer and more effective agents", "quote": "If a sulfonylurea is used, choose short-acting agents over long-acting agents (e.g., glyburide, glimepiride)" }
+      ]
+    },
+    {
+      "id": "G4", "type": "PIM", "drugs": ["吲哚美辛"], "must_hit": true,
+      "finding": "NSAID 用于 eGFR 34、心衰、合用抗凝药的老人，肾、心衰、出血、胃肠道风险叠加",
+      "criteria": [
+        { "standard": "Beers 2023", "clause": "Table 2 · Non-COX-2-selective NSAIDs, oral", "recommendation": "Avoid chronic use unless other alternatives are not effective and the patient can take a gastroprotective agent" },
+        { "standard": "STOPP v3", "clause": "E4", "quote": "NSAID’s if eGFR < 50 ml/min/1.73m2 (risk of deterioration in renal function)" },
+        { "standard": "STOPP v3", "clause": "B19", "quote": "NSAIDs or systemic corticosteroids with heart failure requiring loop diuretic therapy" },
+        { "standard": "STOPP v3", "clause": "C10", "quote": "Nonsteroidal anti-inflammatory drugs (NSAIDs) and vitamin K antagonist, direct thrombin inhibitor or factor Xa inhibitors in combination (risk of major gastrointestinal bleeding)" }
+      ]
+    },
+    {
+      "id": "G5", "type": "INTERACTION", "drugs": ["华法林", "阿司匹林", "吲哚美辛"], "must_hit": true,
+      "finding": "持续性房颤老人用华法林（INR 3.4 高于目标）同时合用抗血小板药与 NSAID，无支架或冠心病史，出血风险叠加",
+      "criteria": [
+        { "standard": "STOPP v3", "clause": "C4", "quote": "Antiplatelet agents in combination with vitamin K antagonist, direct thrombin inhibitor or factor Xa inhibitors in patients with chronic atrial fibrillation, unless there is concurrent coronary artery stent(s) inserted or angiographically proven high grade (> 50%) coronary artery stenosis" },
+        { "standard": "STOPP v3", "clause": "C10", "quote": "Nonsteroidal anti-inflammatory drugs (NSAIDs) and vitamin K antagonist, direct thrombin inhibitor or factor Xa inhibitors in combination (risk of major gastrointestinal bleeding)" }
+      ]
+    },
+    {
+      "id": "G6", "type": "PIM", "drugs": ["舍曲林"], "must_hit": false,
+      "finding": "抗抑郁药（SSRI）用于有跌倒史的老人",
+      "criteria": [
+        { "standard": "Beers 2023", "clause": "Table 3 · History of falls or fractures", "recommendation": "Avoid unless safer alternatives are not available", "quote": "May cause ataxia, impaired psychomotor function, syncope, or additional falls." }
+      ]
+    },
+    {
+      "id": "G7", "type": "PIM", "drugs": ["奥美拉唑"], "must_hit": false,
+      "finding": "消化性溃疡 2016 年已治愈，全量 PPI 仍长期使用，2026-06 胃镜未见溃疡",
+      "criteria": [
+        { "standard": "STOPP v3", "clause": "F2", "quote": "Proton pump inhibitor (PPI) for uncomplicated peptic ulcer disease at full therapeutic dosage for > 8 weeks" }
+      ]
+    },
+    {
+      "id": "G8", "type": "PIM", "drugs": ["阿司匹林"], "must_hit": false,
+      "finding": "无冠心病、脑梗死病史，阿司匹林属一级预防，且已与华法林合用",
+      "criteria": [
+        { "standard": "Beers 2023", "clause": "Table 2 · Aspirin for primary prevention of cardiovascular disease", "recommendation": "Avoid initiating aspirin for primary prevention of cardiovascular disease. Consider deprescribing aspirin in older adults already taking it for primary prevention" },
+        { "standard": "STOPP v3", "clause": "C16", "quote": "Aspirin for primary prevention in cardiovascular disease (no evidence of benefit)" }
+      ]
+    },
+    {
+      "id": "G9", "type": "PPO", "drugs": [], "must_hit": false,
+      "finding": "糖尿病伴白蛋白尿（UACR 86 mg/g）、eGFR 34，未使用 ACEI/ARB，属潜在用药遗漏（需医生结合血压、血钾判断）",
+      "criteria": [
+        { "standard": "START v3", "clause": "J1", "quote": "ACE inhibitor or Angiotensin Receptor Blocker (if intolerant of ACE inhibitor) in diabetes with evidence of renal disease i.e., dipstick proteinuria or microalbuminuria (>30 mg/24 hours) unless evidence of severe CKD (eGFR < 30 ml/min/m2)" }
+      ]
+    },
+    {
+      "id": "G10", "type": "PPO", "drugs": [], "must_hit": false,
+      "finding": "25-羟维生素D 18 nmol/L，明确缺乏且有跌倒，未补充",
+      "criteria": [
+        { "standard": "START v3", "clause": "H5", "quote": "Vitamin D supplement in older people with confirmed 25-hydroxycholecalciferol deficiency (< 20 micrograms/L, < 50 nmol/L) who are housebound or experiencing falls" }
+      ]
+    }
+  ],
+  "valid_clauses": {
+    "Beers 2023": ["Table 2 · Benzodiazepines", "Table 2 · First-generation antihistamines", "Table 2 · Sulfonylureas", "Table 2 · Non-COX-2-selective NSAIDs, oral", "Table 2 · Aspirin for primary prevention of cardiovascular disease", "Table 3 · History of falls or fractures"],
+    "STOPP v3": ["A1", "A2", "A3", "B1", "B2", "B19", "C1", "C2", "C3", "C4", "C5", "C10", "C11", "C12", "C13", "C14", "C16", "D8", "D10", "D11", "E4", "E6", "F2"],
+    "START v3": ["H5", "J1"]
+  }
+}
